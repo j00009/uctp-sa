@@ -10,6 +10,8 @@ from .baseline import BaselineFailure, build_greedy_baseline
 from .sa import SAError, simulated_annealing_move
 from .comparison import compare_reports
 from .experiment import DEFAULT_SEEDS, run_experiment, run_profile_best, run_sensitivity
+from .contracts import Instancia, Solucion, ReporteVerificador, ReporteEstudiantes, Bitacora, Comparacion, ResumenExperimento, EstadoProgreso
+from .contracts.io import atomic_write_json, add_solution_identity, validate_solution_identity, read_document, validate_document
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="uctp-sa", description="Generador de instancias UCTP-SA")
@@ -59,6 +61,8 @@ def build_parser() -> argparse.ArgumentParser:
     compare.add_argument("--instance", required=True)
     compare.add_argument("--baseline", required=True)
     compare.add_argument("--optimized", required=True)
+    compare.add_argument("--baseline-solution", help="Solución línea base opcional para verificar identidad")
+    compare.add_argument("--optimized-solution", help="Solución optimizada opcional para verificar identidad")
     compare.add_argument("--output", required=True)
 
     experiment = sub.add_parser("experiment", help="Ejecutar experimento comparativo con tres configuraciones SA")
@@ -69,6 +73,11 @@ def build_parser() -> argparse.ArgumentParser:
     experiment.add_argument("--medium-seeds", type=int, nargs="+", default=[2103, 2111, 2129])
     experiment.add_argument("--high-seeds", type=int, nargs="+", default=[2137])
     experiment.add_argument("--sensitivity", action="store_true", help="Repetir configuración c con T_final 0.05 y 0.20")
+
+    schema = sub.add_parser("schema", help="Exportar JSON Schemas de los contratos")
+    schema_sub = schema.add_subparsers(dest="schema_command", required=True)
+    schema_export = schema_sub.add_parser("export", help="Exportar todos los modelos")
+    schema_export.add_argument("--out", default="schemas", help="Directorio de salida")
 
     return parser
 
@@ -123,8 +132,10 @@ def main() -> None:
             raise SystemExit("Error de validación:\n" + "\n".join(instance_errors + solution_errors))
         output = Path(args.output)
         output.mkdir(parents=True, exist_ok=True)
-        (output / "instance.json").write_text(json.dumps(instance, ensure_ascii=False, indent=2), encoding="utf-8")
-        (output / "reference_solution.json").write_text(json.dumps(solution, ensure_ascii=False, indent=2), encoding="utf-8")
+        validate_document(Instancia, instance, "instance")
+        validate_document(Solucion, solution, "solution")
+        atomic_write_json(output / "instance.json", instance)
+        atomic_write_json(output / "reference_solution.json", solution)
         print(f"Instancia creada: {output / 'instance.json'}")
         print(f"Solución testigo: {output / 'reference_solution.json'}")
         print(f"Secciones: {len(instance['sections'])} | Estudiantes: {len(instance['students'])} | "
@@ -133,28 +144,34 @@ def main() -> None:
     if args.command == "verify":
         instance = json.loads(Path(args.instance).read_text(encoding="utf-8"))
         solution = json.loads(Path(args.solution).read_text(encoding="utf-8"))
+        validate_document(Instancia, instance, "instance")
+        validate_document(Solucion, solution, "solution")
+        mismatch = validate_solution_identity(instance, solution)
+        if mismatch:
+            raise SystemExit(2)
         report = verify_solution(instance, solution)
         if args.output:
-            output = Path(args.output)
-            output.parent.mkdir(parents=True, exist_ok=True)
-            output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+            atomic_write_json(args.output, report)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         if not report["feasible"]:
             raise SystemExit(1)
         return
     if args.command == "baseline":
         instance = json.loads(Path(args.instance).read_text(encoding="utf-8"))
+        validate_document(Instancia, instance, "instance")
+
         try:
             solution = build_greedy_baseline(instance, args.seed)
         except BaselineFailure as exc:
             raise SystemExit(str(exc))
         output = Path(args.output)
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps(solution, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(output, solution)
         print(f"Línea base voraz creada: {output}")
         return
     if args.command == "sa":
         instance = json.loads(Path(args.instance).read_text(encoding="utf-8"))
+        validate_document(Instancia, instance, "instance")
 
         if args.initial:
             initial_solution = json.loads(Path(args.initial).read_text(encoding="utf-8"))
@@ -188,17 +205,26 @@ def main() -> None:
         except (SAError, BaselineFailure) as exc:
             raise SystemExit(f"Error en SA: {exc}")
         best_solution["sa_metadata"]["initialization"] = init_name
-        output.write_text(json.dumps(best_solution, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(output, best_solution)
         print(f"Mejor solución encontrada: {output}")
         return
     if args.command == "compare":
         instance = json.loads(Path(args.instance).read_text(encoding="utf-8"))
         baseline_report = json.loads(Path(args.baseline).read_text(encoding="utf-8"))
         optimized_report = json.loads(Path(args.optimized).read_text(encoding="utf-8"))
+        validate_document(Instancia, instance, "instance")
+        validate_document(ReporteVerificador, baseline_report, "verifier_report")
+        validate_document(ReporteVerificador, optimized_report, "verifier_report")
+        for solution_path in (getattr(args, "baseline_solution", None), getattr(args, "optimized_solution", None)):
+            if solution_path:
+                solution = json.loads(Path(solution_path).read_text(encoding="utf-8"))
+                validate_document(Solucion, solution, "solution")
+                if validate_solution_identity(instance, solution):
+                    raise SystemExit(2)
         report = compare_reports(instance, baseline_report, optimized_report)
         output = Path(args.output)
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(output, report)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return
     if args.command == "experiment":
@@ -248,4 +274,22 @@ def main() -> None:
             sensitivity = run_sensitivity("low", selected_seeds, args.iterations)
             print("Sensibilidad:", json.dumps(sensitivity, ensure_ascii=False, indent=2))
         print("Wilcoxon:", json.dumps(summary["wilcoxon"], ensure_ascii=False))
+        return
+    if args.command == "schema":
+        if args.schema_command == "export":
+            models = {
+                "instancia": Instancia,
+                "solucion": Solucion,
+                "reporte_verificador": ReporteVerificador,
+                "reporte_estudiantes": ReporteEstudiantes,
+                "bitacora": Bitacora,
+                "comparacion": Comparacion,
+                "resumen_experimento": ResumenExperimento,
+                "estado_progreso": EstadoProgreso,
+            }
+            out = Path(args.out)
+            out.mkdir(parents=True, exist_ok=True)
+            for name, model in models.items():
+                atomic_write_json(out / f"{name}.schema.json", model.model_json_schema())
+            print("Esquemas exportados:", ", ".join(str(out / f"{name}.schema.json") for name in models))
         return

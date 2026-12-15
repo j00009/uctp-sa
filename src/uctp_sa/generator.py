@@ -5,6 +5,7 @@ from random import Random
 from typing import Any
 from .config import GeneratorConfig
 from .domain import INSTANCE_SCHEMA_VERSION, SOLUTION_SCHEMA_VERSION
+from .contracts.io import add_solution_identity, utc_now
 
 class GenerationError(RuntimeError):
     pass
@@ -138,6 +139,8 @@ def generate_instance(config: GeneratorConfig) -> tuple[dict[str, Any], dict[str
 
     instance = {
         "schema_version": INSTANCE_SCHEMA_VERSION,
+        "generated_by": "uctp-sa",
+        "created_at": utc_now(),
         "metadata": {
             "instance_id": f"uctp-{cfg.seed}",
             "seed": cfg.seed,
@@ -153,6 +156,7 @@ def generate_instance(config: GeneratorConfig) -> tuple[dict[str, Any], dict[str
         "enrollments": enrollments,
         "teacher_availability": availability,
     }
+    reference = add_solution_identity(instance, reference)
     return instance, reference
 
 def _build_feasible_schedule(
