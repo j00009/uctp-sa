@@ -4,8 +4,8 @@ from dataclasses import dataclass
 from typing import Any
 
 
-INSTANCE_SCHEMA_VERSION = "0.1"
-SOLUTION_SCHEMA_VERSION = "0.1"
+INSTANCE_SCHEMA_VERSION = "1.0"
+SOLUTION_SCHEMA_VERSION = "1.0"
 
 
 class ContractError(ValueError):
@@ -135,8 +135,8 @@ def parse_grid(instance: dict[str, Any]) -> Grid:
 def parse_instance(instance: dict[str, Any]) -> tuple[Grid, list[Student], list[Teacher], list[Room], list[Section], list[Session], list[Enrollment], list[TeacherAvailability]]:
     if not isinstance(instance, dict):
         raise ContractError("La instancia debe ser un objeto JSON")
-    if instance.get("schema_version") != INSTANCE_SCHEMA_VERSION:
-        raise ContractError("'schema_version' debe ser '0.1'")
+    if instance.get("schema_version") not in ("0.1", "1.0"):
+        raise ContractError("'schema_version' debe ser '0.1' o '1.0'")
     if not isinstance(instance.get("metadata"), dict):
         raise ContractError("'metadata' debe ser un objeto JSON")
 
@@ -223,8 +223,8 @@ def parse_instance(instance: dict[str, Any]) -> tuple[Grid, list[Student], list[
 def parse_solution(solution: dict[str, Any]) -> list[Assignment]:
     if not isinstance(solution, dict):
         raise ContractError("La solución debe ser un objeto JSON")
-    if solution.get("solution_version") != SOLUTION_SCHEMA_VERSION:
-        raise ContractError("'solution_version' debe ser '0.1'")
+    if solution.get("solution_version") not in ("0.1", "1.0"):
+        raise ContractError("'solution_version' debe ser '0.1' o '1.0'")
 
     assignments: list[Assignment] = []
     for raw in _required_list(solution, "assignments"):

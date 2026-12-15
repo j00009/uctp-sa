@@ -7,6 +7,7 @@ from typing import Any
 
 from .moves import FeasibleMoves, Move, daily_overload_metrics
 from .config import optimization_config
+from .contracts.io import add_solution_identity
 
 
 class SAError(RuntimeError):
@@ -404,8 +405,8 @@ def simulated_annealing_move(
         })
 
     ordered = [best[session["id"]] for session in sorted(instance["sessions"], key=lambda s: s["id"])]
-    return {
-        "solution_version": "0.1",
+    solution = {
+        "solution_version": "1.0",
         "assignments": ordered,
         "sa_metadata": {
             "seed": seed,
@@ -443,6 +444,7 @@ def simulated_annealing_move(
             "max_cost_discrepancy": max_cost_discrepancy,
         },
     }
+    return add_solution_identity(instance, solution)
 
 
 def _window_metrics_for_subset(

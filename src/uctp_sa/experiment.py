@@ -9,6 +9,7 @@ from .config import config_from_profile
 from .generator import generate_instance
 from .sa import simulated_annealing_move
 from .verifier import verify_solution
+from .contracts.io import atomic_write_json
 
 
 DEFAULT_SEEDS = [2027, 2031, 2037, 2041, 2053, 2063, 2069, 2081, 2087, 2099]
@@ -24,12 +25,12 @@ def run_experiment(profile: str = "low", seeds: list[int] | None = None, iterati
         seed_dir.mkdir(parents=True, exist_ok=True)
 
         instance, witness = generate_instance(config_from_profile(profile, seed=seed))
-        (seed_dir / "instance.json").write_text(json.dumps(instance, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(seed_dir / "instance.json", instance)
 
         baseline = build_greedy_baseline(instance, seed)
-        (seed_dir / "baseline_solution.json").write_text(json.dumps(baseline, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(seed_dir / "baseline_solution.json", baseline)
         baseline_report = verify_solution(instance, baseline)
-        (seed_dir / "baseline_report.json").write_text(json.dumps(baseline_report, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(seed_dir / "baseline_report.json", baseline_report)
         baseline_windows = baseline_report["windows"]["total"]
 
         row: dict[str, Any] = {
@@ -79,11 +80,10 @@ def run_experiment(profile: str = "low", seeds: list[int] | None = None, iterati
                 proportional_l_k=parameters["proportional_l_k"],
                 curve_interval=200,
             )
-            solution_path = config_dir / "solution.json"
-            solution_path.write_text(json.dumps(solution, ensure_ascii=False, indent=2), encoding="utf-8")
+            atomic_write_json(config_dir / "solution.json", solution)
 
             report = verify_solution(instance, solution)
-            (config_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+            atomic_write_json(config_dir / "report.json", report)
 
             verified_windows = report["windows"]["total"]
             internal_windows = solution["sa_metadata"]["windows_total"]
@@ -111,11 +111,11 @@ def run_experiment(profile: str = "low", seeds: list[int] | None = None, iterati
                 "metadata": meta,
             }
 
-        (seed_dir / "seed_summary.json").write_text(json.dumps(row, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(seed_dir / "seed_summary.json", row)
         rows.append(row)
 
     summary = _summarize(profile, seeds, iterations, rows, base_dir=root.parent)
-    (root / "experiment_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(root / "experiment_summary.json", summary)
     return summary
 
 
@@ -217,11 +217,11 @@ def run_profile_best(profile: str, seeds: list[int], iterations: int = 36000) ->
         seed_dir = root / f"seed-{seed}"
         seed_dir.mkdir(parents=True, exist_ok=True)
         instance, _witness = generate_instance(config_from_profile(profile, seed=seed))
-        (seed_dir / "instance.json").write_text(json.dumps(instance, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(seed_dir / "instance.json", instance)
         baseline = build_greedy_baseline(instance, seed)
-        (seed_dir / "baseline_solution.json").write_text(json.dumps(baseline, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(seed_dir / "baseline_solution.json", baseline)
         baseline_report = verify_solution(instance, baseline)
-        (seed_dir / "baseline_report.json").write_text(json.dumps(baseline_report, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(seed_dir / "baseline_report.json", baseline_report)
 
         config_dir = seed_dir / "best_c_calibrated_l"
         config_dir.mkdir(parents=True, exist_ok=True)
@@ -231,9 +231,9 @@ def run_profile_best(profile: str, seeds: list[int], iterations: int = 36000) ->
             calibrate_t0=True, final_temperature=0.05,
             proportional_l_k=50, curve_interval=200,
         )
-        (config_dir / "solution.json").write_text(json.dumps(solution, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(config_dir / "solution.json", solution)
         report = verify_solution(instance, solution)
-        (config_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(config_dir / "report.json", report)
 
         baseline_windows = baseline_report["windows"]["total"]
         verified_windows = report["windows"]["total"]
@@ -253,7 +253,7 @@ def run_profile_best(profile: str, seeds: list[int], iterations: int = 36000) ->
         })
 
     result = {"profile": profile, "seeds": seeds, "iterations": iterations, "rows": rows}
-    (root / "scaled_profile_summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(root / "scaled_profile_summary.json", result)
     return result
 
 

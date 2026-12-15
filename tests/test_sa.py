@@ -365,13 +365,21 @@ def test_subprocess_reproducibility_across_hash_seeds(tmp_path, monkeypatch):
             "--seed", "101", "--iterations", "500", "--seconds", "10",
         ], cwd=tmp_path, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
+        instance_data = __import__("json").loads((run_dir / "instance.json").read_text())
+        baseline_data = __import__("json").loads((run_dir / "baseline.json").read_text())
         sa_data = __import__("json").loads((run_dir / "sa.json").read_text())
+        instance_data.pop("created_at", None)
+        baseline_data.pop("created_at", None)
+        sa_data.pop("created_at", None)
+        baseline_data.pop("instance_sha256", None)
+        sa_data.pop("instance_sha256", None)
         sa_data["sa_metadata"].pop("runtime", None)
         sa_data["sa_metadata"].pop("seconds_elapsed", None)
         sa_data["sa_metadata"].pop("stopped_by", None)
+
         outputs.append((
-            (run_dir / "instance.json").read_bytes(),
-            (run_dir / "baseline.json").read_bytes(),
+            __import__("json").dumps(instance_data, sort_keys=True).encode(),
+            __import__("json").dumps(baseline_data, sort_keys=True).encode(),
             __import__("json").dumps(sa_data, sort_keys=True).encode(),
         ))
 

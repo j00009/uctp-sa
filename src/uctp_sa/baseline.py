@@ -4,6 +4,8 @@ from collections import defaultdict
 from random import Random
 from typing import Any
 
+from .contracts.io import add_solution_identity
+
 
 class BaselineFailure(RuntimeError):
     pass
@@ -122,4 +124,4 @@ def build_greedy_baseline(instance: dict[str, Any], seed: int | None = None) -> 
         raise BaselineFailure("La línea base voraz no encontró una solución factible")
 
     solution_assignments = [assignments[session["id"]] for session in sorted(instance["sessions"], key=lambda s: s["id"])]
-    return {"solution_version": "0.1", "assignments": solution_assignments}
+    return add_solution_identity(instance, {"solution_version": "1.0", "assignments": solution_assignments})
