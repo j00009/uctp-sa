@@ -2,6 +2,7 @@
 
 ## Estado actual
 
+- Prompt B completado: contratos, reportes, CLI, trazabilidad y documentación.
 - Parte 1 contratada y commit `B parte 1`.
 - Parte 2 reportes y comparación commit `B parte 2`.
 - Parte 3 CLI orquestable commit `B parte 3`.
