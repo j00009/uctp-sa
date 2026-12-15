@@ -5,6 +5,7 @@ from typing import Any
 
 from .domain import ContractError, parse_instance, parse_solution
 from .config import optimization_config
+from .contracts.io import utc_now
 
 
 REPORT_VERSION = "1.0"
@@ -31,12 +32,28 @@ def verify_solution(instance: dict[str, Any], solution: dict[str, Any], tope_dia
         parsed_assignments = parse_solution(solution)
     except ContractError as exc:
         return {
+            "schema_version": "1.0",
+            "generated_by": "uctp-sa",
+            "created_at": utc_now(),
             "report_version": REPORT_VERSION,
             "feasible": False,
             "hard_conflicts": sum(conflicts.values()),
             "conflicts": conflicts,
             "windows": {"total": 0, "daily_average_per_student": 0.0, "students_below_or_equal_one_day": 0},
             "issues": [str(exc)],
+            "E": 0,
+            "U": 0,
+            "maximum_classes": 0,
+            "histogram": {"0": 0, "1": 0, "2": 0, "3": 0, "4": 0, "5+": 0},
+            "daily_load": {
+                "tope_diario": tope_diario if tope_diario is not None else 4,
+                "E": 0,
+                "U": 0,
+                "maximum_classes_per_student_day": 0,
+                "maximum_classes_global": 0,
+                "maximum_classes_by_student": {},
+                "histogram_student_day": {"0": 0, "1": 0, "2": 0, "3": 0, "4": 0, "5+": 0},
+            },
         }
 
     sessions = {s["id"]: s for s in instance["sessions"]}
@@ -210,6 +227,9 @@ def verify_solution(instance: dict[str, Any], solution: dict[str, Any], tope_dia
     global_maximum = max(maximum_by_student.values(), default=0)
 
     return {
+        "schema_version": "1.0",
+        "generated_by": "uctp-sa",
+        "created_at": utc_now(),
         "report_version": REPORT_VERSION,
         "feasible": hard_conflicts == 0,
         "hard_conflicts": hard_conflicts,
@@ -233,4 +253,84 @@ def verify_solution(instance: dict[str, Any], solution: dict[str, Any], tope_dia
             "maximum_classes_by_student": maximum_by_student,
             "histogram_student_day": histogram,
         },
+    }
+
+
+def build_student_report(instance: dict[str, Any], solution: dict[str, Any], tope_diario: int | None = None) -> dict[str, Any]:
+    """Build per-student daily occupancy, windows, and overload metrics."""
+    parse_instance(instance)
+    assignments = parse_solution(solution)
+    days = list(instance["grid"]["days"])
+    block_ids = [block["id"] for block in instance["grid"]["time_blocks"]]
+    block_order = {block_id: index for index, block_id in enumerate(block_ids)}
+
+    enrollments: dict[str, list[str]] = defaultdict(list)
+    for enrollment in instance["enrollments"]:
+        enrollments[enrollment["section_id"]].append(enrollment["student_id"])
+
+    occupancy: dict[str, dict[str, list[dict[str, str]]]] = {
+        student["id"]: {day: [] for day in days}
+        for student in instance["students"]
+    }
+    for assignment in assignments:
+        section_id = assignment.section_id
+        for student_id in enrollments.get(section_id, []):
+            occupancy.setdefault(student_id, {day: [] for day in days})[assignment.day].append({
+                "bloque": assignment.block_id,
+                "seccion": section_id,
+                "sala": assignment.room_id,
+            })
+
+    optimization = optimization_config()
+    if tope_diario is not None:
+        optimization = optimization_config({"tope_diario": tope_diario})
+
+    students = []
+    for student_id in sorted(occupancy):
+        total_windows = 0
+        days_with_one_class = 0
+        excess = 0
+        maximum_classes = 0
+        day_reports: dict[str, dict[str, Any]] = {}
+        for day in days:
+            occupied_items = sorted(
+                occupancy[student_id][day],
+                key=lambda item: block_order.get(item["bloque"], len(block_ids)),
+            )
+            occupied_ids = {item["bloque"] for item in occupied_items}
+            indices = sorted({block_order[item] for item in occupied_ids if item in block_order})
+            if len(indices) == 1:
+                day_windows = 0
+                days_with_one_class += 1
+            elif len(indices) > 1:
+                day_windows = sum(
+                    1 for index in range(indices[0], indices[-1] + 1)
+                    if block_ids[index] not in occupied_ids
+                )
+            else:
+                day_windows = 0
+            n_classes = len(occupied_ids)
+            maximum_classes = max(maximum_classes, n_classes)
+            excess += max(0, n_classes - optimization.tope_diario)
+            total_windows += day_windows
+            day_reports[day] = {
+                "bloques_ocupados": occupied_items,
+                "n_clases": n_classes,
+                "ventanas": day_windows,
+            }
+
+        students.append({
+            "id": student_id,
+            "ventanas_total": total_windows,
+            "dias_con_una_clase": days_with_one_class,
+            "exceso_sobre_tope": excess,
+            "max_clases_dia": maximum_classes,
+            "dias": day_reports,
+        })
+
+    return {
+        "schema_version": "1.0",
+        "generated_by": "uctp-sa",
+        "created_at": utc_now(),
+        "estudiantes": students,
     }

@@ -1,8 +1,9 @@
-.venv/
+output/
 __pycache__/
-.pytest_cache/
+.venv/
+*.pyc
 *.py[cod]
+.pytest_cache/
+*.egg-info/
 dist/
 build/
-*.egg-info/
-output/

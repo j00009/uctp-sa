@@ -1,97 +1,81 @@
-# UCTP-SA — Prototipo 0.1
+# UCTP-SA
 
-Primera entrega ejecutable: generador de instancias sintéticas con perfiles predefinidos y configuración personalizada.
+Prototipo ejecutable para generación sintética, verificación, línea base, SA y reportes UCTP.
 
-## Alcance de esta versión
+## Alcance real
 
-- Genera una grilla configurable (días y bloques).
-- Genera estudiantes, docentes, salas, secciones, sesiones, inscripciones y disponibilidad docente.
-- Crea internamente una asignación de referencia factible para comprobar que la instancia generada tiene al menos una solución.
-- Exporta `instance.json` y `reference_solution.json`.
-- Usa semillas para que una misma configuración produzca los mismos archivos.
-- No implementa todavía la línea base voraz ni Simulated Annealing.
+Incluye generador, instancia testigo, línea base voraz, Simulated Annealing, verificador independiente, reportes por estudiante, comparación y contratos Pydantic v1.0. No incluye las 12 instancias completas ni las 120 corridas académicas; backend Express y frontend Angular están fuera de alcance.
 
-La solución de referencia es un certificado de factibilidad del generador; no es el resultado del optimizador.
+## Instalación
 
-## Requisitos
-
-Python 3.10 o superior. No se necesitan dependencias externas para ejecutar el generador.
-
-## Instalación en Linux
+Python 3.10 o superior.
 
 ```bash
-cd uctp-sa-prototype
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
-```
-
-## Generar con un perfil
-
-```bash
-uctp-sa generate --profile low --seed 1001 --output output/low-1001
-uctp-sa generate --profile medium --seed 1004 --output output/medium-1004
-uctp-sa generate --profile high --seed 1008 --output output/high-1008
-```
-
-Perfiles incluidos (basados en el contexto del proyecto):
-
-| Perfil | Secciones | Estudiantes | Docentes | Salas |
-|---|---:|---:|---:|---:|
-| low | 30 | 300 | 15 | 10 |
-| medium | 75 | 750 | 35 | 20 |
-| high | 120 | 1200 | 55 | 30 |
-
-## Generación personalizada
-
-```bash
-uctp-sa generate --profile custom \
-  --sections 30 --students 300 --teachers 15 --rooms 10 \
-  --sessions-per-section 2 --days 5 --blocks-per-day 6 \
-  --seed 1001 --output output/custom-1001
-```
-
-También puedes cambiar la grilla con un archivo JSON:
-
-```bash
-uctp-sa generate --profile custom \
-  --sections 12 --students 100 --teachers 8 --rooms 6 \
-  --grid config/grids/uctm-reference.json \
-  --seed 2026 --output output/prueba-grilla
-```
-
-## Estructura de salida
-
-```text
-output/prueba/
-├── instance.json
-└── reference_solution.json
-```
-
-`instance.json` contiene el problema sin asignaciones de horario. `reference_solution.json` contiene una asignación factible generada internamente para verificar que el generador construyó una instancia resoluble.
-
-## Contrato JSON v0.1
-
-- `days`: identificadores ordenados de los días.
-- `time_blocks`: bloques con `id`, `start`, `end`.
-- `sessions`: sesiones semanales que deben asignarse; cada sección tiene N sesiones.
-- `teacher_availability`: pares docente/día/bloque permitidos.
-- `enrollments`: pares estudiante/sección.
-- `sections`: capacidad de matrícula y docente responsable.
-- `rooms`: capacidad física.
-
-La grilla no está codificada en el motor: viaja dentro de cada instancia.
-
-## Validación y pruebas
-
-```bash
 pytest
 ```
 
-## Próximas entregas
+## Flujo completo
 
-1. Formalizar/estabilizar el contrato de datos y agregar validación de esquema.
-2. Implementar el verificador independiente.
-3. Implementar la línea base voraz.
-4. Implementar SA (mover e intercambiar sesiones).
-5. Integrar Express y Angular.
+```bash
+uctp-sa generate --profile low --seed 1001 --output output/low-1001
+uctp-sa baseline --instance output/low-1001/instance.json --output output/low-1001/baseline.json --seed 101
+uctp-sa verify --instance output/low-1001/instance.json --solution output/low-1001/baseline.json --output output/low-1001/report.json
+uctp-sa sa --instance output/low-1001/instance.json --initial output/low-1001/baseline.json --output output/low-1001/solution.json --seed 101 --iterations 36000 --seconds 180
+uctp-sa verify --instance output/low-1001/instance.json --solution output/low-1001/solution.json --output output/low-1001/optimized_report.json
+uctp-sa compare --instance output/low-1001/instance.json --baseline output/low-1001/report.json --optimized output/low-1001/optimized_report.json --baseline-solution output/low-1001/baseline.json --optimized-solution output/low-1001/solution.json --output output/low-1001/comparison.json
+uctp-sa schema export --out schemas/
+```
+
+## Comandos
+
+| Comando | Ejemplo |
+|---|---|
+| `generate` | `uctp-sa generate --profile custom --sections 6 --students 20 --teachers 3 --rooms 4 --seed 4242 --output output/demo` |
+| `baseline` | `uctp-sa baseline --instance output/demo/instance.json --output output/demo/baseline.json --seed 4242` |
+| `verify` | `uctp-sa verify --instance ... --solution ... --output output/demo/report.json` |
+| `sa` | `uctp-sa sa --instance ... --initial ... --output ... --seed 101 --iterations 500 --seconds 10` |
+| `compare` | `uctp-sa compare --instance ... --baseline ... --optimized ... --output output/demo/comparison.json` |
+| `experiment` | `uctp-sa experiment --profile low --seeds 10 --iterations 36000` |
+| `schema export` | `uctp-sa schema export --out schemas/` |
+
+El SA admite `--progress-file PATH`, `--progress-every N`, `--cancel-file PATH` y `--json-errors`. En Windows, el archivo de cancelación es el mecanismo confiable.
+
+## Contratos y versionado
+
+Todos los documentos usan `schema_version: "1.0"`, `generated_by` y `created_at` UTC. Se aceptan documentos v0.1 al leer y se migra explícitamente a v1.0; al escribir siempre se usa v1.0. Una solución contiene `instance_id` e `instance_sha256`; el hash usa JSON canónico con claves ordenadas y separadores `,` y `:`.
+
+Los JSON Schema se generan con `schema export`. Después de cambiar un modelo, exportar nuevamente y confirmar con pytest que `schemas/` coincide.
+
+## Códigos de salida
+
+| Código | Significado |
+|---:|---|
+| 0 | Éxito |
+| 1 | Error inesperado |
+| 2 | Entrada inválida |
+| 3 | Solución inicial infactible |
+| 4 | Tope de tiempo; solución válida guardada |
+| 5 | Cancelada; mejor solución guardada |
+
+Errores JSON opcionales: `uctp-sa --json-errors ...` escribe `{"code": ..., "error_type": ..., "message": ..., "path": ...}` en stderr.
+
+## Estructura
+
+```text
+src/uctp_sa/contracts/   modelos Pydantic y migración
+src/uctp_sa/generator.py generador sintético
+src/uctp_sa/baseline.py  línea base voraz
+src/uctp_sa/sa.py        motor SA
+src/uctp_sa/verifier.py  verificación independiente
+src/uctp_sa/comparison.py comparación antes/después
+schemas/                 JSON Schemas v1.0
+output/                  resultados ignorados por git
+docs/                    arquitectura
+```
+
+## Límites conocidos
+
+El SA tiene topes por iteraciones y segundos. Los movimientos duros se validan tras la propuesta y se deshacen si quedan inválidos. La ejecución de una solución se puede cancelar mediante archivo o señal POSIX; en Windows se recomienda el archivo.

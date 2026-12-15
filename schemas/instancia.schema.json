@@ -1,0 +1,319 @@
+{
+  "$defs": {
+    "Enrollment": {
+      "additionalProperties": false,
+      "properties": {
+        "student_id": {
+          "title": "Student Id",
+          "type": "string"
+        },
+        "section_id": {
+          "title": "Section Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "student_id",
+        "section_id"
+      ],
+      "title": "Enrollment",
+      "type": "object"
+    },
+    "Grid": {
+      "additionalProperties": false,
+      "properties": {
+        "days": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Days",
+          "type": "array"
+        },
+        "time_blocks": {
+          "items": {
+            "$ref": "#/$defs/TimeBlock"
+          },
+          "title": "Time Blocks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "days",
+        "time_blocks"
+      ],
+      "title": "Grid",
+      "type": "object"
+    },
+    "InstanceMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "instance_id": {
+          "title": "Instance Id",
+          "type": "string"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "generator_version": {
+          "title": "Generator Version",
+          "type": "string"
+        },
+        "availability_fallback_used": {
+          "title": "Availability Fallback Used",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "instance_id",
+        "seed",
+        "generator_version",
+        "availability_fallback_used"
+      ],
+      "title": "InstanceMetadata",
+      "type": "object"
+    },
+    "Room": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "capacity": {
+          "title": "Capacity",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "capacity"
+      ],
+      "title": "Room",
+      "type": "object"
+    },
+    "Section": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "teacher_id": {
+          "title": "Teacher Id",
+          "type": "string"
+        },
+        "capacity": {
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "enrolled_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enrolled Count"
+        }
+      },
+      "required": [
+        "id",
+        "teacher_id",
+        "capacity"
+      ],
+      "title": "Section",
+      "type": "object"
+    },
+    "Session": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "section_id": {
+          "title": "Section Id",
+          "type": "string"
+        },
+        "session_number": {
+          "title": "Session Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "section_id",
+        "session_number"
+      ],
+      "title": "Session",
+      "type": "object"
+    },
+    "Student": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Student",
+      "type": "object"
+    },
+    "Teacher": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Teacher",
+      "type": "object"
+    },
+    "TeacherAvailability": {
+      "additionalProperties": false,
+      "properties": {
+        "teacher_id": {
+          "title": "Teacher Id",
+          "type": "string"
+        },
+        "day": {
+          "title": "Day",
+          "type": "string"
+        },
+        "block_id": {
+          "title": "Block Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "teacher_id",
+        "day",
+        "block_id"
+      ],
+      "title": "TeacherAvailability",
+      "type": "object"
+    },
+    "TimeBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "title": "End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end"
+      ],
+      "title": "TimeBlock",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "generated_by": {
+      "title": "Generated By",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/InstanceMetadata"
+    },
+    "grid": {
+      "$ref": "#/$defs/Grid"
+    },
+    "students": {
+      "items": {
+        "$ref": "#/$defs/Student"
+      },
+      "title": "Students",
+      "type": "array"
+    },
+    "teachers": {
+      "items": {
+        "$ref": "#/$defs/Teacher"
+      },
+      "title": "Teachers",
+      "type": "array"
+    },
+    "rooms": {
+      "items": {
+        "$ref": "#/$defs/Room"
+      },
+      "title": "Rooms",
+      "type": "array"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/Section"
+      },
+      "title": "Sections",
+      "type": "array"
+    },
+    "sessions": {
+      "items": {
+        "$ref": "#/$defs/Session"
+      },
+      "title": "Sessions",
+      "type": "array"
+    },
+    "enrollments": {
+      "items": {
+        "$ref": "#/$defs/Enrollment"
+      },
+      "title": "Enrollments",
+      "type": "array"
+    },
+    "teacher_availability": {
+      "items": {
+        "$ref": "#/$defs/TeacherAvailability"
+      },
+      "title": "Teacher Availability",
+      "type": "array"
+    }
+  },
+  "required": [
+    "generated_by",
+    "created_at",
+    "metadata",
+    "grid",
+    "students",
+    "teachers",
+    "rooms",
+    "sections",
+    "sessions",
+    "enrollments",
+    "teacher_availability"
+  ],
+  "title": "Instancia",
+  "type": "object"
+}

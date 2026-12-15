@@ -7,6 +7,7 @@ from typing import Any
 
 from .moves import FeasibleMoves, Move, daily_overload_metrics
 from .config import optimization_config
+from .contracts.io import add_solution_identity
 
 
 class SAError(RuntimeError):
@@ -181,7 +182,18 @@ def simulated_annealing_move(
     final_temperature: float = 0.05,
     proportional_l_k: int | None = None,
     audit_every: int = 0,
+    cancel_check: Any | None = None,
+    progress_callback: Any | None = None,
+    progress_every: int = 500,
 ) -> dict[str, Any]:
+    """Optimize a schedule with feasible moves.
+
+    Hard restrictions are validated after applying each proposed move with
+    ``_assignment_conflicts``. FeasibleMoves normally proposes destinations that
+    respect many restrictions in advance, so hard validation occurs both before
+    evaluating cost indirectly and explicitly after proposal/application. A
+    move with any remaining hard conflict is undone and is never accepted.
+    """
     optimization_defaults = optimization_config()
     optimization = optimization_config({
         "w": w if w is not None else optimization_defaults.w,
@@ -234,6 +246,9 @@ def simulated_annealing_move(
         raise SAError("max_iterations debe ser al menos 1")
     if curve_interval < 1:
         raise SAError("curve_interval debe ser al menos 1")
+    if progress_every < 1:
+        raise SAError("progress_every debe ser al menos 1")
+    cancelled = False
 
     calibration = None
     if calibrate_t0:
@@ -280,6 +295,9 @@ def simulated_annealing_move(
 
     iterations = 0
     while iterations < max_iterations:
+        if cancel_check is not None and cancel_check():
+            cancelled = True
+            break
         if time.monotonic() - started >= maximum_seconds:
             break
 
@@ -392,6 +410,11 @@ def simulated_annealing_move(
                     + "; completo=" + format(full_cost, ".12g")
                     + "; discrepancia=" + format(discrepancy, ".12g")
                 )
+        if cancel_check is not None and cancel_check():
+            cancelled = True
+            break
+        if progress_callback is not None and iterations % progress_every == 0:
+            progress_callback(iterations, current_cost, best_cost, temperature)
 
     if curve[-1]["iteration"] != iterations:
         curve.append({
@@ -404,8 +427,8 @@ def simulated_annealing_move(
         })
 
     ordered = [best[session["id"]] for session in sorted(instance["sessions"], key=lambda s: s["id"])]
-    return {
-        "solution_version": "0.1",
+    solution = {
+        "solution_version": "1.0",
         "assignments": ordered,
         "sa_metadata": {
             "seed": seed,
@@ -413,7 +436,7 @@ def simulated_annealing_move(
             "max_iterations": max_iterations,
             "maximum_seconds": maximum_seconds,
             "seconds_elapsed": time.monotonic() - started,
-            "stopped_by": "time_limit" if time.monotonic() - started >= maximum_seconds and iterations < max_iterations else "iteration_limit",
+            "stopped_by": "cancelled" if cancelled else ("time_limit" if time.monotonic() - started >= maximum_seconds and iterations < max_iterations else "iteration_limit"),
             "initial_temperature": temperature if calibration is None else calibration["t0"],
             "initial_temperature_original": 100.0,
             "temperature_final_target": final_temperature,
@@ -443,6 +466,7 @@ def simulated_annealing_move(
             "max_cost_discrepancy": max_cost_discrepancy,
         },
     }
+    return add_solution_identity(instance, solution)
 
 
 def _window_metrics_for_subset(

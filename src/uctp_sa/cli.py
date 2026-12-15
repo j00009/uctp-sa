@@ -1,18 +1,27 @@
 from __future__ import annotations
 import argparse
 import json
+import os
+import signal
+import sys
+import time
 from pathlib import Path
+from pydantic import ValidationError
 from .config import config_from_profile, GeneratorConfig, load_grid, DEFAULT_DAYS, DEFAULT_BLOCKS
 from .generator import generate_instance
 from .validation import validate_instance, validate_solution
-from .verifier import verify_solution
+from .verifier import verify_solution, build_student_report
 from .baseline import BaselineFailure, build_greedy_baseline
 from .sa import SAError, simulated_annealing_move
 from .comparison import compare_reports
 from .experiment import DEFAULT_SEEDS, run_experiment, run_profile_best, run_sensitivity
+from .contracts import Instancia, Solucion, ReporteVerificador, ReporteEstudiantes, Bitacora, Comparacion, ResumenExperimento, EstadoProgreso
+from .contracts.io import atomic_write_json, add_solution_identity, validate_solution_identity, read_document, validate_document, utc_now
+from .traceability import build_bitacora
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="uctp-sa", description="Generador de instancias UCTP-SA")
+    parser.add_argument("--json-errors", action="store_true", help="Emitir errores en stderr como JSON")
     sub = parser.add_subparsers(dest="command", required=True)
     gen = sub.add_parser("generate", help="Generar una instancia sintética")
     gen.add_argument("--profile", choices=["low", "medium", "high", "custom"], default="low")
@@ -54,12 +63,23 @@ def build_parser() -> argparse.ArgumentParser:
     sa.add_argument("--move-interchange", type=int, default=35)
     sa.add_argument("--move-room", type=int, default=10)
     sa.add_argument("--audit-every", type=int, default=0, help="Recalcular costo completo cada N iteraciones; 0 desactiva")
+    sa.add_argument("--progress-file", help="Ruta para EstadoProgreso JSON")
+    sa.add_argument("--progress-every", type=int, default=500)
+    sa.add_argument("--cancel-file", help="Archivo de cancelación")
+    sa.add_argument("--json-errors", action="store_true", help="Emitir errores en stderr como JSON")
 
     compare = sub.add_parser("compare", help="Comparar ventanas de línea base y solución SA")
     compare.add_argument("--instance", required=True)
     compare.add_argument("--baseline", required=True)
     compare.add_argument("--optimized", required=True)
+    compare.add_argument("--baseline-solution", help="Solución línea base opcional para verificar identidad")
+    compare.add_argument("--optimized-solution", help="Solución optimizada opcional para verificar identidad")
     compare.add_argument("--output", required=True)
+    compare.add_argument("--baseline-students", help="Reporte por estudiante de la línea base")
+    compare.add_argument("--optimized-students", help="Reporte por estudiante de la solución optimizada")
+    compare.add_argument("--w", type=float, default=2.0)
+    compare.add_argument("--p", type=float, default=3.0)
+    compare.add_argument("--tope-diario", type=int, default=4)
 
     experiment = sub.add_parser("experiment", help="Ejecutar experimento comparativo con tres configuraciones SA")
     experiment.add_argument("--profile", choices=["low", "medium", "high"], default="low")
@@ -70,9 +90,40 @@ def build_parser() -> argparse.ArgumentParser:
     experiment.add_argument("--high-seeds", type=int, nargs="+", default=[2137])
     experiment.add_argument("--sensitivity", action="store_true", help="Repetir configuración c con T_final 0.05 y 0.20")
 
+    schema = sub.add_parser("schema", help="Exportar JSON Schemas de los contratos")
+    schema_sub = schema.add_subparsers(dest="schema_command", required=True)
+    schema_export = schema_sub.add_parser("export", help="Exportar todos los modelos")
+    schema_export.add_argument("--out", default="schemas", help="Directorio de salida")
+
     return parser
 
-def main() -> None:
+def _write_progress(path: str | None, state: str, iteration: int, total: int, current: float, best: float, temperature: float, started: float) -> None:
+    if not path:
+        return
+    progress = {
+        "schema_version": "1.0",
+        "generated_by": "uctp-sa",
+        "created_at": utc_now(),
+        "state": state,
+        "iteration": iteration,
+        "total_iteraciones": total,
+        "costo_actual": float(current),
+        "mejor_costo": float(best),
+        "temperatura": float(temperature),
+        "segundos_transcurridos": float(time.monotonic() - started),
+        "updated_at": utc_now(),
+    }
+    validate_document(EstadoProgreso, progress, "progress")
+    atomic_write_json(path, progress)
+
+def _emit_error(args: argparse.Namespace, code: int, error_type: str, message: str, path: str | None = None) -> None:
+    if getattr(args, "json_errors", False):
+        payload = {"code": code, "error_type": error_type, "message": message, "path": path}
+        sys.stderr.write(json.dumps(payload, ensure_ascii=False) + "\n")
+    else:
+        sys.stderr.write(str(message).rstrip() + "\n")
+
+def _run() -> None:
     args = build_parser().parse_args()
     if args.command == "generate":
         if args.profile == "custom":
@@ -123,8 +174,10 @@ def main() -> None:
             raise SystemExit("Error de validación:\n" + "\n".join(instance_errors + solution_errors))
         output = Path(args.output)
         output.mkdir(parents=True, exist_ok=True)
-        (output / "instance.json").write_text(json.dumps(instance, ensure_ascii=False, indent=2), encoding="utf-8")
-        (output / "reference_solution.json").write_text(json.dumps(solution, ensure_ascii=False, indent=2), encoding="utf-8")
+        validate_document(Instancia, instance, "instance")
+        validate_document(Solucion, solution, "solution")
+        atomic_write_json(output / "instance.json", instance)
+        atomic_write_json(output / "reference_solution.json", solution)
         print(f"Instancia creada: {output / 'instance.json'}")
         print(f"Solución testigo: {output / 'reference_solution.json'}")
         print(f"Secciones: {len(instance['sections'])} | Estudiantes: {len(instance['students'])} | "
@@ -133,44 +186,83 @@ def main() -> None:
     if args.command == "verify":
         instance = json.loads(Path(args.instance).read_text(encoding="utf-8"))
         solution = json.loads(Path(args.solution).read_text(encoding="utf-8"))
+        validate_document(Instancia, instance, "instance")
+        validate_document(Solucion, solution, "solution")
+        mismatch = validate_solution_identity(instance, solution)
+        if mismatch:
+            raise SystemExit(2)
         report = verify_solution(instance, solution)
-        if args.output:
-            output = Path(args.output)
-            output.parent.mkdir(parents=True, exist_ok=True)
-            output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        student_report = build_student_report(instance, solution)
+        validate_document(ReporteEstudiantes, student_report, "student_report")
+        report_path = Path(args.output) if args.output else Path("report.json")
+        atomic_write_json(report_path, report)
+        student_path = report_path.with_name("report_students.json")
+        atomic_write_json(student_path, student_report)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         if not report["feasible"]:
             raise SystemExit(1)
         return
     if args.command == "baseline":
         instance = json.loads(Path(args.instance).read_text(encoding="utf-8"))
+        validate_document(Instancia, instance, "instance")
+
         try:
             solution = build_greedy_baseline(instance, args.seed)
         except BaselineFailure as exc:
             raise SystemExit(str(exc))
         output = Path(args.output)
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps(solution, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(output, solution)
         print(f"Línea base voraz creada: {output}")
         return
     if args.command == "sa":
         instance = json.loads(Path(args.instance).read_text(encoding="utf-8"))
+        validate_document(Instancia, instance, "instance")
 
         if args.initial:
             initial_solution = json.loads(Path(args.initial).read_text(encoding="utf-8"))
+            validate_document(Solucion, initial_solution, "solution")
+            if validate_solution_identity(instance, initial_solution):
+                raise SystemExit(2)
             init_name = "explicit"
         elif args.init == "witness":
             witness_path = Path(args.instance).with_name("reference_solution.json")
             if not witness_path.exists():
-                raise SystemExit(f"No se encontró el testigo: {witness_path}")
+                raise SystemExit(2)
             initial_solution = json.loads(witness_path.read_text(encoding="utf-8"))
+            validate_document(Solucion, initial_solution, "solution")
             init_name = "witness"
         else:
             initial_solution = build_greedy_baseline(instance, args.seed)
             init_name = "baseline"
 
+        initial_report = verify_solution(instance, initial_solution)
+        if not initial_report["feasible"]:
+            _emit_error(args, 3, "infeasible_initial", "La solución inicial es infactible", args.initial)
+            raise SystemExit(3)
+
         output = Path(args.output)
-        output.parent.mkdir(parents=True, exist_ok=True)
+        started = time.monotonic()
+        cancelled = {"value": False}
+
+        def on_signal(signum, frame):
+            cancelled["value"] = True
+
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            try:
+                signal.signal(sig, on_signal)
+            except ValueError:
+                pass
+
+        def cancel_check():
+            return cancelled["value"] or (bool(args.cancel_file) and Path(args.cancel_file).exists())
+
+        def progress_callback(iteration, current, best, temperature):
+            _write_progress(args.progress_file, "running", iteration, args.iterations, current, best, temperature, started)
+
+        _write_progress(args.progress_file, "queued", 0, args.iterations, 0.0, 0.0, 100.0, started)
+        _write_progress(args.progress_file, "running", 0, args.iterations, 0.0, 0.0, 100.0, started)
+
         try:
             best_solution = simulated_annealing_move(
                 instance,
@@ -184,21 +276,100 @@ def main() -> None:
                 move_interchange=args.move_interchange,
                 move_room=args.move_room,
                 audit_every=args.audit_every,
+                cancel_check=cancel_check,
+                progress_callback=progress_callback,
+                progress_every=args.progress_every,
             )
         except (SAError, BaselineFailure) as exc:
-            raise SystemExit(f"Error en SA: {exc}")
+            _write_progress(args.progress_file, "failed", 0, args.iterations, 0.0, 0.0, 100.0, started)
+            _emit_error(args, 1, "unexpected", str(exc), args.output)
+            raise SystemExit(1)
+
         best_solution["sa_metadata"]["initialization"] = init_name
-        output.write_text(json.dumps(best_solution, ensure_ascii=False, indent=2), encoding="utf-8")
+        validate_document(Solucion, best_solution, "solution")
+        final_report = verify_solution(instance, best_solution)
+        if not final_report["feasible"]:
+            _emit_error(args, 1, "invalid_solution", "La mejor solución no es factible", args.output)
+            raise SystemExit(1)
+        atomic_write_json(output, best_solution)
+
+        effective_parameters = {
+            "seed": args.seed,
+            "iterations": args.iterations,
+            "maximum_seconds": args.seconds,
+            "temperature": 100.0,
+            "final_temperature": 0.05,
+            "w": args.w,
+            "p": 3.0,
+            "tope_diario": 4,
+            "curve_interval": args.curve_interval,
+            "move_move": args.move_move,
+            "move_interchange": args.move_interchange,
+            "move_room": args.move_room,
+            "audit_every": args.audit_every,
+        }
+        bitacora = build_bitacora(instance, args.seed, effective_parameters)
+        bitacora_path = output.with_name("bitacora.json")
+        validate_document(Bitacora, bitacora, "log")
+        atomic_write_json(bitacora_path, bitacora)
+
+        stopped_by = best_solution["sa_metadata"].get("stopped_by")
+        if stopped_by == "cancelled":
+            final_state = "cancelled"
+        elif stopped_by == "time_limit":
+            final_state = "finished"
+        else:
+            final_state = "finished"
+        meta = best_solution["sa_metadata"]
+        _write_progress(args.progress_file, final_state, meta["iterations"], args.iterations,
+                        meta.get("cost_best", meta.get("cost_current_final", 0.0)), meta.get("cost_best", 0.0),
+                        meta.get("temperature_final", 0.05), started)
+
         print(f"Mejor solución encontrada: {output}")
+        if stopped_by == "cancelled":
+            raise SystemExit(5)
+        if stopped_by == "time_limit":
+            raise SystemExit(4)
         return
     if args.command == "compare":
         instance = json.loads(Path(args.instance).read_text(encoding="utf-8"))
         baseline_report = json.loads(Path(args.baseline).read_text(encoding="utf-8"))
         optimized_report = json.loads(Path(args.optimized).read_text(encoding="utf-8"))
-        report = compare_reports(instance, baseline_report, optimized_report)
+        validate_document(Instancia, instance, "instance")
+        validate_document(ReporteVerificador, baseline_report, "verifier_report")
+        validate_document(ReporteVerificador, optimized_report, "verifier_report")
+        for solution_path in (getattr(args, "baseline_solution", None), getattr(args, "optimized_solution", None)):
+            if solution_path:
+                solution = json.loads(Path(solution_path).read_text(encoding="utf-8"))
+                validate_document(Solucion, solution, "solution")
+                if validate_solution_identity(instance, solution):
+                    raise SystemExit(2)
+        baseline_students = None
+        optimized_students = None
+        if getattr(args, "baseline_students", None):
+            baseline_students = json.loads(Path(args.baseline_students).read_text(encoding="utf-8"))
+        elif getattr(args, "baseline_solution", None):
+            baseline_solution = json.loads(Path(args.baseline_solution).read_text(encoding="utf-8"))
+            baseline_students = build_student_report(instance, baseline_solution, args.tope_diario)
+        if getattr(args, "optimized_students", None):
+            optimized_students = json.loads(Path(args.optimized_students).read_text(encoding="utf-8"))
+        elif getattr(args, "optimized_solution", None):
+            optimized_solution = json.loads(Path(args.optimized_solution).read_text(encoding="utf-8"))
+            optimized_students = build_student_report(instance, optimized_solution, args.tope_diario)
+        if baseline_students:
+            validate_document(ReporteEstudiantes, baseline_students, "student_report")
+        if optimized_students:
+            validate_document(ReporteEstudiantes, optimized_students, "student_report")
+        report = compare_reports(
+            instance, baseline_report, optimized_report,
+            baseline_students=baseline_students,
+            optimized_students=optimized_students,
+            w=args.w, p=args.p, tope_diario=args.tope_diario,
+        )
+        validate_document(Comparacion, report, "comparison")
         output = Path(args.output)
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(output, report)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return
     if args.command == "experiment":
@@ -249,3 +420,67 @@ def main() -> None:
             print("Sensibilidad:", json.dumps(sensitivity, ensure_ascii=False, indent=2))
         print("Wilcoxon:", json.dumps(summary["wilcoxon"], ensure_ascii=False))
         return
+    if args.command == "schema":
+        if args.schema_command == "export":
+            models = {
+                "instancia": Instancia,
+                "solucion": Solucion,
+                "reporte_verificador": ReporteVerificador,
+                "reporte_estudiantes": ReporteEstudiantes,
+                "bitacora": Bitacora,
+                "comparacion": Comparacion,
+                "resumen_experimento": ResumenExperimento,
+                "estado_progreso": EstadoProgreso,
+            }
+            out = Path(args.out)
+            out.mkdir(parents=True, exist_ok=True)
+            for name, model in models.items():
+                atomic_write_json(out / f"{name}.schema.json", model.model_json_schema())
+            print("Esquemas exportados:", ", ".join(str(out / f"{name}.schema.json") for name in models))
+        return
+
+def main() -> None:
+    json_errors = "--json-errors" in sys.argv
+    try:
+        _run()
+    except SystemExit as exc:
+        code = exc.code if isinstance(exc.code, int) else 1
+        if code not in (0, 4, 5):
+            if json_errors:
+                sys.stderr.write(json.dumps({
+                    "code": code,
+                    "error_type": "invalid_input" if code == 2 else "unexpected",
+                    "message": str(exc.code) if exc.code is not None else "Error",
+                    "path": None,
+                }, ensure_ascii=False) + "\n")
+        raise
+    except ValidationError as exc:
+        if json_errors:
+            for error in exc.errors():
+                sys.stderr.write(json.dumps({
+                    "code": 2,
+                    "error_type": "invalid_input",
+                    "message": error["msg"],
+                    "path": error["loc"][-1] if error["loc"] else None,
+                }, ensure_ascii=False) + "\n")
+        else:
+            for error in exc.errors():
+                sys.stderr.write(f"Error de validación en {error['loc'][-1] if error['loc'] else 'entrada'}: {error['msg']}\n")
+        raise SystemExit(2)
+    except (json.JSONDecodeError, ValueError) as exc:
+        if json_errors:
+            sys.stderr.write(json.dumps({"code": 2, "error_type": "invalid_input", "message": str(exc), "path": None}, ensure_ascii=False) + "\n")
+        else:
+            sys.stderr.write(str(exc) + "\n")
+        raise SystemExit(2)
+    except Exception as exc:
+        if json_errors:
+            sys.stderr.write(json.dumps({
+                "code": 1,
+                "error_type": "unexpected",
+                "message": str(exc),
+                "path": None,
+            }, ensure_ascii=False) + "\n")
+        else:
+            sys.stderr.write(str(exc) + "\n")
+        raise SystemExit(1)
