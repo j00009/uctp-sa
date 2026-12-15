@@ -1,0 +1,235 @@
+from __future__ import annotations
+import argparse
+import json
+from pathlib import Path
+from .config import config_from_profile, GeneratorConfig, load_grid, DEFAULT_DAYS, DEFAULT_BLOCKS
+from .generator import generate_instance
+from .validation import validate_instance, validate_solution
+from .verifier import verify_solution
+from .baseline import BaselineFailure, build_greedy_baseline
+from .sa import SAError, simulated_annealing_move
+from .comparison import compare_reports
+from .experiment import DEFAULT_SEEDS, run_experiment
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="uctp-sa", description="Generador de instancias UCTP-SA")
+    sub = parser.add_subparsers(dest="command", required=True)
+    gen = sub.add_parser("generate", help="Generar una instancia sintética")
+    gen.add_argument("--profile", choices=["low", "medium", "high", "custom"], default="low")
+    gen.add_argument("--sections", type=int)
+    gen.add_argument("--students", type=int)
+    gen.add_argument("--teachers", type=int)
+    gen.add_argument("--rooms", type=int)
+    gen.add_argument("--sessions-per-section", type=int, default=2)
+    gen.add_argument("--days", type=int, default=5)
+    gen.add_argument("--blocks-per-day", type=int, default=6)
+    gen.add_argument("--grid", help="JSON con days y time_blocks")
+    gen.add_argument("--seed", type=int, default=1001)
+    gen.add_argument("--availability-ratio", type=float, default=0.85)
+    gen.add_argument("--enrollments-min", type=int, default=2)
+    gen.add_argument("--enrollments-max", type=int, default=5)
+    gen.add_argument("--output", default="output/instance")
+
+    verify = sub.add_parser("verify", help="Verificar una solución y calcular ventanas")
+    verify.add_argument("--instance", required=True, help="Ruta a instance.json")
+    verify.add_argument("--solution", required=True, help="Ruta al archivo de solución")
+    verify.add_argument("--output", help="Ruta opcional para reporte JSON")
+
+    baseline = sub.add_parser("baseline", help="Construir una línea base voraz independiente")
+    baseline.add_argument("--instance", required=True, help="Ruta a instance.json")
+    baseline.add_argument("--output", required=True, help="Ruta para baseline_solution.json")
+    baseline.add_argument("--seed", type=int, default=None, help="Semilla reservada para desempates futuros")
+
+    sa = sub.add_parser("sa", help="Optimizar con movimientos usando Simulated Annealing")
+    sa.add_argument("--instance", required=True)
+    sa.add_argument("--initial", help="Ruta explícita de solución inicial factible")
+    sa.add_argument("--init", choices=["witness", "baseline"], default="baseline", help="Inicialización: testigo del generador o línea base")
+    sa.add_argument("--output", required=True)
+    sa.add_argument("--seed", type=int, default=101)
+    sa.add_argument("--seconds", type=float, default=180.0)
+    sa.add_argument("--iterations", type=int, default=36000, help="Máximo configurable de iteraciones; los segundos son un tope de seguridad")
+    sa.add_argument("--curve-interval", type=int, default=200, help="Registrar costo y temperatura cada N iteraciones")
+    sa.add_argument("--w", type=float, default=2.0)
+    sa.add_argument("--move-move", type=int, default=55)
+    sa.add_argument("--move-interchange", type=int, default=35)
+    sa.add_argument("--move-room", type=int, default=10)
+
+    compare = sub.add_parser("compare", help="Comparar ventanas de línea base y solución SA")
+    compare.add_argument("--instance", required=True)
+    compare.add_argument("--baseline", required=True)
+    compare.add_argument("--optimized", required=True)
+    compare.add_argument("--output", required=True)
+
+    experiment = sub.add_parser("experiment", help="Ejecutar experimento comparativo con tres configuraciones SA")
+    experiment.add_argument("--profile", choices=["low", "medium", "high"], default="low")
+    experiment.add_argument("--seeds", type=int, default=5, help="Cantidad de semillas nuevas de la lista oficial")
+    experiment.add_argument("--iterations", type=int, default=36000)
+    experiment.add_argument("--init", choices=["baseline", "witness"], default="baseline")
+
+    return parser
+
+def main() -> None:
+    args = build_parser().parse_args()
+    if args.command == "generate":
+        if args.profile == "custom":
+            required = ["sections", "students", "teachers", "rooms"]
+            missing = [x for x in required if getattr(args, x) is None]
+            if missing:
+                raise SystemExit(f"Para --profile custom debes indicar: {', '.join('--' + x for x in missing)}")
+            values = {
+                "sections": args.sections, "students": args.students,
+                "teachers": args.teachers, "rooms": args.rooms,
+            }
+        else:
+            values = {}
+            for name in ("sections", "students", "teachers", "rooms"):
+                value = getattr(args, name)
+                if value is not None:
+                    values[name] = value
+
+        if args.grid:
+            days, blocks = load_grid(args.grid)
+        else:
+            if args.days > len(DEFAULT_DAYS):
+                days = [f"DIA_{i+1}" for i in range(args.days)]
+            else:
+                days = DEFAULT_DAYS[:args.days]
+            if args.blocks_per_day > len(DEFAULT_BLOCKS):
+                blocks = [
+                    {"id": f"B{i+1}", "start": f"{8+i:02d}:00", "end": f"{9+i:02d}:30"}
+                    for i in range(args.blocks_per_day)
+                ]
+            else:
+                blocks = DEFAULT_BLOCKS[:args.blocks_per_day]
+
+        cfg = GeneratorConfig(
+            **values,
+            sessions_per_section=args.sessions_per_section,
+            seed=args.seed,
+            student_enrollments_min=args.enrollments_min,
+            student_enrollments_max=args.enrollments_max,
+            teacher_availability_ratio=args.availability_ratio,
+            days=days,
+            time_blocks=blocks,
+        ).normalized()
+        instance, solution = generate_instance(cfg)
+        instance_errors = validate_instance(instance)
+        solution_errors = validate_solution(instance, solution)
+        if instance_errors or solution_errors:
+            raise SystemExit("Error de validación:\n" + "\n".join(instance_errors + solution_errors))
+        output = Path(args.output)
+        output.mkdir(parents=True, exist_ok=True)
+        (output / "instance.json").write_text(json.dumps(instance, ensure_ascii=False, indent=2), encoding="utf-8")
+        (output / "reference_solution.json").write_text(json.dumps(solution, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Instancia creada: {output / 'instance.json'}")
+        print(f"Solución testigo: {output / 'reference_solution.json'}")
+        print(f"Secciones: {len(instance['sections'])} | Estudiantes: {len(instance['students'])} | "
+              f"Sesiones: {len(instance['sessions'])} | Inscripciones: {len(instance['enrollments'])}")
+        print("Validación: OK (instancia y solución testigo factibles)")
+    if args.command == "verify":
+        instance = json.loads(Path(args.instance).read_text(encoding="utf-8"))
+        solution = json.loads(Path(args.solution).read_text(encoding="utf-8"))
+        report = verify_solution(instance, solution)
+        if args.output:
+            output = Path(args.output)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        if not report["feasible"]:
+            raise SystemExit(1)
+        return
+    if args.command == "baseline":
+        instance = json.loads(Path(args.instance).read_text(encoding="utf-8"))
+        try:
+            solution = build_greedy_baseline(instance, args.seed)
+        except BaselineFailure as exc:
+            raise SystemExit(str(exc))
+        output = Path(args.output)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(solution, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Línea base voraz creada: {output}")
+        return
+    if args.command == "sa":
+        instance = json.loads(Path(args.instance).read_text(encoding="utf-8"))
+
+        if args.initial:
+            initial_solution = json.loads(Path(args.initial).read_text(encoding="utf-8"))
+            init_name = "explicit"
+        elif args.init == "witness":
+            witness_path = Path(args.instance).with_name("reference_solution.json")
+            if not witness_path.exists():
+                raise SystemExit(f"No se encontró el testigo: {witness_path}")
+            initial_solution = json.loads(witness_path.read_text(encoding="utf-8"))
+            init_name = "witness"
+        else:
+            initial_solution = build_greedy_baseline(instance, args.seed)
+            init_name = "baseline"
+
+        output = Path(args.output)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            best_solution = simulated_annealing_move(
+                instance,
+                initial_solution,
+                seed=args.seed,
+                max_iterations=args.iterations,
+                maximum_seconds=args.seconds,
+                curve_interval=args.curve_interval,
+                w=args.w,
+                move_move=args.move_move,
+                move_interchange=args.move_interchange,
+                move_room=args.move_room,
+            )
+        except (SAError, BaselineFailure) as exc:
+            raise SystemExit(f"Error en SA: {exc}")
+        best_solution["sa_metadata"]["initialization"] = init_name
+        output.write_text(json.dumps(best_solution, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Mejor solución encontrada: {output}")
+        return
+    if args.command == "compare":
+        instance = json.loads(Path(args.instance).read_text(encoding="utf-8"))
+        baseline_report = json.loads(Path(args.baseline).read_text(encoding="utf-8"))
+        optimized_report = json.loads(Path(args.optimized).read_text(encoding="utf-8"))
+        report = compare_reports(instance, baseline_report, optimized_report)
+        output = Path(args.output)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return
+    if args.command == "experiment":
+        count = args.seeds
+        if count < 1:
+            raise SystemExit("--seeds debe ser al menos 1")
+        selected_seeds = DEFAULT_SEEDS[:count]
+        if count > len(DEFAULT_SEEDS):
+            selected_seeds = DEFAULT_SEEDS
+        print("Semillas oficiales:", ", ".join(str(seed) for seed in selected_seeds))
+        summary = run_experiment(args.profile, selected_seeds, args.iterations, args.init)
+
+        print("\nSemilla | Base | (a) | Red. | (b) | Red. | (c) | Red. | Conf. | Disc. interno/verificador")
+        print("--------|------|-----|------|-----|------|-----|------|-------|--------------------------")
+        for row in summary["rows"]:
+            configs = row["configurations"]
+            discrepancy = any(configs[name]["discrepancy"] for name in configs)
+            conflict = max(configs[name]["hard_conflicts"] for name in configs)
+            print(
+                f"{row['seed']} | {row['baseline_windows']} | "
+                f"{configs['a_original']['windows']} | {configs['a_original']['reduction_percent']:.2f}% | "
+                f"{configs['b_calibrated']['windows']} | {configs['b_calibrated']['reduction_percent']:.2f}% | "
+                f"{configs['c_calibrated_l']['windows']} | {configs['c_calibrated_l']['reduction_percent']:.2f}% | "
+                f"{conflict} | {'sí' if discrepancy else 'no'}"
+            )
+
+        print("\nPromedio / mínimo / máximo de reducción:")
+        for name in ("a_original", "b_calibrated", "c_calibrated_l"):
+            stats = summary["statistics"][name]
+            print(f"{name}: {stats['average']:.2f}% / {stats['minimum']:.2f}% / {stats['maximum']:.2f}%")
+
+        print("\nVeredicto 10%:", "CUMPLE" if summary["verdict_10_percent"] else "NO CUMPLE")
+        print("Mejor configuración:", summary["best_configuration"])
+        print("Línea base oficial por semilla:", summary["official_baseline_values"])
+        print("Explicación:", summary["official_baseline_explanation"])
+        if summary["diagnosis"]:
+            print("Diagnóstico:", json.dumps(summary["diagnosis"], ensure_ascii=False))
+        print("Resumen guardado en:", Path("output") / "experiments" / args.profile / "experiment_summary.json")
+        return
