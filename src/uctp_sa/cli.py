@@ -53,6 +53,7 @@ def build_parser() -> argparse.ArgumentParser:
     sa.add_argument("--move-move", type=int, default=55)
     sa.add_argument("--move-interchange", type=int, default=35)
     sa.add_argument("--move-room", type=int, default=10)
+    sa.add_argument("--audit-every", type=int, default=0, help="Recalcular costo completo cada N iteraciones; 0 desactiva")
 
     compare = sub.add_parser("compare", help="Comparar ventanas de línea base y solución SA")
     compare.add_argument("--instance", required=True)
@@ -179,6 +180,7 @@ def main() -> None:
                 move_move=args.move_move,
                 move_interchange=args.move_interchange,
                 move_room=args.move_room,
+                audit_every=args.audit_every,
             )
         except (SAError, BaselineFailure) as exc:
             raise SystemExit(f"Error en SA: {exc}")
