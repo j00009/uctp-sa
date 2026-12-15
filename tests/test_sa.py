@@ -75,6 +75,28 @@ def test_internal_windows_match_verifier_for_20_feasible_solutions():
         assert internal_windows == report["windows"]["total"]
 
 
+def test_internal_e_matches_verifier_for_20_feasible_solutions():
+    config = GeneratorConfig(
+        sections=6, students=20, teachers=3, rooms=4,
+        sessions_per_section=2, seed=77,
+        days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+        time_blocks=[
+            {"id": "A", "start": "08:00", "end": "09:30"},
+            {"id": "B", "start": "09:45", "end": "11:15"},
+            {"id": "C", "start": "11:30", "end": "13:00"},
+        ],
+    ).normalized()
+    instance, _ = generate_instance(config)
+
+    for seed in range(200, 220):
+        solution = build_greedy_baseline(instance, seed=seed)
+        assignments = {a["session_id"]: dict(a) for a in solution["assignments"]}
+        details = _cost_details(instance, assignments, w=2.0, p=3.0, tope_diario=4)
+        report = verify_solution(instance, solution, tope_diario=4)
+        assert report["feasible"] is True
+        assert int(details["E"]) == report["daily_load"]["E"]
+
+
 def test_sa_log_tracks_counters_curve_and_best_solution():
     config = GeneratorConfig(
         sections=6,
@@ -184,9 +206,11 @@ def test_incremental_cost_matches_full_for_200_moves_and_moves_are_reversible():
         assert incremental_windows == full_windows
         assert incremental_single == full_single
 
-        _, _full_e, _full_max = (0, 0, 0)
-        full_incremental_cost = full_windows + 2.0 * full_single + 3.0 * incremental_e
-        assert incremental_cost == full_incremental_cost
+        full_details = _cost_details(instance, after, w=2.0, p=3.0, tope_diario=4)
+        assert incremental_cost == float(full_details["cost"])
+        assert incremental_windows == int(full_details["windows"])
+        assert incremental_single == int(full_details["U"])
+        assert incremental_e == int(full_details["E"])
 
         neighborhood.undo(move)
         assert assignments == before

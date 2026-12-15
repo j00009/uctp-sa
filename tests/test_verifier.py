@@ -1,4 +1,5 @@
 from copy import deepcopy
+import pytest
 
 from uctp_sa.config import config_from_profile
 from uctp_sa.generator import generate_instance
@@ -55,3 +56,35 @@ def test_verifier_detects_availability_and_room_capacity_violations():
 
     assert report["feasible"] is False
     assert report["conflicts"]["teacher_availability"] >= 1
+
+
+@pytest.mark.parametrize("classes,expected_e", [(4, 0), (5, 1), (6, 2)])
+def test_daily_overload_e_examples(classes, expected_e):
+    block_ids = [f"B{i}" for i in range(1, 7)]
+    instance = {
+        "schema_version": "0.1",
+        "metadata": {"instance_id": "fixture-e"},
+        "grid": {
+            "days": ["LUNES"],
+            "time_blocks": [{"id": bid, "start": "08:00", "end": "09:00"} for bid in block_ids],
+        },
+        "students": [{"id": "EST1"}],
+        "teachers": [{"id": "T1"}],
+        "rooms": [{"id": "R1", "capacity": 100}],
+        "sections": [{"id": "SEC1", "teacher_id": "T1", "capacity": 10, "enrolled_count": 1}],
+        "sessions": [{"id": f"SEC1_S{i}", "section_id": "SEC1", "session_number": i} for i in range(1, classes + 1)],
+        "enrollments": [{"student_id": "EST1", "section_id": "SEC1"}],
+        "teacher_availability": [{"teacher_id": "T1", "day": "LUNES", "block_id": bid} for bid in block_ids],
+    }
+    solution = {
+        "solution_version": "0.1",
+        "assignments": [
+            {"session_id": f"SEC1_S{i}", "section_id": "SEC1", "teacher_id": "T1", "day": "LUNES", "block_id": block_ids[i - 1], "room_id": "R1"}
+            for i in range(1, classes + 1)
+        ],
+    }
+    report = verify_solution(instance, solution, tope_diario=4)
+    assert report["E"] == expected_e
+    assert report["daily_load"]["E"] == expected_e
+    assert report["maximum_classes"] == classes
+    assert report["histogram"]["5+"] == (1 if classes >= 5 else 0)
