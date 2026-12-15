@@ -114,12 +114,18 @@ def run_experiment(profile: str = "low", seeds: list[int] | None = None, iterati
         (seed_dir / "seed_summary.json").write_text(json.dumps(row, ensure_ascii=False, indent=2), encoding="utf-8")
         rows.append(row)
 
-    summary = _summarize(profile, seeds, iterations, rows)
+    summary = _summarize(profile, seeds, iterations, rows, base_dir=root.parent)
     (root / "experiment_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     return summary
 
 
-def _summarize(profile: str, seeds: list[int], iterations: int, rows: list[dict[str, Any]]) -> dict[str, Any]:
+def _summarize(
+    profile: str,
+    seeds: list[int],
+    iterations: int,
+    rows: list[dict[str, Any]],
+    base_dir: str | Path = Path("output") / "experiments",
+) -> dict[str, Any]:
     names = ["a_original", "b_calibrated", "c_calibrated_l", "d_calibrated_l10"]
     statistics: dict[str, Any] = {}
 
@@ -137,7 +143,7 @@ def _summarize(profile: str, seeds: list[int], iterations: int, rows: list[dict[
 
     overlap_values = []
     for seed in seeds:
-        instance_path = Path("output") / "experiments" / profile / f"seed-{seed}" / "instance.json"
+        instance_path = Path(base_dir) / profile / f"seed-{seed}" / "instance.json"
         instance = json.loads(instance_path.read_text(encoding="utf-8"))
         enrollment_count = len(instance["enrollments"])
         student_count = len(instance["students"])
