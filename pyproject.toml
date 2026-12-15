@@ -7,7 +7,7 @@ name = "uctp-sa"
 version = "0.1.0"
 description = "Prototipo de generacion de instancias para UCTP-SA"
 requires-python = ">=3.10"
-dependencies = ["scipy>=1.11"]
+dependencies = ["scipy>=1.11", "pydantic>=2.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]

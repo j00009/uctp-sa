@@ -260,3 +260,14 @@ def test_small_fixture_generate_baseline_sa_verify_compare_e2e():
     assert baseline_report["feasible"] is True
     assert optimized_report["feasible"] is True
     assert optimized_report["hard_conflicts"] == 0
+
+
+def test_build_student_report_has_manual_est1_windows():
+    instance, solution = make_small_verifier_fixture()
+    from uctp_sa.verifier import build_student_report
+    report = build_student_report(instance, solution, tope_diario=4)
+    est1 = next(row for row in report["estudiantes"] if row["id"] == "EST1")
+    assert est1["ventanas_total"] == 2
+    assert est1["dias_con_una_clase"] == 0
+    assert est1["dias"]["LUNES"]["n_clases"] == 3
+    assert est1["dias"]["LUNES"]["ventanas"] == 1

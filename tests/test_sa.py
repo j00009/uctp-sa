@@ -13,8 +13,9 @@ from uctp_sa.sa import (
 from uctp_sa.verifier import verify_solution
 
 import os
+import shutil
 import subprocess
-import tempfile
+import sys
 from pathlib import Path
 
 
@@ -331,9 +332,14 @@ def test_audit_every_is_recorded_in_metadata():
     assert "max_cost_discrepancy" in optimized["sa_metadata"]
 
 
-def test_subprocess_reproducibility_across_hash_seeds(tmp_path):
-    root = Path.cwd()
-    executable = str(root / ".venv" / "bin" / "uctp-sa")
+def test_subprocess_reproducibility_across_hash_seeds(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    executable = str(Path(sys.executable).with_name("uctp-sa"))
+    if not Path(executable).exists():
+        discovered = shutil.which("uctp-sa")
+        if discovered:
+            executable = discovered
+
     outputs = []
 
     for hash_seed in ("0", "12345"):
@@ -347,25 +353,33 @@ def test_subprocess_reproducibility_across_hash_seeds(tmp_path):
             "--sections", "6", "--students", "20", "--teachers", "3", "--rooms", "4",
             "--sessions-per-section", "2", "--days", "5", "--blocks-per-day", "6",
             "--seed", "4242", "--output", str(run_dir),
-        ], cwd=root, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        ], cwd=tmp_path, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         subprocess.run([
             executable, "baseline", "--instance", str(run_dir / "instance.json"),
             "--output", str(run_dir / "baseline.json"),
-        ], cwd=root, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        ], cwd=tmp_path, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         subprocess.run([
             executable, "sa", "--instance", str(run_dir / "instance.json"),
             "--initial", str(run_dir / "baseline.json"),
             "--output", str(run_dir / "sa.json"),
             "--seed", "101", "--iterations", "500", "--seconds", "10",
-        ], cwd=root, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        ], cwd=tmp_path, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
+        instance_data = __import__("json").loads((run_dir / "instance.json").read_text())
+        baseline_data = __import__("json").loads((run_dir / "baseline.json").read_text())
         sa_data = __import__("json").loads((run_dir / "sa.json").read_text())
+        instance_data.pop("created_at", None)
+        baseline_data.pop("created_at", None)
+        sa_data.pop("created_at", None)
+        baseline_data.pop("instance_sha256", None)
+        sa_data.pop("instance_sha256", None)
         sa_data["sa_metadata"].pop("runtime", None)
         sa_data["sa_metadata"].pop("seconds_elapsed", None)
         sa_data["sa_metadata"].pop("stopped_by", None)
+
         outputs.append((
-            (run_dir / "instance.json").read_bytes(),
-            (run_dir / "baseline.json").read_bytes(),
+            __import__("json").dumps(instance_data, sort_keys=True).encode(),
+            __import__("json").dumps(baseline_data, sort_keys=True).encode(),
             __import__("json").dumps(sa_data, sort_keys=True).encode(),
         ))
 

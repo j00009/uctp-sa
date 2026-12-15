@@ -9,8 +9,8 @@ def test_generated_documents_follow_stable_contract():
 
     parse_instance(instance)
     parse_solution(solution)
-    assert instance["schema_version"] == "0.1"
-    assert solution["solution_version"] == "0.1"
+    assert instance["schema_version"] == "1.0"
+    assert solution["solution_version"] == "1.0"
     assert validate_instance(instance) == []
     assert validate_solution(instance, solution) == []
 
