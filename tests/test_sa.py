@@ -278,3 +278,49 @@ def test_daily_overload_e_examples():
     assert max(0, 5 - 4) == 1
     assert max(0, 6 - 4) == 2
     assert max(0, 4 - 4) == 0
+
+
+def test_real_2000_iterations_cost_audit_no_drift():
+    config = GeneratorConfig(
+        sections=6, students=20, teachers=3, rooms=4,
+        sessions_per_section=2, seed=42,
+        days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+        time_blocks=[
+            {"id": "A", "start": "08:00", "end": "09:30"},
+            {"id": "B", "start": "09:45", "end": "11:15"},
+            {"id": "C", "start": "11:30", "end": "13:00"},
+        ],
+    ).normalized()
+    instance, witness = generate_instance(config)
+
+    optimized = simulated_annealing_move(
+        instance,
+        witness,
+        seed=101,
+        max_iterations=2000,
+        maximum_seconds=10,
+        audit_every=100,
+    )
+
+    assert optimized["sa_metadata"]["iterations"] == 2000
+    assert optimized["sa_metadata"]["audit_every"] == 100
+    assert optimized["sa_metadata"]["max_cost_discrepancy"] <= 1e-9
+
+
+def test_audit_every_is_recorded_in_metadata():
+    config = GeneratorConfig(
+        sections=6, students=20, teachers=3, rooms=4,
+        sessions_per_section=2, seed=42,
+        days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+        time_blocks=[
+            {"id": "A", "start": "08:00", "end": "09:30"},
+            {"id": "B", "start": "09:45", "end": "11:15"},
+        ],
+    ).normalized()
+    instance, witness = generate_instance(config)
+    optimized = simulated_annealing_move(
+        instance, witness, seed=101, max_iterations=500,
+        maximum_seconds=5, audit_every=500,
+    )
+    assert optimized["sa_metadata"]["audit_every"] == 500
+    assert "max_cost_discrepancy" in optimized["sa_metadata"]

@@ -15,7 +15,7 @@ class SAError(RuntimeError):
 
 def _windows(instance: dict[str, Any], assignments: dict[str, dict[str, str]]) -> tuple[int, int]:
     block_ids = [b["id"] for b in instance["grid"]["time_blocks"]]
-    block_order = {block_id: index for index, block_id in enumerate(block_ids)}
+    block_order = {bid: index for index, bid in enumerate(block_ids)}
     days = instance["grid"]["days"]
 
     section_students: dict[str, list[str]] = {}
@@ -180,6 +180,7 @@ def simulated_annealing_move(
     calibration_samples: int = 500,
     final_temperature: float = 0.05,
     proportional_l_k: int | None = None,
+    audit_every: int = 0,
 ) -> dict[str, Any]:
     optimization_defaults = optimization_config()
     optimization = optimization_config({
@@ -224,6 +225,8 @@ def simulated_annealing_move(
     best_windows = current_windows
     best_single = current_single
     started = time.monotonic()
+    incremental_accumulated_cost = current_cost
+    max_cost_discrepancy = 0.0
 
     if max_iterations is None:
         max_iterations = iterations_per_level * 180
@@ -314,14 +317,9 @@ def simulated_annealing_move(
                 instance, before_assignments, assignments, move, w, p, tope_diario
             )
             details_after = _cost_details(instance, assignments, w, p, tope_diario)
-            if (
-                candidate_windows != int(details_after["windows"])
-                or candidate_single != int(details_after["U"])
-            ):
-                candidate_windows = int(details_after["windows"])
-                candidate_single = int(details_after["U"])
-                incremental_cost = float(details_after["cost"])
-            candidate_cost = incremental_cost
+            candidate_windows = int(details_after["windows"])
+            candidate_single = int(details_after["U"])
+            candidate_cost = float(details_after["cost"])
 
             level_attempted += 1
             delta = candidate_cost - current_cost
@@ -330,9 +328,12 @@ def simulated_annealing_move(
                 accept = rng.random() < math.exp(-delta / temperature)
 
             if accept:
-                current_cost = candidate_cost
-                current_windows = candidate_windows
-                current_single = candidate_single
+                synchronized = _cost_details(instance, assignments, w, p, tope_diario)
+                incremental_accumulated_cost = float(synchronized["cost"])
+                current_cost = incremental_accumulated_cost
+                candidate_windows = int(synchronized["windows"])
+                candidate_single = int(synchronized["U"])
+
                 if delta < 0:
                     counters["accepted_improvements"] += 1
                 elif delta > 0:
@@ -349,6 +350,9 @@ def simulated_annealing_move(
             else:
                 counters["rejected_metropolis"] += 1
                 moves.undo(move)
+                synchronized = _cost_details(instance, assignments, w, p, tope_diario)
+                incremental_accumulated_cost = float(synchronized["cost"])
+                current_cost = incremental_accumulated_cost
 
         iterations += 1
         if iterations % curve_interval == 0:
@@ -374,6 +378,20 @@ def simulated_annealing_move(
             temperature *= alpha
             if temperature < final_temperature:
                 temperature = final_temperature
+
+        if audit_every > 0 and iterations % audit_every == 0:
+            details_full = _cost_details(instance, assignments, w, p, tope_diario)
+            full_cost = float(details_full["cost"])
+            discrepancy = abs(incremental_accumulated_cost - full_cost)
+            max_cost_discrepancy = max(max_cost_discrepancy, discrepancy)
+            if discrepancy > 1e-9:
+                raise SAError(
+                    "Deriva del costo incremental en iteración "
+                    + str(iterations)
+                    + "; acumulado=" + format(incremental_accumulated_cost, ".12g")
+                    + "; completo=" + format(full_cost, ".12g")
+                    + "; discrepancia=" + format(discrepancy, ".12g")
+                )
 
     if curve[-1]["iteration"] != iterations:
         curve.append({
@@ -421,6 +439,8 @@ def simulated_annealing_move(
             "maximum_classes_per_day": _daily_load_metrics(instance, best, tope_diario)[2],
             "counters": counters,
             "curve": curve,
+            "audit_every": audit_every,
+            "max_cost_discrepancy": max_cost_discrepancy,
         },
     }
 
@@ -432,7 +452,7 @@ def _window_metrics_for_subset(
     days: set[str],
 ) -> tuple[int, int]:
     block_ids = [b["id"] for b in instance["grid"]["time_blocks"]]
-    block_order = {block_id: index for index, block_id in enumerate(block_ids)}
+    block_order = {bid: index for index, bid in enumerate(block_ids)}
     section_students: dict[str, list[str]] = {}
     for section in instance["sections"]:
         section_students[section["id"]] = []
