@@ -11,7 +11,7 @@ from .sa import simulated_annealing_move
 from .verifier import verify_solution
 
 
-DEFAULT_SEEDS = [2027, 2031, 2037, 2041, 2053]
+DEFAULT_SEEDS = [2027, 2031, 2037, 2041, 2053, 2063, 2069, 2081, 2087, 2099]
 
 
 def run_experiment(profile: str = "low", seeds: list[int] | None = None, iterations: int = 36000, init: str = "baseline") -> dict[str, Any]:
@@ -54,6 +54,11 @@ def run_experiment(profile: str = "low", seeds: list[int] | None = None, iterati
                 "calibrate_t0": True,
                 "proportional_l_k": 50,
             },
+            "d_calibrated_l10": {
+                "temperature": 100.0,
+                "calibrate_t0": True,
+                "proportional_l_k": 10,
+            },
         }
 
         for name, parameters in configurations.items():
@@ -89,12 +94,21 @@ def run_experiment(profile: str = "low", seeds: list[int] | None = None, iterati
                 else 0.0
             )
 
+            meta = solution["sa_metadata"]
+            seconds = meta.get("runtime", {}).get("seconds_elapsed", meta.get("seconds_elapsed", 0.0))
+            iterations_per_second = meta["iterations"] / seconds if seconds > 0 else 0.0
             row["configurations"][name] = {
                 "windows": verified_windows,
                 "reduction_percent": reduction,
                 "hard_conflicts": report["hard_conflicts"],
+                "E": report["daily_load"]["E"],
+                "U": report["daily_load"]["U"],
+                "maximum_classes_per_day": report["daily_load"]["maximum_classes_per_student_day"],
+                "histogram": report["daily_load"]["histogram_student_day"],
+                "seconds": seconds,
+                "iterations_per_second": iterations_per_second,
                 "discrepancy": discrepancy,
-                "metadata": solution["sa_metadata"],
+                "metadata": meta,
             }
 
         (seed_dir / "seed_summary.json").write_text(json.dumps(row, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -106,7 +120,7 @@ def run_experiment(profile: str = "low", seeds: list[int] | None = None, iterati
 
 
 def _summarize(profile: str, seeds: list[int], iterations: int, rows: list[dict[str, Any]]) -> dict[str, Any]:
-    names = ["a_original", "b_calibrated", "c_calibrated_l"]
+    names = ["a_original", "b_calibrated", "c_calibrated_l", "d_calibrated_l10"]
     statistics: dict[str, Any] = {}
 
     for name in names:
@@ -150,6 +164,23 @@ def _summarize(profile: str, seeds: list[int], iterations: int, rows: list[dict[
         }
 
     baseline_values = [row["baseline_windows"] for row in rows]
+
+    wilcoxon = {"baseline_vs_best": None, "a_vs_d": None}
+    try:
+        from scipy.stats import wilcoxon as scipy_wilcoxon
+        baseline_windows = [row["baseline_windows"] for row in rows]
+        best_windows = [row["configurations"][best_name]["windows"] for row in rows]
+        if len(rows) >= 2:
+            result = scipy_wilcoxon(baseline_windows, best_windows, alternative="two-sided")
+            wilcoxon["baseline_vs_best"] = {"statistic": float(result.statistic), "p_value": float(result.pvalue)}
+
+            a_windows = [row["configurations"]["a_original"]["windows"] for row in rows]
+            d_windows = [row["configurations"]["d_calibrated_l10"]["windows"] for row in rows]
+            result = scipy_wilcoxon(a_windows, d_windows, alternative="two-sided")
+            wilcoxon["a_vs_d"] = {"statistic": float(result.statistic), "p_value": float(result.pvalue)}
+    except Exception:
+        wilcoxon = {"baseline_vs_best": None, "a_vs_d": None, "error": "scipy Wilcoxon unavailable"}
+
     return {
         "profile": profile,
         "seeds": seeds,
@@ -168,4 +199,84 @@ def _summarize(profile: str, seeds: list[int], iterations: int, rows: list[dict[
             for name in names
         },
         "diagnosis": diagnosis,
+        "wilcoxon": wilcoxon,
     }
+
+
+def run_profile_best(profile: str, seeds: list[int], iterations: int = 36000) -> dict[str, Any]:
+    """Run the c-calibrated proportional-L configuration on a scaled profile."""
+    root = Path("output") / "experiments" / profile
+    rows: list[dict[str, Any]] = []
+    for seed in seeds:
+        seed_dir = root / f"seed-{seed}"
+        seed_dir.mkdir(parents=True, exist_ok=True)
+        instance, _witness = generate_instance(config_from_profile(profile, seed=seed))
+        (seed_dir / "instance.json").write_text(json.dumps(instance, ensure_ascii=False, indent=2), encoding="utf-8")
+        baseline = build_greedy_baseline(instance, seed)
+        (seed_dir / "baseline_solution.json").write_text(json.dumps(baseline, ensure_ascii=False, indent=2), encoding="utf-8")
+        baseline_report = verify_solution(instance, baseline)
+        (seed_dir / "baseline_report.json").write_text(json.dumps(baseline_report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        config_dir = seed_dir / "best_c_calibrated_l"
+        config_dir.mkdir(parents=True, exist_ok=True)
+        solution = simulated_annealing_move(
+            instance, baseline, seed=seed, temperature=100.0,
+            max_iterations=iterations, maximum_seconds=180.0,
+            calibrate_t0=True, final_temperature=0.05,
+            proportional_l_k=50, curve_interval=200,
+        )
+        (config_dir / "solution.json").write_text(json.dumps(solution, ensure_ascii=False, indent=2), encoding="utf-8")
+        report = verify_solution(instance, solution)
+        (config_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        baseline_windows = baseline_report["windows"]["total"]
+        verified_windows = report["windows"]["total"]
+        reduction = (baseline_windows - verified_windows) / baseline_windows * 100.0 if baseline_windows else 0.0
+        meta = solution["sa_metadata"]
+        seconds = meta.get("runtime", {}).get("seconds_elapsed", meta.get("seconds_elapsed", 0.0))
+        rows.append({
+            "seed": seed,
+            "baseline_windows": baseline_windows,
+            "windows": verified_windows,
+            "reduction_percent": reduction,
+            "hard_conflicts": report["hard_conflicts"],
+            "E": report["daily_load"]["E"],
+            "maximum_classes_per_day": report["daily_load"]["maximum_classes_per_student_day"],
+            "seconds": seconds,
+            "iterations_per_second": meta["iterations"] / seconds if seconds > 0 else 0.0,
+        })
+
+    result = {"profile": profile, "seeds": seeds, "iterations": iterations, "rows": rows}
+    (root / "scaled_profile_summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    return result
+
+
+def run_sensitivity(profile: str, seeds: list[int], iterations: int = 36000) -> dict[str, Any]:
+    """Repeat configuration c with T_final 0.05 and 0.20."""
+    root = Path("output") / "experiments" / profile
+    result: dict[str, Any] = {"profile": profile, "seeds": seeds, "iterations": iterations, "final_temperatures": {"0.05": [], "0.20": []}}
+    for seed in seeds:
+        seed_dir = root / f"seed-{seed}"
+        instance = json.loads((seed_dir / "instance.json").read_text(encoding="utf-8"))
+        baseline = json.loads((seed_dir / "baseline_solution.json").read_text(encoding="utf-8"))
+        baseline_report = verify_solution(instance, baseline)
+        for final_temperature in (0.05, 0.20):
+            solution = simulated_annealing_move(
+                instance, baseline, seed=seed, temperature=100.0,
+                max_iterations=iterations, maximum_seconds=180.0,
+                calibrate_t0=True, final_temperature=final_temperature,
+                proportional_l_k=50, curve_interval=200,
+            )
+            report = verify_solution(instance, solution)
+            baseline_windows = baseline_report["windows"]["total"]
+            verified_windows = report["windows"]["total"]
+            reduction = (baseline_windows - verified_windows) / baseline_windows * 100.0 if baseline_windows else 0.0
+            result["final_temperatures"][f"{final_temperature:.2f}"].append({
+                "seed": seed,
+                "windows": verified_windows,
+                "reduction_percent": reduction,
+                "hard_conflicts": report["hard_conflicts"],
+            })
+
+    (root / "sensitivity_summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    return result

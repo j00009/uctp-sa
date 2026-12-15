@@ -9,7 +9,7 @@ from .verifier import verify_solution
 from .baseline import BaselineFailure, build_greedy_baseline
 from .sa import SAError, simulated_annealing_move
 from .comparison import compare_reports
-from .experiment import DEFAULT_SEEDS, run_experiment
+from .experiment import DEFAULT_SEEDS, run_experiment, run_profile_best, run_sensitivity
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="uctp-sa", description="Generador de instancias UCTP-SA")
@@ -63,9 +63,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     experiment = sub.add_parser("experiment", help="Ejecutar experimento comparativo con tres configuraciones SA")
     experiment.add_argument("--profile", choices=["low", "medium", "high"], default="low")
-    experiment.add_argument("--seeds", type=int, default=5, help="Cantidad de semillas nuevas de la lista oficial")
+    experiment.add_argument("--seeds", type=int, default=10, help="Cantidad de semillas oficiales/nuevas")
     experiment.add_argument("--iterations", type=int, default=36000)
     experiment.add_argument("--init", choices=["baseline", "witness"], default="baseline")
+    experiment.add_argument("--medium-seeds", type=int, nargs="+", default=[2103, 2111, 2129])
+    experiment.add_argument("--high-seeds", type=int, nargs="+", default=[2137])
+    experiment.add_argument("--sensitivity", action="store_true", help="Repetir configuración c con T_final 0.05 y 0.20")
 
     return parser
 
@@ -208,8 +211,8 @@ def main() -> None:
         print("Semillas oficiales:", ", ".join(str(seed) for seed in selected_seeds))
         summary = run_experiment(args.profile, selected_seeds, args.iterations, args.init)
 
-        print("\nSemilla | Base | (a) | Red. | (b) | Red. | (c) | Red. | Conf. | Disc. interno/verificador")
-        print("--------|------|-----|------|-----|------|-----|------|-------|--------------------------")
+        print("\nSemilla | Base | (a) | Red. | (b) | Red. | (c) | Red. | (d) | Red. | Conf. | Disc. interno/verificador")
+        print("--------|------|-----|------|-----|------|-----|------|-----|------|-------|--------------------------")
         for row in summary["rows"]:
             configs = row["configurations"]
             discrepancy = any(configs[name]["discrepancy"] for name in configs)
@@ -219,11 +222,12 @@ def main() -> None:
                 f"{configs['a_original']['windows']} | {configs['a_original']['reduction_percent']:.2f}% | "
                 f"{configs['b_calibrated']['windows']} | {configs['b_calibrated']['reduction_percent']:.2f}% | "
                 f"{configs['c_calibrated_l']['windows']} | {configs['c_calibrated_l']['reduction_percent']:.2f}% | "
+                f"{configs['d_calibrated_l10']['windows']} | {configs['d_calibrated_l10']['reduction_percent']:.2f}% | "
                 f"{conflict} | {'sí' if discrepancy else 'no'}"
             )
 
         print("\nPromedio / mínimo / máximo de reducción:")
-        for name in ("a_original", "b_calibrated", "c_calibrated_l"):
+        for name in ("a_original", "b_calibrated", "c_calibrated_l", "d_calibrated_l10"):
             stats = summary["statistics"][name]
             print(f"{name}: {stats['average']:.2f}% / {stats['minimum']:.2f}% / {stats['maximum']:.2f}%")
 
@@ -234,4 +238,14 @@ def main() -> None:
         if summary["diagnosis"]:
             print("Diagnóstico:", json.dumps(summary["diagnosis"], ensure_ascii=False))
         print("Resumen guardado en:", Path("output") / "experiments" / args.profile / "experiment_summary.json")
+        if args.profile == "low" and args.medium_seeds:
+            medium = run_profile_best("medium", args.medium_seeds, args.iterations)
+            print("Perfil medio:", json.dumps(medium, ensure_ascii=False, indent=2))
+        if args.profile == "low" and args.high_seeds:
+            high = run_profile_best("high", args.high_seeds, args.iterations)
+            print("Perfil alto:", json.dumps(high, ensure_ascii=False, indent=2))
+        if args.profile == "low" and args.sensitivity:
+            sensitivity = run_sensitivity("low", selected_seeds, args.iterations)
+            print("Sensibilidad:", json.dumps(sensitivity, ensure_ascii=False, indent=2))
+        print("Wilcoxon:", json.dumps(summary["wilcoxon"], ensure_ascii=False))
         return

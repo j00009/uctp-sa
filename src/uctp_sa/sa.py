@@ -247,8 +247,8 @@ def simulated_annealing_move(
             raise SAError("proportional_l_k debe ser al menos 1")
         iterations_per_level = proportional_l_k * len(instance["sessions"])
 
-    if not 0.05 <= final_temperature <= 0.1:
-        raise SAError("final_temperature debe estar entre 0.05 y 0.1")
+    if not 0.05 <= final_temperature <= 0.2:
+        raise SAError("final_temperature debe estar entre 0.05 y 0.2")
     levels = max(2, (max_iterations + iterations_per_level - 1) // iterations_per_level)
     alpha = calculate_alpha(temperature, final_temperature, levels)
 
