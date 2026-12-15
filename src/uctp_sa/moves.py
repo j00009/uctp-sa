@@ -123,7 +123,7 @@ class FeasibleMoves:
         return result
 
     def move(self) -> Move | None:
-        session_ids = list(self.assignments)
+        session_ids = sorted(self.assignments)
         self.rng.shuffle(session_ids)
         for session_id in session_ids:
             old = dict(self.assignments[session_id])
@@ -191,7 +191,7 @@ class FeasibleMoves:
         return None
 
     def interchange(self) -> Move | None:
-        session_ids = list(self.assignments)
+        session_ids = sorted(self.assignments)
         if len(session_ids) < 2:
             return None
         first_id = self.rng.choice(session_ids)
@@ -216,7 +216,7 @@ class FeasibleMoves:
         return None
 
     def reassign_room(self) -> Move | None:
-        session_ids = list(self.assignments)
+        session_ids = sorted(self.assignments)
         self.rng.shuffle(session_ids)
         teachers, rooms, _ = self._slot_masks()
         for session_id in session_ids:
