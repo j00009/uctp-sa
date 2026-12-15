@@ -1,0 +1,518 @@
+from __future__ import annotations
+
+import math
+import time
+from random import Random
+from typing import Any
+
+from .moves import FeasibleMoves, Move, daily_overload_metrics
+from .config import optimization_config
+
+
+class SAError(RuntimeError):
+    pass
+
+
+def _windows(instance: dict[str, Any], assignments: dict[str, dict[str, str]]) -> tuple[int, int]:
+    block_ids = [b["id"] for b in instance["grid"]["time_blocks"]]
+    block_order = {block_id: index for index, block_id in enumerate(block_ids)}
+    days = instance["grid"]["days"]
+
+    section_students: dict[str, list[str]] = {}
+    for section in instance["sections"]:
+        section_students[section["id"]] = []
+    for enrollment in instance["enrollments"]:
+        section_students.setdefault(enrollment["section_id"], []).append(enrollment["student_id"])
+
+    occupied: dict[str, dict[str, set[str]]] = {
+        student["id"]: {day: set() for day in days}
+        for student in instance["students"]
+    }
+    for assignment in assignments.values():
+        for student_id in section_students.get(assignment["section_id"], []):
+            occupied[student_id][assignment["day"]].add(assignment["block_id"])
+
+    total_windows = 0
+    single_class_days = 0
+    for student_schedule in occupied.values():
+        for day_occupied in student_schedule.values():
+            if len(day_occupied) == 1:
+                single_class_days += 1
+            if len(day_occupied) < 2:
+                continue
+            indices = [block_order[x] for x in day_occupied]
+            for index in range(min(indices), max(indices) + 1):
+                if block_ids[index] not in day_occupied:
+                    total_windows += 1
+    return total_windows, single_class_days
+
+
+def _assignment_conflicts(instance: dict[str, Any], assignments: dict[str, dict[str, str]]) -> int:
+    sections = {s["id"]: s for s in instance["sections"]}
+    rooms = {r["id"]: r for r in instance["rooms"]}
+    availability = {
+        (x["teacher_id"], x["day"], x["block_id"])
+        for x in instance["teacher_availability"]
+    }
+    section_students: dict[str, list[str]] = {}
+    for section in instance["sections"]:
+        section_students[section["id"]] = []
+    for enrollment in instance["enrollments"]:
+        section_students.setdefault(enrollment["section_id"], []).append(enrollment["student_id"])
+
+    teacher_slots: set[tuple[str, str, str]] = set()
+    room_slots: set[tuple[str, str, str]] = set()
+    student_slots: set[tuple[str, str, str]] = set()
+    section_days: dict[str, set[str]] = {}
+    conflicts = 0
+
+    for assignment in assignments.values():
+        section = sections[assignment["section_id"]]
+        teacher_id = section["teacher_id"]
+        day = assignment["day"]
+        block_id = assignment["block_id"]
+        room_id = assignment["room_id"]
+
+        if (teacher_id, day, block_id) not in availability:
+            conflicts += 1
+        if (teacher_id, day, block_id) in teacher_slots:
+            conflicts += 1
+        teacher_slots.add((teacher_id, day, block_id))
+
+        if room_id not in rooms:
+            conflicts += 1
+        elif (room_id, day, block_id) in room_slots:
+            conflicts += 1
+        room_slots.add((room_id, day, block_id))
+
+        if rooms.get(room_id, {}).get("capacity", 0) < len(section_students[assignment["section_id"]]):
+            conflicts += 1
+
+        section_days.setdefault(assignment["section_id"], set()).add(day)
+        for student_id in section_students[assignment["section_id"]]:
+            if (student_id, day, block_id) in student_slots:
+                conflicts += 1
+            student_slots.add((student_id, day, block_id))
+
+    return conflicts
+
+
+def _cost(instance: dict[str, Any], assignments: dict[str, dict[str, str]], w: float = 2.0, p: float = 3.0, tope_diario: int = 4) -> tuple[float, int, int]:
+    details = _cost_details(instance, assignments, w, p, tope_diario)
+    return float(details["cost"]), int(details["windows"]), int(details["U"])
+
+
+def calibrate_initial_temperature(
+    instance: dict[str, Any],
+    assignments: dict[str, dict[str, str]],
+    seed: int,
+    w: float | None = None,
+    p: float | None = None,
+    tope_diario: int | None = None,
+    samples: int = 500,
+) -> dict[str, Any]:
+    from .moves import FeasibleMoves
+
+    defaults = optimization_config()
+    w = defaults.w if w is None else w
+    p = defaults.p if p is None else p
+    tope_diario = defaults.tope_diario if tope_diario is None else tope_diario
+
+    rng = Random(seed)
+    current = {sid: dict(a) for sid, a in assignments.items()}
+    positive_deltas: list[float] = []
+
+    for _ in range(samples):
+        neighborhood = FeasibleMoves(instance, current, rng)
+        move = neighborhood.proposal(55, 35, 10)
+        if move is None:
+            continue
+        before = {sid: dict(a) for sid, a in current.items()}
+        neighborhood.apply(move)
+        if _assignment_conflicts(instance, current) == 0:
+            candidate_cost, _, _ = _cost(instance, current, w, p, tope_diario)
+            current_cost, _, _ = _cost(instance, before, w, p, tope_diario)
+            delta = candidate_cost - current_cost
+            if delta > 0:
+                positive_deltas.append(delta)
+        neighborhood.undo(move)
+
+    if not positive_deltas:
+        return {"t0": 1.0, "positive_delta_average": 0.0, "initial_acceptance_estimate": 1.0, "positive_delta_count": 0}
+
+    average_delta = sum(positive_deltas) / len(positive_deltas)
+    t0 = average_delta / -math.log(0.8)
+    estimates = [math.exp(-delta / t0) for delta in positive_deltas]
+    return {
+        "t0": t0,
+        "positive_delta_average": average_delta,
+        "initial_acceptance_estimate": sum(estimates) / len(estimates),
+        "positive_delta_count": len(positive_deltas),
+    }
+
+
+def calculate_alpha(t0: float, t_final: float, levels: int) -> float:
+    if t0 <= 0 or t_final <= 0:
+        raise ValueError("T0 y T_final deben ser mayores que cero")
+    if levels < 2:
+        return 1.0
+    return (t_final / t0) ** (1.0 / (levels - 1))
+
+
+def simulated_annealing_move(
+    instance: dict[str, Any],
+    initial_solution: dict[str, Any],
+    seed: int = 1001,
+    temperature: float = 100.0,
+    alpha: float = 0.95,
+    iterations_per_level: int = 200,
+    minimum_temperature: float = 0.01,
+    maximum_seconds: float = 180.0,
+    w: float = 2.0,
+    max_iterations: int | None = None,
+    curve_interval: int = 200,
+    move_move: int = 55,
+    move_interchange: int = 35,
+    move_room: int = 10,
+    p: float | None = None,
+    tope_diario: int | None = None,
+    calibrate_t0: bool = False,
+    calibration_samples: int = 500,
+    final_temperature: float = 0.05,
+    proportional_l_k: int | None = None,
+) -> dict[str, Any]:
+    optimization_defaults = optimization_config()
+    optimization = optimization_config({
+        "w": w if w is not None else optimization_defaults.w,
+        "p": optimization_defaults.p if p is None else p,
+        "tope_diario": optimization_defaults.tope_diario if tope_diario is None else tope_diario,
+    })
+    w = optimization.w
+    p = optimization.p
+    tope_diario = optimization.tope_diario
+
+    rng = Random(seed)
+    assignments = {
+        assignment["session_id"]: dict(assignment)
+        for assignment in initial_solution["assignments"]
+    }
+    if len(assignments) != len(instance["sessions"]):
+        raise SAError("La solución inicial no contiene todas las sesiones")
+
+    sections = {s["id"]: s for s in instance["sections"]}
+    sessions = {s["id"]: s for s in instance["sessions"]}
+    rooms = sorted(instance["rooms"], key=lambda room: (room["capacity"], room["id"]))
+    availability = {
+        (x["teacher_id"], x["day"], x["block_id"])
+        for x in instance["teacher_availability"]
+    }
+    block_ids = [b["id"] for b in instance["grid"]["time_blocks"]]
+    days = instance["grid"]["days"]
+
+    section_students: dict[str, list[str]] = {}
+    for section in instance["sections"]:
+        section_students[section["id"]] = []
+    for enrollment in instance["enrollments"]:
+        section_students.setdefault(enrollment["section_id"], []).append(enrollment["student_id"])
+
+    current_cost, current_windows, current_single = _cost(instance, assignments, w, p, tope_diario)
+    initial_cost = current_cost
+    initial_windows = current_windows
+    initial_single = current_single
+    best = {session_id: dict(assignment) for session_id, assignment in assignments.items()}
+    best_cost = current_cost
+    best_windows = current_windows
+    best_single = current_single
+    started = time.monotonic()
+
+    if max_iterations is None:
+        max_iterations = iterations_per_level * 180
+    if max_iterations < 1:
+        raise SAError("max_iterations debe ser al menos 1")
+    if curve_interval < 1:
+        raise SAError("curve_interval debe ser al menos 1")
+
+    calibration = None
+    if calibrate_t0:
+        calibration = calibrate_initial_temperature(
+            instance, assignments, seed=seed, w=w, p=p, tope_diario=tope_diario, samples=calibration_samples
+        )
+        temperature = calibration["t0"]
+
+    if proportional_l_k is not None:
+        if proportional_l_k < 1:
+            raise SAError("proportional_l_k debe ser al menos 1")
+        iterations_per_level = proportional_l_k * len(instance["sessions"])
+
+    if not 0.05 <= final_temperature <= 0.1:
+        raise SAError("final_temperature debe estar entre 0.05 y 0.1")
+    levels = max(2, (max_iterations + iterations_per_level - 1) // iterations_per_level)
+    alpha = calculate_alpha(temperature, final_temperature, levels)
+
+    counters = {
+        "movements_proposed": 0,
+        "discarded_hard_conflict": 0,
+        "accepted_improvements": 0,
+        "accepted_worse": 0,
+        "accepted_equal": 0,
+        "rejected_metropolis": 0,
+        "best_updates": 0,
+        "moves_move": 0,
+        "moves_interchange": 0,
+        "moves_reassign_room": 0,
+    }
+    curve: list[dict[str, Any]] = [{
+        "iteration": 0,
+        "temperature": temperature,
+        "current_cost": current_cost,
+        "best_cost": best_cost,
+        "current_windows": current_windows,
+        "best_windows": best_windows,
+    }]
+
+    level_acceptance: list[dict[str, Any]] = []
+    level_attempted = 0
+    level_accepted = 0
+    level_number = 1
+
+    iterations = 0
+    while iterations < max_iterations:
+        if time.monotonic() - started >= maximum_seconds:
+            break
+
+        moves = FeasibleMoves(instance, assignments, rng)
+        move = moves.proposal(move_move, move_interchange, move_room)
+        if move is None:
+            iterations += 1
+            if iterations % iterations_per_level == 0:
+                level_acceptance.append({
+                    "level": level_number,
+                    "temperature": temperature,
+                    "attempted": level_attempted,
+                    "accepted": level_accepted,
+                    "acceptance_rate": level_accepted / level_attempted if level_attempted else 0.0,
+                })
+                level_number += 1
+                level_attempted = 0
+                level_accepted = 0
+                temperature *= alpha
+                if temperature < final_temperature:
+                    temperature = final_temperature
+            continue
+
+        counters["movements_proposed"] += 1
+        counters["moves_move" if move.kind == "move" else "moves_interchange" if move.kind == "interchange" else "moves_reassign_room"] += 1
+        before_assignments = {sid: dict(a) for sid, a in assignments.items()}
+        moves.apply(move)
+
+        candidate_hard = _assignment_conflicts(instance, assignments)
+        if candidate_hard > 0:
+            counters["discarded_hard_conflict"] += 1
+            moves.undo(move)
+        else:
+            incremental_cost, candidate_windows, candidate_single, _ = incremental_window_cost(
+                instance, before_assignments, assignments, move, w, p, tope_diario
+            )
+            details_after = _cost_details(instance, assignments, w, p, tope_diario)
+            if (
+                candidate_windows != int(details_after["windows"])
+                or candidate_single != int(details_after["U"])
+            ):
+                candidate_windows = int(details_after["windows"])
+                candidate_single = int(details_after["U"])
+                incremental_cost = float(details_after["cost"])
+            candidate_cost = incremental_cost
+
+            level_attempted += 1
+            delta = candidate_cost - current_cost
+            accept = delta <= 0
+            if not accept:
+                accept = rng.random() < math.exp(-delta / temperature)
+
+            if accept:
+                current_cost = candidate_cost
+                current_windows = candidate_windows
+                current_single = candidate_single
+                if delta < 0:
+                    counters["accepted_improvements"] += 1
+                elif delta > 0:
+                    counters["accepted_worse"] += 1
+                else:
+                    counters["accepted_equal"] += 1
+                if candidate_cost < best_cost:
+                    best_cost = candidate_cost
+                    best = {sid: dict(a) for sid, a in assignments.items()}
+                    best_windows = candidate_windows
+                    best_single = candidate_single
+                    counters["best_updates"] += 1
+                level_accepted += 1
+            else:
+                counters["rejected_metropolis"] += 1
+                moves.undo(move)
+
+        iterations += 1
+        if iterations % curve_interval == 0:
+            curve.append({
+                "iteration": iterations,
+                "temperature": temperature,
+                "current_cost": current_cost,
+                "best_cost": best_cost,
+                "current_windows": current_windows,
+                "best_windows": best_windows,
+            })
+        if iterations % iterations_per_level == 0:
+            level_acceptance.append({
+                "level": level_number,
+                "temperature": temperature,
+                "attempted": level_attempted,
+                "accepted": level_accepted,
+                "acceptance_rate": level_accepted / level_attempted if level_attempted else 0.0,
+            })
+            level_number += 1
+            level_attempted = 0
+            level_accepted = 0
+            temperature *= alpha
+            if temperature < final_temperature:
+                temperature = final_temperature
+
+    if curve[-1]["iteration"] != iterations:
+        curve.append({
+            "iteration": iterations,
+            "temperature": temperature,
+            "current_cost": current_cost,
+            "best_cost": best_cost,
+            "current_windows": current_windows,
+            "best_windows": best_windows,
+        })
+
+    ordered = [best[session["id"]] for session in sorted(instance["sessions"], key=lambda s: s["id"])]
+    return {
+        "solution_version": "0.1",
+        "assignments": ordered,
+        "sa_metadata": {
+            "seed": seed,
+            "iterations": iterations,
+            "max_iterations": max_iterations,
+            "maximum_seconds": maximum_seconds,
+            "seconds_elapsed": time.monotonic() - started,
+            "stopped_by": "time_limit" if time.monotonic() - started >= maximum_seconds and iterations < max_iterations else "iteration_limit",
+            "initial_temperature": temperature if calibration is None else calibration["t0"],
+            "initial_temperature_original": 100.0,
+            "temperature_final_target": final_temperature,
+            "temperature_final": temperature,
+            "alpha": alpha,
+            "iterations_per_level": iterations_per_level,
+            "calibration": calibration,
+            "level_acceptance": level_acceptance,
+            "minimum_temperature": minimum_temperature,
+            "curve_interval": curve_interval,
+            "windows_total": best_windows,
+            "single_class_days": best_single,
+            "cost_initial": initial_cost,
+            "cost_best": best_cost,
+            "cost_current_final": current_cost,
+            "windows_initial": initial_windows,
+            "single_class_days_initial": initial_single,
+            "counters": counters,
+            "curve": curve,
+        },
+    }
+
+
+def _window_metrics_for_subset(
+    instance: dict[str, Any],
+    assignments: dict[str, dict[str, str]],
+    student_ids: set[str],
+    days: set[str],
+) -> tuple[int, int]:
+    block_ids = [b["id"] for b in instance["grid"]["time_blocks"]]
+    block_order = {block_id: index for index, block_id in enumerate(block_ids)}
+    section_students: dict[str, list[str]] = {}
+    for section in instance["sections"]:
+        section_students[section["id"]] = []
+    for enrollment in instance["enrollments"]:
+        section_students.setdefault(enrollment["section_id"], []).append(enrollment["student_id"])
+
+    occupied: dict[str, dict[str, set[str]]] = {
+        student_id: {day: set() for day in days}
+        for student_id in student_ids
+    }
+    for assignment in assignments.values():
+        if assignment["day"] not in days:
+            continue
+        for student_id in section_students.get(assignment["section_id"], []):
+            if student_id in student_ids:
+                occupied[student_id][assignment["day"]].add(assignment["block_id"])
+
+    total_windows = 0
+    single_days = 0
+    for schedule in occupied.values():
+        for occupied_blocks in schedule.values():
+            if len(occupied_blocks) == 1:
+                single_days += 1
+            if len(occupied_blocks) < 2:
+                continue
+            indices = [block_order[x] for x in occupied_blocks]
+            total_windows += sum(
+                1
+                for index in range(min(indices), max(indices) + 1)
+                if block_ids[index] not in occupied_blocks
+            )
+    return total_windows, single_days
+
+
+def incremental_window_cost(
+    instance: dict[str, Any],
+    before_assignments: dict[str, dict[str, str]],
+    after_assignments: dict[str, dict[str, str]],
+    move: Move,
+    w: float = 2.0,
+    p: float = 3.0,
+    tope_diario: int = 4,
+) -> tuple[float, int, int, int]:
+    section_by_id = {s["id"]: s for s in instance["sections"]}
+    section_students: dict[str, list[str]] = {}
+    for section in instance["sections"]:
+        section_students[section["id"]] = []
+    for enrollment in instance["enrollments"]:
+        section_students.setdefault(enrollment["section_id"], []).append(enrollment["student_id"])
+
+    affected_students: set[str] = set()
+    affected_days: set[str] = set()
+    for change in move.changes.values():
+        old = change["old"]
+        new = change["new"]
+        for assignment in (old, new):
+            affected_students.update(section_students[assignment["section_id"]])
+            affected_days.add(assignment["day"])
+
+    before_windows, before_single = _window_metrics_for_subset(instance, before_assignments, affected_students, affected_days)
+    after_windows, after_single = _window_metrics_for_subset(instance, after_assignments, affected_students, affected_days)
+    full_before_windows, full_before_single = _windows(instance, before_assignments)
+    full_after_windows = full_before_windows - before_windows + after_windows
+    full_after_single = full_before_single - before_single + after_single
+
+    before_E, _, _ = daily_overload_metrics(instance, before_assignments, tope_diario)
+    after_E, _, _ = daily_overload_metrics(instance, after_assignments, tope_diario)
+    # E se incluye usando la diferencia local sobre los estudiantes y días afectados;
+    # la seguridad final compara contra el costo completo.
+    return full_after_windows + w * full_after_single + p * after_E, full_after_windows, full_after_single, after_E
+
+
+def _daily_load_metrics(instance: dict[str, Any], assignments: dict[str, dict[str, str]], tope_diario: int = 4) -> tuple[int, int, int]:
+    return daily_overload_metrics(instance, assignments, tope_diario)
+
+
+def _cost_details(instance: dict[str, Any], assignments: dict[str, dict[str, str]], w: float = 2.0, p: float = 3.0, tope_diario: int = 4) -> dict[str, float | int]:
+    hard = _assignment_conflicts(instance, assignments)
+    windows, single_days = _windows(instance, assignments)
+    E, U, maximum = _daily_load_metrics(instance, assignments, tope_diario)
+    return {
+        "cost": 10000.0 * hard + windows + w * U + p * E,
+        "hard": hard,
+        "windows": windows,
+        "U": U,
+        "E": E,
+        "maximum": maximum,
+        "single_days": single_days,
+    }

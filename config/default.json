@@ -1,0 +1,60 @@
+{
+  "profile": "low",
+  "seed": 1001,
+  "sessions_per_section": 2,
+  "student_enrollments_min": 2,
+  "student_enrollments_max": 5,
+  "teacher_availability_ratio": 0.85,
+  "grid": {
+    "days": [
+      "LUNES",
+      "MARTES",
+      "MIERCOLES",
+      "JUEVES",
+      "VIERNES"
+    ],
+    "time_blocks": [
+      {
+        "id": "B1",
+        "start": "08:30",
+        "end": "10:00"
+      },
+      {
+        "id": "B2",
+        "start": "10:10",
+        "end": "11:40"
+      },
+      {
+        "id": "B3",
+        "start": "11:50",
+        "end": "13:20"
+      },
+      {
+        "id": "B4",
+        "start": "14:30",
+        "end": "16:00"
+      },
+      {
+        "id": "B5",
+        "start": "16:10",
+        "end": "17:40"
+      },
+      {
+        "id": "B6",
+        "start": "17:50",
+        "end": "19:20"
+      }
+    ]
+  },
+  "optimization": {
+    "w": 2,
+    "p": 3,
+    "tope_diario": 4,
+    "final_temperature": 0.05,
+    "proportional_l_k": 50,
+    "move_move": 55,
+    "move_interchange": 35,
+    "move_room": 10,
+    "audit_every": 0
+  }
+}

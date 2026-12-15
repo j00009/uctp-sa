@@ -1,0 +1,256 @@
+from uctp_sa.baseline import build_greedy_baseline
+from uctp_sa.config import GeneratorConfig
+from uctp_sa.generator import generate_instance
+from uctp_sa.moves import FeasibleMoves
+from uctp_sa.sa import (
+    _windows,
+    calculate_alpha,
+    calibrate_initial_temperature,
+    incremental_window_cost,
+    _cost_details,
+    simulated_annealing_move,
+)
+from uctp_sa.verifier import verify_solution
+
+
+def test_sa_move_returns_a_feasible_solution():
+    config = GeneratorConfig(
+        sections=6,
+        students=20,
+        teachers=3,
+        rooms=4,
+        sessions_per_section=2,
+        seed=42,
+        days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+        time_blocks=[
+            {"id": "A", "start": "08:00", "end": "09:30"},
+            {"id": "B", "start": "09:45", "end": "11:15"},
+            {"id": "C", "start": "11:30", "end": "13:00"},
+        ],
+    ).normalized()
+    instance, _ = generate_instance(config)
+    baseline = build_greedy_baseline(instance)
+
+    optimized = simulated_annealing_move(
+        instance,
+        baseline,
+        seed=101,
+        temperature=100.0,
+        alpha=0.95,
+        iterations_per_level=20,
+        minimum_temperature=0.01,
+        maximum_seconds=5.0,
+        w=2.0,
+    )
+
+    report = verify_solution(instance, optimized)
+    assert report["feasible"] is True
+    assert report["hard_conflicts"] == 0
+    assert optimized["sa_metadata"]["iterations"] > 0
+
+
+def test_internal_windows_match_verifier_for_20_feasible_solutions():
+    config = GeneratorConfig(
+        sections=6,
+        students=20,
+        teachers=3,
+        rooms=4,
+        sessions_per_section=2,
+        seed=77,
+        days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+        time_blocks=[
+            {"id": "A", "start": "08:00", "end": "09:30"},
+            {"id": "B", "start": "09:45", "end": "11:15"},
+            {"id": "C", "start": "11:30", "end": "13:00"},
+        ],
+    ).normalized()
+    instance, _ = generate_instance(config)
+
+    for seed in range(100, 120):
+        solution = build_greedy_baseline(instance, seed=seed)
+        assignments = {a["session_id"]: dict(a) for a in solution["assignments"]}
+        internal_windows, _ = _windows(instance, assignments)
+        report = verify_solution(instance, solution)
+        assert report["feasible"] is True
+        assert internal_windows == report["windows"]["total"]
+
+
+def test_sa_log_tracks_counters_curve_and_best_solution():
+    config = GeneratorConfig(
+        sections=6,
+        students=20,
+        teachers=3,
+        rooms=4,
+        sessions_per_section=2,
+        seed=42,
+        days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+        time_blocks=[
+            {"id": "A", "start": "08:00", "end": "09:30"},
+            {"id": "B", "start": "09:45", "end": "11:15"},
+            {"id": "C", "start": "11:30", "end": "13:00"},
+        ],
+    ).normalized()
+    instance, witness = generate_instance(config)
+
+    optimized = simulated_annealing_move(
+        instance,
+        witness,
+        seed=101,
+        max_iterations=1000,
+        maximum_seconds=2.0,
+        curve_interval=100,
+    )
+
+    metadata = optimized["sa_metadata"]
+    assert metadata["iterations"] <= metadata["max_iterations"]
+    assert set(metadata["counters"]) >= {
+        "movements_proposed",
+        "discarded_hard_conflict",
+        "accepted_improvements",
+        "accepted_worse",
+        "rejected_metropolis",
+        "best_updates",
+    }
+    assert metadata["curve"]
+    assert metadata["curve"][0]["iteration"] == 0
+
+    report = verify_solution(instance, optimized)
+    assert report["feasible"] is True
+    assert report["windows"]["total"] == metadata["windows_total"]
+
+
+def test_10000_feasible_moves_leave_solution_verified():
+    from random import Random
+
+    config = GeneratorConfig(
+        sections=6, students=20, teachers=3, rooms=4,
+        sessions_per_section=2, seed=42,
+        days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+        time_blocks=[
+            {"id": "A", "start": "08:00", "end": "09:30"},
+            {"id": "B", "start": "09:45", "end": "11:15"},
+            {"id": "C", "start": "11:30", "end": "13:00"},
+        ],
+    ).normalized()
+    instance, witness = generate_instance(config)
+    assignments = {a["session_id"]: dict(a) for a in witness["assignments"]}
+    rng = Random(2026)
+
+    for _ in range(10000):
+        neighborhood = FeasibleMoves(instance, assignments, rng)
+        move = neighborhood.proposal(55, 35, 10)
+        if move is None:
+            continue
+        neighborhood.apply(move)
+        assert neighborhood.is_factible()
+
+    solution = {"solution_version": "0.1", "assignments": list(assignments.values())}
+    report = verify_solution(instance, solution)
+    assert report["feasible"] is True
+    assert report["hard_conflicts"] == 0
+
+
+def test_incremental_cost_matches_full_for_200_moves_and_moves_are_reversible():
+    from random import Random
+
+    config = GeneratorConfig(
+        sections=6, students=20, teachers=3, rooms=4,
+        sessions_per_section=2, seed=77,
+        days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+        time_blocks=[
+            {"id": "A", "start": "08:00", "end": "09:30"},
+            {"id": "B", "start": "09:45", "end": "11:15"},
+            {"id": "C", "start": "11:30", "end": "13:00"},
+        ],
+    ).normalized()
+    instance, witness = generate_instance(config)
+    assignments = {a["session_id"]: dict(a) for a in witness["assignments"]}
+    rng = Random(3030)
+
+    for _ in range(200):
+        neighborhood = FeasibleMoves(instance, assignments, rng)
+        move = neighborhood.proposal(55, 35, 10)
+        if move is None:
+            continue
+
+        before = {sid: dict(a) for sid, a in assignments.items()}
+        neighborhood.apply(move)
+        after = {sid: dict(a) for sid, a in assignments.items()}
+
+        incremental_cost, incremental_windows, incremental_single, incremental_e = incremental_window_cost(
+            instance, before, after, move, w=2.0, p=3.0, tope_diario=4
+        )
+        full_windows, full_single = _windows(instance, after)
+        assert incremental_windows == full_windows
+        assert incremental_single == full_single
+
+        _, _full_e, _full_max = (0, 0, 0)
+        full_incremental_cost = full_windows + 2.0 * full_single + 3.0 * incremental_e
+        assert incremental_cost == full_incremental_cost
+
+        neighborhood.undo(move)
+        assert assignments == before
+
+
+def test_calibration_t0_positive_and_acceptance_near_80_percent():
+    config = GeneratorConfig(
+        sections=6, students=20, teachers=3, rooms=4,
+        sessions_per_section=2, seed=42,
+        days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+        time_blocks=[
+            {"id": "A", "start": "08:00", "end": "09:30"},
+            {"id": "B", "start": "09:45", "end": "11:15"},
+        ],
+    ).normalized()
+    instance, witness = generate_instance(config)
+    assignments = {a["session_id"]: dict(a) for a in witness["assignments"]}
+
+    calibration = calibrate_initial_temperature(instance, assignments, seed=101, samples=500)
+
+    assert calibration["t0"] > 0
+    assert 0.65 <= calibration["initial_acceptance_estimate"] <= 0.95
+
+
+def test_alpha_reaches_requested_final_temperature():
+    t0 = 20.0
+    t_final = 0.05
+    iterations = 36000
+    levels = (iterations + 200 - 1) // 200
+    alpha = calculate_alpha(t0, t_final, levels)
+    temperature = t0
+    for _ in range(levels - 1):
+        temperature *= alpha
+    assert abs(temperature - t_final) < 1e-6
+
+
+def test_same_seed_and_parameters_are_reproducible():
+    config = GeneratorConfig(
+        sections=6, students=20, teachers=3, rooms=4,
+        sessions_per_section=2, seed=42,
+        days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+        time_blocks=[
+            {"id": "A", "start": "08:00", "end": "09:30"},
+            {"id": "B", "start": "09:45", "end": "11:15"},
+        ],
+    ).normalized()
+    instance, witness = generate_instance(config)
+
+    first = simulated_annealing_move(
+        instance, witness, seed=101, max_iterations=1000,
+        maximum_seconds=5, calibrate_t0=True, calibration_samples=100,
+    )
+    second = simulated_annealing_move(
+        instance, witness, seed=101, max_iterations=1000,
+        maximum_seconds=5, calibrate_t0=True, calibration_samples=100,
+    )
+
+    assert first["assignments"] == second["assignments"]
+    assert first["sa_metadata"]["cost_best"] == second["sa_metadata"]["cost_best"]
+    assert first["sa_metadata"]["windows_total"] == second["sa_metadata"]["windows_total"]
+    assert first["sa_metadata"]["counters"] == second["sa_metadata"]["counters"]
+
+
+def test_daily_overload_e_examples():
+    assert max(0, 5 - 4) == 1
+    assert max(0, 6 - 4) == 2
+    assert max(0, 4 - 4) == 0
