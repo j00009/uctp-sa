@@ -59,6 +59,7 @@ def build_parser() -> argparse.ArgumentParser:
     sa.add_argument("--iterations", type=int, default=36000, help="Máximo configurable de iteraciones; los segundos son un tope de seguridad")
     sa.add_argument("--curve-interval", type=int, default=200, help="Registrar costo y temperatura cada N iteraciones")
     sa.add_argument("--w", type=float, default=2.0)
+    sa.add_argument("--p", type=float, default=3.0, help="Peso del exceso diario E")
     sa.add_argument("--move-move", type=int, default=55)
     sa.add_argument("--move-interchange", type=int, default=35)
     sa.add_argument("--move-room", type=int, default=10)
@@ -196,7 +197,7 @@ def _run() -> None:
         validate_document(ReporteEstudiantes, student_report, "student_report")
         report_path = Path(args.output) if args.output else Path("report.json")
         atomic_write_json(report_path, report)
-        student_path = report_path.with_name("report_students.json")
+        student_path = report_path.with_name(report_path.stem + "_students.json")
         atomic_write_json(student_path, student_report)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         if not report["feasible"]:
@@ -272,6 +273,7 @@ def _run() -> None:
                 maximum_seconds=args.seconds,
                 curve_interval=args.curve_interval,
                 w=args.w,
+                p=args.p,
                 move_move=args.move_move,
                 move_interchange=args.move_interchange,
                 move_room=args.move_room,
@@ -300,7 +302,7 @@ def _run() -> None:
             "temperature": 100.0,
             "final_temperature": 0.05,
             "w": args.w,
-            "p": 3.0,
+            "p": args.p,
             "tope_diario": 4,
             "curve_interval": args.curve_interval,
             "move_move": args.move_move,

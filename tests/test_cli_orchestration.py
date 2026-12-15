@@ -84,3 +84,18 @@ def test_cancel_file_saves_valid_solution_and_exits_5(tmp_path):
     progress = json.loads(progress_path.read_text())
     assert progress["state"] == "cancelled"
     EstadoProgreso.model_validate(progress)
+
+
+def test_sa_accepts_p_and_records_effective_parameter(tmp_path):
+    _instance, instance_path, initial_path = make_run(tmp_path)
+    solution_path = tmp_path / "solution-p.json"
+    result = subprocess.run([
+        executable(), "sa", "--instance", str(instance_path), "--initial", str(initial_path),
+        "--output", str(solution_path), "--iterations", "100", "--seconds", "10", "--p", "7",
+    ], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+    assert result.returncode in (0, 4)
+    solution = json.loads(solution_path.read_text())
+    assert solution["sa_metadata"]["p"] == 7.0
+    bitacora = json.loads(solution_path.with_name("bitacora.json").read_text())
+    assert bitacora["effective_parameters"]["p"] == 7.0

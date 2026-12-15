@@ -41,7 +41,7 @@ uctp-sa schema export --out schemas/
 | `experiment` | `uctp-sa experiment --profile low --seeds 10 --iterations 36000` |
 | `schema export` | `uctp-sa schema export --out schemas/` |
 
-El SA admite `--progress-file PATH`, `--progress-every N`, `--cancel-file PATH` y `--json-errors`. En Windows, el archivo de cancelación es el mecanismo confiable.
+El SA admite `--w PESO_U`, `--p PESO_E`, `--audit-every N`, `--progress-file PATH`, `--progress-every N`, `--cancel-file PATH` y `--json-errors`. En Windows, el archivo de cancelación es el mecanismo confiable.
 
 ## Contratos y versionado
 
