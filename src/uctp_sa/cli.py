@@ -5,7 +5,7 @@ from pathlib import Path
 from .config import config_from_profile, GeneratorConfig, load_grid, DEFAULT_DAYS, DEFAULT_BLOCKS
 from .generator import generate_instance
 from .validation import validate_instance, validate_solution
-from .verifier import verify_solution
+from .verifier import verify_solution, build_student_report
 from .baseline import BaselineFailure, build_greedy_baseline
 from .sa import SAError, simulated_annealing_move
 from .comparison import compare_reports
@@ -64,6 +64,11 @@ def build_parser() -> argparse.ArgumentParser:
     compare.add_argument("--baseline-solution", help="Solución línea base opcional para verificar identidad")
     compare.add_argument("--optimized-solution", help="Solución optimizada opcional para verificar identidad")
     compare.add_argument("--output", required=True)
+    compare.add_argument("--baseline-students", help="Reporte por estudiante de la línea base")
+    compare.add_argument("--optimized-students", help="Reporte por estudiante de la solución optimizada")
+    compare.add_argument("--w", type=float, default=2.0)
+    compare.add_argument("--p", type=float, default=3.0)
+    compare.add_argument("--tope-diario", type=int, default=4)
 
     experiment = sub.add_parser("experiment", help="Ejecutar experimento comparativo con tres configuraciones SA")
     experiment.add_argument("--profile", choices=["low", "medium", "high"], default="low")
@@ -150,8 +155,12 @@ def main() -> None:
         if mismatch:
             raise SystemExit(2)
         report = verify_solution(instance, solution)
-        if args.output:
-            atomic_write_json(args.output, report)
+        student_report = build_student_report(instance, solution)
+        validate_document(ReporteEstudiantes, student_report, "student_report")
+        report_path = Path(args.output) if args.output else Path("report.json")
+        atomic_write_json(report_path, report)
+        student_path = report_path.with_name("report_students.json")
+        atomic_write_json(student_path, student_report)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         if not report["feasible"]:
             raise SystemExit(1)
@@ -221,7 +230,29 @@ def main() -> None:
                 validate_document(Solucion, solution, "solution")
                 if validate_solution_identity(instance, solution):
                     raise SystemExit(2)
-        report = compare_reports(instance, baseline_report, optimized_report)
+        baseline_students = None
+        optimized_students = None
+        if getattr(args, "baseline_students", None):
+            baseline_students = json.loads(Path(args.baseline_students).read_text(encoding="utf-8"))
+        elif getattr(args, "baseline_solution", None):
+            baseline_solution = json.loads(Path(args.baseline_solution).read_text(encoding="utf-8"))
+            baseline_students = build_student_report(instance, baseline_solution, args.tope_diario)
+        if getattr(args, "optimized_students", None):
+            optimized_students = json.loads(Path(args.optimized_students).read_text(encoding="utf-8"))
+        elif getattr(args, "optimized_solution", None):
+            optimized_solution = json.loads(Path(args.optimized_solution).read_text(encoding="utf-8"))
+            optimized_students = build_student_report(instance, optimized_solution, args.tope_diario)
+        if baseline_students:
+            validate_document(ReporteEstudiantes, baseline_students, "student_report")
+        if optimized_students:
+            validate_document(ReporteEstudiantes, optimized_students, "student_report")
+        report = compare_reports(
+            instance, baseline_report, optimized_report,
+            baseline_students=baseline_students,
+            optimized_students=optimized_students,
+            w=args.w, p=args.p, tope_diario=args.tope_diario,
+        )
+        validate_document(Comparacion, report, "comparison")
         output = Path(args.output)
         output.parent.mkdir(parents=True, exist_ok=True)
         atomic_write_json(output, report)
