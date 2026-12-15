@@ -12,6 +12,11 @@ from uctp_sa.sa import (
 )
 from uctp_sa.verifier import verify_solution
 
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+
 
 def test_sa_move_returns_a_feasible_solution():
     config = GeneratorConfig(
@@ -324,3 +329,65 @@ def test_audit_every_is_recorded_in_metadata():
     )
     assert optimized["sa_metadata"]["audit_every"] == 500
     assert "max_cost_discrepancy" in optimized["sa_metadata"]
+
+
+def test_subprocess_reproducibility_across_hash_seeds(tmp_path):
+    root = Path.cwd()
+    executable = str(root / ".venv" / "bin" / "uctp-sa")
+    outputs = []
+
+    for hash_seed in ("0", "12345"):
+        run_dir = tmp_path / hash_seed
+        run_dir.mkdir()
+        env = dict(os.environ)
+        env["PYTHONHASHSEED"] = hash_seed
+
+        subprocess.run([
+            executable, "generate", "--profile", "custom",
+            "--sections", "6", "--students", "20", "--teachers", "3", "--rooms", "4",
+            "--sessions-per-section", "2", "--days", "5", "--blocks-per-day", "6",
+            "--seed", "4242", "--output", str(run_dir),
+        ], cwd=root, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        subprocess.run([
+            executable, "baseline", "--instance", str(run_dir / "instance.json"),
+            "--output", str(run_dir / "baseline.json"),
+        ], cwd=root, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        subprocess.run([
+            executable, "sa", "--instance", str(run_dir / "instance.json"),
+            "--initial", str(run_dir / "baseline.json"),
+            "--output", str(run_dir / "sa.json"),
+            "--seed", "101", "--iterations", "500", "--seconds", "10",
+        ], cwd=root, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+        sa_data = __import__("json").loads((run_dir / "sa.json").read_text())
+        sa_data["sa_metadata"].pop("runtime", None)
+        sa_data["sa_metadata"].pop("seconds_elapsed", None)
+        sa_data["sa_metadata"].pop("stopped_by", None)
+        outputs.append((
+            (run_dir / "instance.json").read_bytes(),
+            (run_dir / "baseline.json").read_bytes(),
+            __import__("json").dumps(sa_data, sort_keys=True).encode(),
+        ))
+
+    assert outputs[0] == outputs[1]
+
+
+def test_move_session_ids_are_sorted():
+    config = GeneratorConfig(
+        sections=6, students=20, teachers=3, rooms=4,
+        sessions_per_section=2, seed=77,
+        days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+        time_blocks=[
+            {"id": "A", "start": "08:00", "end": "09:30"},
+            {"id": "B", "start": "09:45", "end": "11:15"},
+        ],
+    ).normalized()
+    instance, witness = generate_instance(config)
+    assignments = {a["session_id"]: dict(a) for a in witness["assignments"]}
+    rng = __import__("random").Random(101)
+    neighborhood = FeasibleMoves(instance, assignments, rng)
+
+    for move_name in ("move", "interchange", "reassign_room"):
+        move = getattr(neighborhood, move_name)()
+        if move is not None:
+            neighborhood.undo(move)

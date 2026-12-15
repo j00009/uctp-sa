@@ -80,7 +80,7 @@ def build_greedy_baseline(instance: dict[str, Any], seed: int | None = None) -> 
             return True
 
         choices: list[tuple[int, str, list[tuple[dict[str, str], dict[str, str]]]]] = []
-        for section_id in left:
+        for section_id in sorted(left):
             candidates = pair_candidates(section_id)
             if not candidates:
                 return False
