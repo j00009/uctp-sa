@@ -17,6 +17,7 @@ from .comparison import compare_reports
 from .experiment import DEFAULT_SEEDS, run_experiment, run_profile_best, run_sensitivity
 from .contracts import Instancia, Solucion, ReporteVerificador, ReporteEstudiantes, Bitacora, Comparacion, ResumenExperimento, EstadoProgreso
 from .contracts.io import atomic_write_json, add_solution_identity, validate_solution_identity, read_document, validate_document, utc_now
+from .traceability import build_bitacora
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="uctp-sa", description="Generador de instancias UCTP-SA")
@@ -291,6 +292,26 @@ def _run() -> None:
             _emit_error(args, 1, "invalid_solution", "La mejor solución no es factible", args.output)
             raise SystemExit(1)
         atomic_write_json(output, best_solution)
+
+        effective_parameters = {
+            "seed": args.seed,
+            "iterations": args.iterations,
+            "maximum_seconds": args.seconds,
+            "temperature": 100.0,
+            "final_temperature": 0.05,
+            "w": args.w,
+            "p": 3.0,
+            "tope_diario": 4,
+            "curve_interval": args.curve_interval,
+            "move_move": args.move_move,
+            "move_interchange": args.move_interchange,
+            "move_room": args.move_room,
+            "audit_every": args.audit_every,
+        }
+        bitacora = build_bitacora(instance, args.seed, effective_parameters)
+        bitacora_path = output.with_name("bitacora.json")
+        validate_document(Bitacora, bitacora, "log")
+        atomic_write_json(bitacora_path, bitacora)
 
         stopped_by = best_solution["sa_metadata"].get("stopped_by")
         if stopped_by == "cancelled":

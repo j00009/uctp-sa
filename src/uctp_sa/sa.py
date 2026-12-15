@@ -186,6 +186,14 @@ def simulated_annealing_move(
     progress_callback: Any | None = None,
     progress_every: int = 500,
 ) -> dict[str, Any]:
+    """Optimize a schedule with feasible moves.
+
+    Hard restrictions are validated after applying each proposed move with
+    ``_assignment_conflicts``. FeasibleMoves normally proposes destinations that
+    respect many restrictions in advance, so hard validation occurs both before
+    evaluating cost indirectly and explicitly after proposal/application. A
+    move with any remaining hard conflict is undone and is never accepted.
+    """
     optimization_defaults = optimization_config()
     optimization = optimization_config({
         "w": w if w is not None else optimization_defaults.w,
