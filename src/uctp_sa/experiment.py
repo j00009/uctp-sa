@@ -284,5 +284,5 @@ def run_sensitivity(profile: str, seeds: list[int], iterations: int = 36000) -> 
                 "hard_conflicts": report["hard_conflicts"],
             })
 
-    (root / "sensitivity_summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(root / "sensitivity_summary.json", result)
     return result

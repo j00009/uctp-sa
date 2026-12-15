@@ -48,3 +48,12 @@ def test_sa_writes_bitacora_json(tmp_path):
     assert result.returncode in (0, 4)
     bitacora = json.loads((tmp_path / "bitacora.json").read_text())
     Bitacora.model_validate(bitacora)
+
+
+def test_source_modules_use_atomic_output_writes():
+    root = Path(__file__).resolve().parents[1] / "src" / "uctp_sa"
+    offenders = []
+    for path in root.rglob("*.py"):
+        if ".write_text(" in path.read_text(encoding="utf-8"):
+            offenders.append(str(path))
+    assert offenders == []
