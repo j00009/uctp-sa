@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "operation": "historical-experiment-directory-rename",
+  "operation_date": "2026-12-16T20:35:34.897734Z",
+  "migrations": [
+    {
+      "original_path": "output/experiments/20261215-213101",
+      "new_path": "output/experiments/low-500-a-d-20261215-213101",
+      "operation_date": "2026-12-16T20:35:34.897734Z",
+      "reversible": true,
+      "files_preserved": 19
+    },
+    {
+      "original_path": "output/experiments/20261215-213233",
+      "new_path": "output/experiments/low-500-a-d-20261215-213233",
+      "operation_date": "2026-12-16T20:35:34.897734Z",
+      "reversible": true,
+      "files_preserved": 19
+    },
+    {
+      "original_path": "output/experiments/20261216-010212",
+      "new_path": "output/experiments/low-36k-a-d-20261216-010212",
+      "operation_date": "2026-12-16T20:35:34.897734Z",
+      "reversible": true,
+      "files_preserved": 91
+    },
+    {
+      "original_path": "output/experiments/20261216-135440",
+      "new_path": "output/experiments/medium-500-a-20261216-135440",
+      "operation_date": "2026-12-16T20:35:34.897734Z",
+      "reversible": true,
+      "files_preserved": 8
+    },
+    {
+      "original_path": "output/experiments/20261216-135659",
+      "new_path": "output/experiments/medium-36k-a-d-20261216-135659",
+      "operation_date": "2026-12-16T20:35:34.897734Z",
+      "reversible": true,
+      "files_preserved": 10
+    }
+  ]
+}

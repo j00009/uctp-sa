@@ -7,7 +7,10 @@ import os
 import sys
 import multiprocessing
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timezone
+import re
+import subprocess
+import time
 
 from .baseline import build_greedy_baseline
 from .config import config_from_profile
@@ -29,6 +32,69 @@ CONFIGURATIONS = {
 CONFIG_ALIASES = {"a": "a_original", "b": "b_calibrated", "c": "c_calibrated_l", "d": "d_calibrated_l10"}
 
 
+def normalize_experiment_name(value: str) -> str:
+    normalized = re.sub(r"[^A-Za-z0-9]+", "-", value.strip()).strip("-").lower()
+    return normalized[:80]
+
+
+def format_iteration_count(iterations: int) -> str:
+    if iterations > 0 and iterations % 1000 == 0:
+        return f"{iterations // 1000}k"
+    return str(iterations)
+
+
+def generate_experiment_name(
+    profile: str,
+    iterations: int,
+    init: str,
+    configs: list[str] | str,
+    timestamp: str,
+    custom_name: str | None = None,
+) -> str:
+    timestamp = normalize_experiment_name(timestamp)
+    if custom_name:
+        stem = normalize_experiment_name(custom_name)
+    else:
+        if isinstance(configs, str):
+            aliases = [x.strip() for x in configs.split(",") if x.strip()] or ["a", "b", "c", "d"]
+        else:
+            aliases = list(configs)
+        normalized_aliases = []
+        for alias in aliases:
+            if alias in CONFIG_ALIASES:
+                normalized_aliases.append(alias)
+            elif alias in CONFIG_ALIASES.values():
+                normalized_aliases.append(next(key for key, value in CONFIG_ALIASES.items() if value == alias))
+        stem = "-".join([
+            normalize_experiment_name(profile),
+            format_iteration_count(iterations),
+            normalize_experiment_name(init),
+            "-".join(normalized_aliases) if normalized_aliases else "config",
+        ])
+    if not stem:
+        stem = "experiment"
+    return f"{stem}-{timestamp}"
+
+
+def _git_commit() -> str | None:
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def _project_version() -> str:
+    try:
+        from . import __version__
+        return __version__
+    except Exception:
+        return "unknown"
+
+
+def _write_experiment_metadata(run_root: Path, data: dict[str, Any]) -> None:
+    atomic_write_json(run_root / "experiment_metadata.json", data)
+
+
 def run_experiment(
     profile: str = "low",
     seeds: list[int] | None = None,
@@ -39,6 +105,88 @@ def run_experiment(
     configs: list[str] | str | None = None,
     priority: str = "high",
     base_dir: str | Path = Path("output") / "experiments",
+    name: str | None = None,
+) -> dict[str, Any]:
+    effective_seeds = list(seeds or DEFAULT_SEEDS)
+    if not effective_seeds:
+        raise ValueError("Se necesita al menos una semilla")
+
+    timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    experiment_name = generate_experiment_name(profile, iterations, init, configs or ["a", "b", "c", "d"], timestamp, name)
+    base = Path(base_dir)
+    run_root = base / experiment_name
+    collision_suffix = 1
+    while run_root.exists():
+        run_root = base / f"{experiment_name}-{collision_suffix:03d}"
+        collision_suffix += 1
+
+    started = time.time()
+    run_root.mkdir(parents=True, exist_ok=False)
+    experiment_id = run_root.name
+    metadata = {
+        "schema_version": "1.0",
+        "experiment_id": experiment_id,
+        "display_name": experiment_id,
+        "profile": profile,
+        "seeds": effective_seeds,
+        "iterations": iterations,
+        "initialization": init,
+        "configurations": list(configs) if isinstance(configs, list) else (
+            [x.strip() for x in (configs or "a,b,c,d").split(",") if x.strip()] 
+            if isinstance(configs, str) else ["a", "b", "c", "d"]
+        ),
+        "workers": workers,
+        "status": "running",
+        "created_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "duration": None,
+        "project_version": _project_version(),
+        "git_commit": _git_commit(),
+    }
+    _write_experiment_metadata(run_root, metadata)
+
+    try:
+        summary = _run_experiment_impl(
+            profile,
+            effective_seeds,
+            iterations,
+            init,
+            workers=workers,
+            cpu_fraction=cpu_fraction,
+            configs=configs,
+            priority=priority,
+            base_dir=base_dir,
+            run_root=run_root,
+        )
+        metadata.update({
+            "status": "completed" if summary.get("complete") else "failed",
+            "workers": summary.get("workers", workers),
+            "duration": round(time.time() - started, 3),
+            "completed_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        })
+        _write_experiment_metadata(run_root, metadata)
+        return summary
+    except Exception as exc:
+        metadata.update({
+            "status": "failed",
+            "duration": round(time.time() - started, 3),
+            "error": f"{type(exc).__name__}: {exc}",
+            "completed_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        })
+        _write_experiment_metadata(run_root, metadata)
+        raise
+
+
+def _run_experiment_impl(
+    profile: str = "low",
+    seeds: list[int] | None = None,
+    iterations: int = 36000,
+    init: str = "baseline",
+    workers: int = 0,
+    cpu_fraction: float = 0.8,
+    configs: list[str] | str | None = None,
+    priority: str = "high",
+    base_dir: str | Path = Path("output") / "experiments",
+    run_root: Path | None = None,
 ) -> dict[str, Any]:
     seeds = list(seeds or DEFAULT_SEEDS)
     if not seeds:
@@ -72,13 +220,16 @@ def run_experiment(
         flush=True,
     )
 
-    timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    base = Path(base_dir)
-    run_root = base / timestamp
-    suffix = 1
-    while run_root.exists():
-        run_root = base / f"{timestamp}-{suffix:03d}"
-        suffix += 1
+    if run_root is None:
+        timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        base = Path(base_dir)
+        run_root = base / timestamp
+        suffix = 1
+        while run_root.exists():
+            run_root = base / f"{timestamp}-{suffix:03d}"
+            suffix += 1
+    else:
+        base = Path(base_dir)
     profile_root = run_root / profile
     profile_root.mkdir(parents=True, exist_ok=True)
 
@@ -192,7 +343,7 @@ def run_experiment(
     summary = _summarize(profile, seeds, iterations, rows, base_dir=profile_root.parent, configs=selected_names)
     summary["run_directory"] = str(run_root)
     summary["complete"] = not failed_tasks
-    summary["failed_tasks"] = failed_tasks
+    summary["workers"] = used_workers
     atomic_write_json(profile_root / "experiment_summary.json", summary)
     return summary
 

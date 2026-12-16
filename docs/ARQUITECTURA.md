@@ -22,3 +22,13 @@ Todos los documentos v1.0 pasan por Pydantic con `extra="forbid"`. Los documento
 ## Archivos
 
 Los archivos de salida se escriben temporalmente y se renombran con reemplazo atómico. Los archivos largos no deben escribirse directamente.
+
+## Experimentos
+
+Las ejecuciones nuevas se crean bajo `output/experiments/<nombre-descriptivo>/`, donde el nombre combina perfil, iteraciones efectivas, inicialización, configuraciones y timestamp. `--name` permite personalizar el identificador, que se normaliza y recibe un timestamp para evitar colisiones.
+
+Cada ejecución mantiene la estructura histórica `<raíz>/<perfil>/seed-<semilla>/...` y conserva `experiment_summary.json` sin cambios de esquema. La raíz adicional contiene `experiment_metadata.json`, escrito de forma atómica con estado, parámetros efectivos, duración disponible y referencias Git.
+
+El backend descubre tanto directorios timestamp históricos como directorios descriptivos mediante el contenido existente de `experiment_summary.json`. Los resultados parciales y los layouts agregados históricos siguen siendo compatibles; no se eliminan ni se migran automáticamente.
+
+La migración histórica aprobada renombró únicamente experimentos completos con `experiment_summary.json`. Los directorios parciales y agregados se dejaron intactos. El registro de reversión se conserva en `MIGRACION_RENOMBRADO_EXPERIMENTOS.json`.

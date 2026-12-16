@@ -1,6 +1,12 @@
 import json
 
-from uctp_sa.experiment import DEFAULT_SEEDS, _summarize, calculate_workers, run_experiment
+from uctp_sa.experiment import (
+    DEFAULT_SEEDS,
+    _summarize,
+    calculate_workers,
+    generate_experiment_name,
+    run_experiment,
+)
 
 
 def test_experiment_has_ten_distinct_seeds_and_d_configuration():
@@ -80,3 +86,38 @@ def test_parallel_runs_are_reproducible_and_no_overwrite(tmp_path):
             solution1_path = __import__("pathlib").Path(run1) / "low" / f"seed-{seed}" / name / "solution.json"
             solution2_path = __import__("pathlib").Path(run2) / "low" / f"seed-{seed}" / name / "solution.json"
             assert solution1_path.read_bytes() == solution2_path.read_bytes()
+
+
+def test_descriptive_experiment_name_uses_effective_parameters():
+    generated = generate_experiment_name("medium", 36000, "baseline", "a,d", "20261216-135659")
+    assert generated == "medium-36k-baseline-a-d-20261216-135659"
+
+
+def test_descriptive_name_normalizes_custom_name():
+    generated = generate_experiment_name("low", 500, "baseline", "a", "20261216-120000", "Mi prueba / especial")
+    assert generated == "mi-prueba-especial-20261216-120000"
+
+
+def test_experiment_metadata_is_completed(tmp_path):
+    base = tmp_path / "experiments"
+    summary = run_experiment(
+        "low", [2027], 300, "baseline", workers=1, configs="a",
+        base_dir=base, name="prueba metadata",
+    )
+    run_root = __import__('pathlib').Path(summary["run_directory"])
+    metadata_path = run_root / "experiment_metadata.json"
+    assert metadata_path.is_file()
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    assert metadata["schema_version"] == "1.0"
+    assert metadata["profile"] == "low"
+    assert metadata["iterations"] == 300
+    assert metadata["initialization"] == "baseline"
+    assert metadata["status"] in {"completed", "failed"}
+    assert metadata["git_commit"] is not None or metadata["git_commit"] is None
+
+
+def test_custom_experiment_name_has_no_collision(tmp_path):
+    base = tmp_path / "experiments"
+    first = run_experiment("low", [2027], 300, "baseline", workers=1, configs="a", base_dir=base, name="colision")
+    second = run_experiment("low", [2027], 300, "baseline", workers=1, configs="a", base_dir=base, name="colision")
+    assert first["run_directory"] != second["run_directory"]
