@@ -320,7 +320,7 @@ def run_profile_best(profile: str, seeds: list[int], iterations: int = 36000) ->
         config_dir.mkdir(parents=True, exist_ok=True)
         solution = simulated_annealing_move(
             instance, baseline, seed=seed, temperature=100.0,
-            max_iterations=iterations, maximum_seconds=180.0,
+            max_iterations=iterations, maximum_seconds=3600.0,
             calibrate_t0=True, final_temperature=0.05,
             proportional_l_k=50, curve_interval=200,
         )
@@ -362,7 +362,7 @@ def run_sensitivity(profile: str, seeds: list[int], iterations: int = 36000) -> 
         for final_temperature in (0.05, 0.20):
             solution = simulated_annealing_move(
                 instance, baseline, seed=seed, temperature=100.0,
-                max_iterations=iterations, maximum_seconds=180.0,
+                max_iterations=iterations, maximum_seconds=3600.0,
                 calibrate_t0=True, final_temperature=final_temperature,
                 proportional_l_k=50, curve_interval=200,
             )
@@ -461,7 +461,7 @@ def _run_config_task(profile: str, seed: int, name: str, init: str, iterations: 
         seed=seed,
         temperature=parameters["temperature"],
         max_iterations=iterations,
-        maximum_seconds=180.0,
+        maximum_seconds=3600.0,
         calibrate_t0=parameters["calibrate_t0"],
         final_temperature=0.05,
         proportional_l_k=parameters["proportional_l_k"],
