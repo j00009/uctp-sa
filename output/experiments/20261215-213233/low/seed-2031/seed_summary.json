@@ -1,0 +1,232 @@
+{
+  "seed": 2031,
+  "baseline_windows": 699,
+  "configurations": {
+    "a_original": {
+      "windows": 534,
+      "reduction_percent": 23.605150214592275,
+      "hard_conflicts": 0,
+      "E": 0,
+      "U": 473,
+      "maximum_classes_per_day": 4,
+      "histogram": {
+        "0": 487,
+        "1": 473,
+        "2": 383,
+        "3": 147,
+        "4": 10,
+        "5+": 0
+      },
+      "discrepancy": false,
+      "metadata": {
+        "seed": 2031,
+        "iterations": 500,
+        "max_iterations": 500,
+        "maximum_seconds": 180.0,
+        "stopped_by": "iteration_limit",
+        "initial_temperature": 0.05,
+        "initial_temperature_original": 100.0,
+        "temperature_final_target": 0.05,
+        "temperature_final": 0.05,
+        "alpha": 0.022360679774997897,
+        "iterations_per_level": 200,
+        "calibration": null,
+        "level_acceptance": [
+          {
+            "level": 1,
+            "temperature": 100.0,
+            "attempted": 132,
+            "accepted": 123,
+            "acceptance_rate": 0.9318181818181818
+          },
+          {
+            "level": 2,
+            "temperature": 2.23606797749979,
+            "attempted": 131,
+            "accepted": 66,
+            "acceptance_rate": 0.5038167938931297
+          }
+        ],
+        "minimum_temperature": 0.01,
+        "curve_interval": 200,
+        "windows_total": 534,
+        "single_class_days": 473,
+        "cost_initial": 1713.0,
+        "cost_best": 1480.0,
+        "cost_current_final": 1480.0,
+        "windows_initial": 699,
+        "single_class_days_initial": 507,
+        "w": 2.0,
+        "p": 3.0,
+        "tope_diario": 4,
+        "E_total": 0,
+        "U_total": 473,
+        "maximum_classes_per_day": 4,
+        "counters": {
+          "movements_proposed": 325,
+          "discarded_hard_conflict": 0,
+          "accepted_improvements": 53,
+          "accepted_worse": 38,
+          "accepted_equal": 120,
+          "rejected_metropolis": 114,
+          "best_updates": 19,
+          "moves_move": 269,
+          "moves_interchange": 9,
+          "moves_reassign_room": 47
+        },
+        "curve": [
+          {
+            "iteration": 0,
+            "temperature": 100.0,
+            "current_cost": 1713.0,
+            "best_cost": 1713.0,
+            "current_windows": 699,
+            "best_windows": 699
+          },
+          {
+            "iteration": 200,
+            "temperature": 100.0,
+            "current_cost": 1821.0,
+            "best_cost": 1694.0,
+            "current_windows": 699,
+            "best_windows": 674
+          },
+          {
+            "iteration": 500,
+            "temperature": 0.05,
+            "current_cost": 1480.0,
+            "best_cost": 1480.0,
+            "current_windows": 699,
+            "best_windows": 534
+          }
+        ],
+        "audit_every": 0,
+        "max_cost_discrepancy": 0.0,
+        "runtime": {
+          "seconds_elapsed": 4.229707428999973,
+          "iterations_per_second": 118.21148587532795,
+          "pid": 43877,
+          "priority_applied": "normal"
+        }
+      },
+      "runtime": {
+        "seconds_elapsed": 4.229707428999973,
+        "iterations_per_second": 118.21148587532795,
+        "pid": 43877,
+        "priority_applied": "normal"
+      }
+    },
+    "d_calibrated_l10": {
+      "windows": 622,
+      "reduction_percent": 11.015736766809727,
+      "hard_conflicts": 0,
+      "E": 0,
+      "U": 503,
+      "maximum_classes_per_day": 4,
+      "histogram": {
+        "0": 481,
+        "1": 503,
+        "2": 358,
+        "3": 131,
+        "4": 27,
+        "5+": 0
+      },
+      "discrepancy": false,
+      "metadata": {
+        "seed": 2031,
+        "iterations": 500,
+        "max_iterations": 500,
+        "maximum_seconds": 180.0,
+        "stopped_by": "iteration_limit",
+        "initial_temperature": 87.46495815972744,
+        "initial_temperature_original": 100.0,
+        "temperature_final_target": 0.05,
+        "temperature_final": 87.46495815972744,
+        "alpha": 0.0005716575077837528,
+        "iterations_per_level": 600,
+        "calibration": {
+          "t0": 87.46495815972744,
+          "positive_delta_average": 19.517241379310345,
+          "initial_acceptance_estimate": 0.8132529550584779,
+          "positive_delta_count": 116
+        },
+        "level_acceptance": [],
+        "minimum_temperature": 0.01,
+        "curve_interval": 200,
+        "windows_total": 622,
+        "single_class_days": 503,
+        "cost_initial": 1713.0,
+        "cost_best": 1628.0,
+        "cost_current_final": 1673.0,
+        "windows_initial": 699,
+        "single_class_days_initial": 507,
+        "w": 2.0,
+        "p": 3.0,
+        "tope_diario": 4,
+        "E_total": 0,
+        "U_total": 503,
+        "maximum_classes_per_day": 4,
+        "counters": {
+          "movements_proposed": 329,
+          "discarded_hard_conflict": 0,
+          "accepted_improvements": 97,
+          "accepted_worse": 90,
+          "accepted_equal": 127,
+          "rejected_metropolis": 15,
+          "best_updates": 10,
+          "moves_move": 268,
+          "moves_interchange": 7,
+          "moves_reassign_room": 54
+        },
+        "curve": [
+          {
+            "iteration": 0,
+            "temperature": 87.46495815972744,
+            "current_cost": 1713.0,
+            "best_cost": 1713.0,
+            "current_windows": 699,
+            "best_windows": 699
+          },
+          {
+            "iteration": 200,
+            "temperature": 87.46495815972744,
+            "current_cost": 1801.0,
+            "best_cost": 1694.0,
+            "current_windows": 699,
+            "best_windows": 674
+          },
+          {
+            "iteration": 400,
+            "temperature": 87.46495815972744,
+            "current_cost": 1662.0,
+            "best_cost": 1662.0,
+            "current_windows": 699,
+            "best_windows": 702
+          },
+          {
+            "iteration": 500,
+            "temperature": 87.46495815972744,
+            "current_cost": 1673.0,
+            "best_cost": 1628.0,
+            "current_windows": 699,
+            "best_windows": 622
+          }
+        ],
+        "audit_every": 0,
+        "max_cost_discrepancy": 0.0,
+        "runtime": {
+          "seconds_elapsed": 6.827090994000173,
+          "iterations_per_second": 73.23763524455923,
+          "pid": 43877,
+          "priority_applied": "normal"
+        }
+      },
+      "runtime": {
+        "seconds_elapsed": 6.827090994000173,
+        "iterations_per_second": 73.23763524455923,
+        "pid": 43877,
+        "priority_applied": "normal"
+      }
+    }
+  }
+}

@@ -1,0 +1,6931 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "uctp-sa",
+  "created_at": "1970-01-01T00:00:00Z",
+  "metadata": {
+    "instance_id": "uctp-2087",
+    "seed": 2087,
+    "generator_version": "0.1.0",
+    "availability_fallback_used": false
+  },
+  "grid": {
+    "days": [
+      "LUNES",
+      "MARTES",
+      "MIERCOLES",
+      "JUEVES",
+      "VIERNES"
+    ],
+    "time_blocks": [
+      {
+        "id": "B1",
+        "start": "08:30",
+        "end": "10:00"
+      },
+      {
+        "id": "B2",
+        "start": "10:10",
+        "end": "11:40"
+      },
+      {
+        "id": "B3",
+        "start": "11:50",
+        "end": "13:20"
+      },
+      {
+        "id": "B4",
+        "start": "14:30",
+        "end": "16:00"
+      },
+      {
+        "id": "B5",
+        "start": "16:10",
+        "end": "17:40"
+      },
+      {
+        "id": "B6",
+        "start": "17:50",
+        "end": "19:20"
+      }
+    ]
+  },
+  "students": [
+    {
+      "id": "EST0001"
+    },
+    {
+      "id": "EST0002"
+    },
+    {
+      "id": "EST0003"
+    },
+    {
+      "id": "EST0004"
+    },
+    {
+      "id": "EST0005"
+    },
+    {
+      "id": "EST0006"
+    },
+    {
+      "id": "EST0007"
+    },
+    {
+      "id": "EST0008"
+    },
+    {
+      "id": "EST0009"
+    },
+    {
+      "id": "EST0010"
+    },
+    {
+      "id": "EST0011"
+    },
+    {
+      "id": "EST0012"
+    },
+    {
+      "id": "EST0013"
+    },
+    {
+      "id": "EST0014"
+    },
+    {
+      "id": "EST0015"
+    },
+    {
+      "id": "EST0016"
+    },
+    {
+      "id": "EST0017"
+    },
+    {
+      "id": "EST0018"
+    },
+    {
+      "id": "EST0019"
+    },
+    {
+      "id": "EST0020"
+    },
+    {
+      "id": "EST0021"
+    },
+    {
+      "id": "EST0022"
+    },
+    {
+      "id": "EST0023"
+    },
+    {
+      "id": "EST0024"
+    },
+    {
+      "id": "EST0025"
+    },
+    {
+      "id": "EST0026"
+    },
+    {
+      "id": "EST0027"
+    },
+    {
+      "id": "EST0028"
+    },
+    {
+      "id": "EST0029"
+    },
+    {
+      "id": "EST0030"
+    },
+    {
+      "id": "EST0031"
+    },
+    {
+      "id": "EST0032"
+    },
+    {
+      "id": "EST0033"
+    },
+    {
+      "id": "EST0034"
+    },
+    {
+      "id": "EST0035"
+    },
+    {
+      "id": "EST0036"
+    },
+    {
+      "id": "EST0037"
+    },
+    {
+      "id": "EST0038"
+    },
+    {
+      "id": "EST0039"
+    },
+    {
+      "id": "EST0040"
+    },
+    {
+      "id": "EST0041"
+    },
+    {
+      "id": "EST0042"
+    },
+    {
+      "id": "EST0043"
+    },
+    {
+      "id": "EST0044"
+    },
+    {
+      "id": "EST0045"
+    },
+    {
+      "id": "EST0046"
+    },
+    {
+      "id": "EST0047"
+    },
+    {
+      "id": "EST0048"
+    },
+    {
+      "id": "EST0049"
+    },
+    {
+      "id": "EST0050"
+    },
+    {
+      "id": "EST0051"
+    },
+    {
+      "id": "EST0052"
+    },
+    {
+      "id": "EST0053"
+    },
+    {
+      "id": "EST0054"
+    },
+    {
+      "id": "EST0055"
+    },
+    {
+      "id": "EST0056"
+    },
+    {
+      "id": "EST0057"
+    },
+    {
+      "id": "EST0058"
+    },
+    {
+      "id": "EST0059"
+    },
+    {
+      "id": "EST0060"
+    },
+    {
+      "id": "EST0061"
+    },
+    {
+      "id": "EST0062"
+    },
+    {
+      "id": "EST0063"
+    },
+    {
+      "id": "EST0064"
+    },
+    {
+      "id": "EST0065"
+    },
+    {
+      "id": "EST0066"
+    },
+    {
+      "id": "EST0067"
+    },
+    {
+      "id": "EST0068"
+    },
+    {
+      "id": "EST0069"
+    },
+    {
+      "id": "EST0070"
+    },
+    {
+      "id": "EST0071"
+    },
+    {
+      "id": "EST0072"
+    },
+    {
+      "id": "EST0073"
+    },
+    {
+      "id": "EST0074"
+    },
+    {
+      "id": "EST0075"
+    },
+    {
+      "id": "EST0076"
+    },
+    {
+      "id": "EST0077"
+    },
+    {
+      "id": "EST0078"
+    },
+    {
+      "id": "EST0079"
+    },
+    {
+      "id": "EST0080"
+    },
+    {
+      "id": "EST0081"
+    },
+    {
+      "id": "EST0082"
+    },
+    {
+      "id": "EST0083"
+    },
+    {
+      "id": "EST0084"
+    },
+    {
+      "id": "EST0085"
+    },
+    {
+      "id": "EST0086"
+    },
+    {
+      "id": "EST0087"
+    },
+    {
+      "id": "EST0088"
+    },
+    {
+      "id": "EST0089"
+    },
+    {
+      "id": "EST0090"
+    },
+    {
+      "id": "EST0091"
+    },
+    {
+      "id": "EST0092"
+    },
+    {
+      "id": "EST0093"
+    },
+    {
+      "id": "EST0094"
+    },
+    {
+      "id": "EST0095"
+    },
+    {
+      "id": "EST0096"
+    },
+    {
+      "id": "EST0097"
+    },
+    {
+      "id": "EST0098"
+    },
+    {
+      "id": "EST0099"
+    },
+    {
+      "id": "EST0100"
+    },
+    {
+      "id": "EST0101"
+    },
+    {
+      "id": "EST0102"
+    },
+    {
+      "id": "EST0103"
+    },
+    {
+      "id": "EST0104"
+    },
+    {
+      "id": "EST0105"
+    },
+    {
+      "id": "EST0106"
+    },
+    {
+      "id": "EST0107"
+    },
+    {
+      "id": "EST0108"
+    },
+    {
+      "id": "EST0109"
+    },
+    {
+      "id": "EST0110"
+    },
+    {
+      "id": "EST0111"
+    },
+    {
+      "id": "EST0112"
+    },
+    {
+      "id": "EST0113"
+    },
+    {
+      "id": "EST0114"
+    },
+    {
+      "id": "EST0115"
+    },
+    {
+      "id": "EST0116"
+    },
+    {
+      "id": "EST0117"
+    },
+    {
+      "id": "EST0118"
+    },
+    {
+      "id": "EST0119"
+    },
+    {
+      "id": "EST0120"
+    },
+    {
+      "id": "EST0121"
+    },
+    {
+      "id": "EST0122"
+    },
+    {
+      "id": "EST0123"
+    },
+    {
+      "id": "EST0124"
+    },
+    {
+      "id": "EST0125"
+    },
+    {
+      "id": "EST0126"
+    },
+    {
+      "id": "EST0127"
+    },
+    {
+      "id": "EST0128"
+    },
+    {
+      "id": "EST0129"
+    },
+    {
+      "id": "EST0130"
+    },
+    {
+      "id": "EST0131"
+    },
+    {
+      "id": "EST0132"
+    },
+    {
+      "id": "EST0133"
+    },
+    {
+      "id": "EST0134"
+    },
+    {
+      "id": "EST0135"
+    },
+    {
+      "id": "EST0136"
+    },
+    {
+      "id": "EST0137"
+    },
+    {
+      "id": "EST0138"
+    },
+    {
+      "id": "EST0139"
+    },
+    {
+      "id": "EST0140"
+    },
+    {
+      "id": "EST0141"
+    },
+    {
+      "id": "EST0142"
+    },
+    {
+      "id": "EST0143"
+    },
+    {
+      "id": "EST0144"
+    },
+    {
+      "id": "EST0145"
+    },
+    {
+      "id": "EST0146"
+    },
+    {
+      "id": "EST0147"
+    },
+    {
+      "id": "EST0148"
+    },
+    {
+      "id": "EST0149"
+    },
+    {
+      "id": "EST0150"
+    },
+    {
+      "id": "EST0151"
+    },
+    {
+      "id": "EST0152"
+    },
+    {
+      "id": "EST0153"
+    },
+    {
+      "id": "EST0154"
+    },
+    {
+      "id": "EST0155"
+    },
+    {
+      "id": "EST0156"
+    },
+    {
+      "id": "EST0157"
+    },
+    {
+      "id": "EST0158"
+    },
+    {
+      "id": "EST0159"
+    },
+    {
+      "id": "EST0160"
+    },
+    {
+      "id": "EST0161"
+    },
+    {
+      "id": "EST0162"
+    },
+    {
+      "id": "EST0163"
+    },
+    {
+      "id": "EST0164"
+    },
+    {
+      "id": "EST0165"
+    },
+    {
+      "id": "EST0166"
+    },
+    {
+      "id": "EST0167"
+    },
+    {
+      "id": "EST0168"
+    },
+    {
+      "id": "EST0169"
+    },
+    {
+      "id": "EST0170"
+    },
+    {
+      "id": "EST0171"
+    },
+    {
+      "id": "EST0172"
+    },
+    {
+      "id": "EST0173"
+    },
+    {
+      "id": "EST0174"
+    },
+    {
+      "id": "EST0175"
+    },
+    {
+      "id": "EST0176"
+    },
+    {
+      "id": "EST0177"
+    },
+    {
+      "id": "EST0178"
+    },
+    {
+      "id": "EST0179"
+    },
+    {
+      "id": "EST0180"
+    },
+    {
+      "id": "EST0181"
+    },
+    {
+      "id": "EST0182"
+    },
+    {
+      "id": "EST0183"
+    },
+    {
+      "id": "EST0184"
+    },
+    {
+      "id": "EST0185"
+    },
+    {
+      "id": "EST0186"
+    },
+    {
+      "id": "EST0187"
+    },
+    {
+      "id": "EST0188"
+    },
+    {
+      "id": "EST0189"
+    },
+    {
+      "id": "EST0190"
+    },
+    {
+      "id": "EST0191"
+    },
+    {
+      "id": "EST0192"
+    },
+    {
+      "id": "EST0193"
+    },
+    {
+      "id": "EST0194"
+    },
+    {
+      "id": "EST0195"
+    },
+    {
+      "id": "EST0196"
+    },
+    {
+      "id": "EST0197"
+    },
+    {
+      "id": "EST0198"
+    },
+    {
+      "id": "EST0199"
+    },
+    {
+      "id": "EST0200"
+    },
+    {
+      "id": "EST0201"
+    },
+    {
+      "id": "EST0202"
+    },
+    {
+      "id": "EST0203"
+    },
+    {
+      "id": "EST0204"
+    },
+    {
+      "id": "EST0205"
+    },
+    {
+      "id": "EST0206"
+    },
+    {
+      "id": "EST0207"
+    },
+    {
+      "id": "EST0208"
+    },
+    {
+      "id": "EST0209"
+    },
+    {
+      "id": "EST0210"
+    },
+    {
+      "id": "EST0211"
+    },
+    {
+      "id": "EST0212"
+    },
+    {
+      "id": "EST0213"
+    },
+    {
+      "id": "EST0214"
+    },
+    {
+      "id": "EST0215"
+    },
+    {
+      "id": "EST0216"
+    },
+    {
+      "id": "EST0217"
+    },
+    {
+      "id": "EST0218"
+    },
+    {
+      "id": "EST0219"
+    },
+    {
+      "id": "EST0220"
+    },
+    {
+      "id": "EST0221"
+    },
+    {
+      "id": "EST0222"
+    },
+    {
+      "id": "EST0223"
+    },
+    {
+      "id": "EST0224"
+    },
+    {
+      "id": "EST0225"
+    },
+    {
+      "id": "EST0226"
+    },
+    {
+      "id": "EST0227"
+    },
+    {
+      "id": "EST0228"
+    },
+    {
+      "id": "EST0229"
+    },
+    {
+      "id": "EST0230"
+    },
+    {
+      "id": "EST0231"
+    },
+    {
+      "id": "EST0232"
+    },
+    {
+      "id": "EST0233"
+    },
+    {
+      "id": "EST0234"
+    },
+    {
+      "id": "EST0235"
+    },
+    {
+      "id": "EST0236"
+    },
+    {
+      "id": "EST0237"
+    },
+    {
+      "id": "EST0238"
+    },
+    {
+      "id": "EST0239"
+    },
+    {
+      "id": "EST0240"
+    },
+    {
+      "id": "EST0241"
+    },
+    {
+      "id": "EST0242"
+    },
+    {
+      "id": "EST0243"
+    },
+    {
+      "id": "EST0244"
+    },
+    {
+      "id": "EST0245"
+    },
+    {
+      "id": "EST0246"
+    },
+    {
+      "id": "EST0247"
+    },
+    {
+      "id": "EST0248"
+    },
+    {
+      "id": "EST0249"
+    },
+    {
+      "id": "EST0250"
+    },
+    {
+      "id": "EST0251"
+    },
+    {
+      "id": "EST0252"
+    },
+    {
+      "id": "EST0253"
+    },
+    {
+      "id": "EST0254"
+    },
+    {
+      "id": "EST0255"
+    },
+    {
+      "id": "EST0256"
+    },
+    {
+      "id": "EST0257"
+    },
+    {
+      "id": "EST0258"
+    },
+    {
+      "id": "EST0259"
+    },
+    {
+      "id": "EST0260"
+    },
+    {
+      "id": "EST0261"
+    },
+    {
+      "id": "EST0262"
+    },
+    {
+      "id": "EST0263"
+    },
+    {
+      "id": "EST0264"
+    },
+    {
+      "id": "EST0265"
+    },
+    {
+      "id": "EST0266"
+    },
+    {
+      "id": "EST0267"
+    },
+    {
+      "id": "EST0268"
+    },
+    {
+      "id": "EST0269"
+    },
+    {
+      "id": "EST0270"
+    },
+    {
+      "id": "EST0271"
+    },
+    {
+      "id": "EST0272"
+    },
+    {
+      "id": "EST0273"
+    },
+    {
+      "id": "EST0274"
+    },
+    {
+      "id": "EST0275"
+    },
+    {
+      "id": "EST0276"
+    },
+    {
+      "id": "EST0277"
+    },
+    {
+      "id": "EST0278"
+    },
+    {
+      "id": "EST0279"
+    },
+    {
+      "id": "EST0280"
+    },
+    {
+      "id": "EST0281"
+    },
+    {
+      "id": "EST0282"
+    },
+    {
+      "id": "EST0283"
+    },
+    {
+      "id": "EST0284"
+    },
+    {
+      "id": "EST0285"
+    },
+    {
+      "id": "EST0286"
+    },
+    {
+      "id": "EST0287"
+    },
+    {
+      "id": "EST0288"
+    },
+    {
+      "id": "EST0289"
+    },
+    {
+      "id": "EST0290"
+    },
+    {
+      "id": "EST0291"
+    },
+    {
+      "id": "EST0292"
+    },
+    {
+      "id": "EST0293"
+    },
+    {
+      "id": "EST0294"
+    },
+    {
+      "id": "EST0295"
+    },
+    {
+      "id": "EST0296"
+    },
+    {
+      "id": "EST0297"
+    },
+    {
+      "id": "EST0298"
+    },
+    {
+      "id": "EST0299"
+    },
+    {
+      "id": "EST0300"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "T0001"
+    },
+    {
+      "id": "T0002"
+    },
+    {
+      "id": "T0003"
+    },
+    {
+      "id": "T0004"
+    },
+    {
+      "id": "T0005"
+    },
+    {
+      "id": "T0006"
+    },
+    {
+      "id": "T0007"
+    },
+    {
+      "id": "T0008"
+    },
+    {
+      "id": "T0009"
+    },
+    {
+      "id": "T0010"
+    },
+    {
+      "id": "T0011"
+    },
+    {
+      "id": "T0012"
+    },
+    {
+      "id": "T0013"
+    },
+    {
+      "id": "T0014"
+    },
+    {
+      "id": "T0015"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "R0001",
+      "capacity": 40
+    },
+    {
+      "id": "R0002",
+      "capacity": 40
+    },
+    {
+      "id": "R0003",
+      "capacity": 40
+    },
+    {
+      "id": "R0004",
+      "capacity": 60
+    },
+    {
+      "id": "R0005",
+      "capacity": 50
+    },
+    {
+      "id": "R0006",
+      "capacity": 50
+    },
+    {
+      "id": "R0007",
+      "capacity": 60
+    },
+    {
+      "id": "R0008",
+      "capacity": 40
+    },
+    {
+      "id": "R0009",
+      "capacity": 40
+    },
+    {
+      "id": "R0010",
+      "capacity": 60
+    }
+  ],
+  "sections": [
+    {
+      "id": "SEC0001",
+      "teacher_id": "T0001",
+      "capacity": 20,
+      "enrolled_count": 20
+    },
+    {
+      "id": "SEC0002",
+      "teacher_id": "T0002",
+      "capacity": 40,
+      "enrolled_count": 40
+    },
+    {
+      "id": "SEC0003",
+      "teacher_id": "T0003",
+      "capacity": 20,
+      "enrolled_count": 20
+    },
+    {
+      "id": "SEC0004",
+      "teacher_id": "T0004",
+      "capacity": 20,
+      "enrolled_count": 20
+    },
+    {
+      "id": "SEC0005",
+      "teacher_id": "T0005",
+      "capacity": 35,
+      "enrolled_count": 35
+    },
+    {
+      "id": "SEC0006",
+      "teacher_id": "T0006",
+      "capacity": 30,
+      "enrolled_count": 30
+    },
+    {
+      "id": "SEC0007",
+      "teacher_id": "T0007",
+      "capacity": 20,
+      "enrolled_count": 20
+    },
+    {
+      "id": "SEC0008",
+      "teacher_id": "T0008",
+      "capacity": 40,
+      "enrolled_count": 40
+    },
+    {
+      "id": "SEC0009",
+      "teacher_id": "T0009",
+      "capacity": 20,
+      "enrolled_count": 20
+    },
+    {
+      "id": "SEC0010",
+      "teacher_id": "T0010",
+      "capacity": 35,
+      "enrolled_count": 35
+    },
+    {
+      "id": "SEC0011",
+      "teacher_id": "T0011",
+      "capacity": 40,
+      "enrolled_count": 40
+    },
+    {
+      "id": "SEC0012",
+      "teacher_id": "T0012",
+      "capacity": 30,
+      "enrolled_count": 30
+    },
+    {
+      "id": "SEC0013",
+      "teacher_id": "T0013",
+      "capacity": 30,
+      "enrolled_count": 30
+    },
+    {
+      "id": "SEC0014",
+      "teacher_id": "T0014",
+      "capacity": 35,
+      "enrolled_count": 35
+    },
+    {
+      "id": "SEC0015",
+      "teacher_id": "T0015",
+      "capacity": 20,
+      "enrolled_count": 20
+    },
+    {
+      "id": "SEC0016",
+      "teacher_id": "T0001",
+      "capacity": 40,
+      "enrolled_count": 40
+    },
+    {
+      "id": "SEC0017",
+      "teacher_id": "T0002",
+      "capacity": 30,
+      "enrolled_count": 30
+    },
+    {
+      "id": "SEC0018",
+      "teacher_id": "T0003",
+      "capacity": 20,
+      "enrolled_count": 20
+    },
+    {
+      "id": "SEC0019",
+      "teacher_id": "T0004",
+      "capacity": 40,
+      "enrolled_count": 40
+    },
+    {
+      "id": "SEC0020",
+      "teacher_id": "T0005",
+      "capacity": 25,
+      "enrolled_count": 25
+    },
+    {
+      "id": "SEC0021",
+      "teacher_id": "T0006",
+      "capacity": 20,
+      "enrolled_count": 20
+    },
+    {
+      "id": "SEC0022",
+      "teacher_id": "T0007",
+      "capacity": 40,
+      "enrolled_count": 40
+    },
+    {
+      "id": "SEC0023",
+      "teacher_id": "T0008",
+      "capacity": 25,
+      "enrolled_count": 25
+    },
+    {
+      "id": "SEC0024",
+      "teacher_id": "T0009",
+      "capacity": 30,
+      "enrolled_count": 30
+    },
+    {
+      "id": "SEC0025",
+      "teacher_id": "T0010",
+      "capacity": 35,
+      "enrolled_count": 35
+    },
+    {
+      "id": "SEC0026",
+      "teacher_id": "T0011",
+      "capacity": 25,
+      "enrolled_count": 25
+    },
+    {
+      "id": "SEC0027",
+      "teacher_id": "T0012",
+      "capacity": 30,
+      "enrolled_count": 30
+    },
+    {
+      "id": "SEC0028",
+      "teacher_id": "T0013",
+      "capacity": 25,
+      "enrolled_count": 25
+    },
+    {
+      "id": "SEC0029",
+      "teacher_id": "T0014",
+      "capacity": 40,
+      "enrolled_count": 40
+    },
+    {
+      "id": "SEC0030",
+      "teacher_id": "T0015",
+      "capacity": 35,
+      "enrolled_count": 35
+    }
+  ],
+  "sessions": [
+    {
+      "id": "SEC0001_S1",
+      "section_id": "SEC0001",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0001_S2",
+      "section_id": "SEC0001",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0002_S1",
+      "section_id": "SEC0002",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0002_S2",
+      "section_id": "SEC0002",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0003_S1",
+      "section_id": "SEC0003",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0003_S2",
+      "section_id": "SEC0003",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0004_S1",
+      "section_id": "SEC0004",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0004_S2",
+      "section_id": "SEC0004",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0005_S1",
+      "section_id": "SEC0005",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0005_S2",
+      "section_id": "SEC0005",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0006_S1",
+      "section_id": "SEC0006",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0006_S2",
+      "section_id": "SEC0006",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0007_S1",
+      "section_id": "SEC0007",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0007_S2",
+      "section_id": "SEC0007",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0008_S1",
+      "section_id": "SEC0008",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0008_S2",
+      "section_id": "SEC0008",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0009_S1",
+      "section_id": "SEC0009",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0009_S2",
+      "section_id": "SEC0009",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0010_S1",
+      "section_id": "SEC0010",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0010_S2",
+      "section_id": "SEC0010",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0011_S1",
+      "section_id": "SEC0011",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0011_S2",
+      "section_id": "SEC0011",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0012_S1",
+      "section_id": "SEC0012",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0012_S2",
+      "section_id": "SEC0012",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0013_S1",
+      "section_id": "SEC0013",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0013_S2",
+      "section_id": "SEC0013",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0014_S1",
+      "section_id": "SEC0014",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0014_S2",
+      "section_id": "SEC0014",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0015_S1",
+      "section_id": "SEC0015",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0015_S2",
+      "section_id": "SEC0015",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0016_S1",
+      "section_id": "SEC0016",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0016_S2",
+      "section_id": "SEC0016",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0017_S1",
+      "section_id": "SEC0017",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0017_S2",
+      "section_id": "SEC0017",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0018_S1",
+      "section_id": "SEC0018",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0018_S2",
+      "section_id": "SEC0018",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0019_S1",
+      "section_id": "SEC0019",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0019_S2",
+      "section_id": "SEC0019",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0020_S1",
+      "section_id": "SEC0020",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0020_S2",
+      "section_id": "SEC0020",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0021_S1",
+      "section_id": "SEC0021",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0021_S2",
+      "section_id": "SEC0021",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0022_S1",
+      "section_id": "SEC0022",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0022_S2",
+      "section_id": "SEC0022",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0023_S1",
+      "section_id": "SEC0023",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0023_S2",
+      "section_id": "SEC0023",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0024_S1",
+      "section_id": "SEC0024",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0024_S2",
+      "section_id": "SEC0024",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0025_S1",
+      "section_id": "SEC0025",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0025_S2",
+      "section_id": "SEC0025",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0026_S1",
+      "section_id": "SEC0026",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0026_S2",
+      "section_id": "SEC0026",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0027_S1",
+      "section_id": "SEC0027",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0027_S2",
+      "section_id": "SEC0027",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0028_S1",
+      "section_id": "SEC0028",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0028_S2",
+      "section_id": "SEC0028",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0029_S1",
+      "section_id": "SEC0029",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0029_S2",
+      "section_id": "SEC0029",
+      "session_number": 2
+    },
+    {
+      "id": "SEC0030_S1",
+      "section_id": "SEC0030",
+      "session_number": 1
+    },
+    {
+      "id": "SEC0030_S2",
+      "section_id": "SEC0030",
+      "session_number": 2
+    }
+  ],
+  "enrollments": [
+    {
+      "student_id": "EST0001",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0001",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0001",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0002",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0002",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0002",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0002",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0003",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0003",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0003",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0003",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0004",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0004",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0004",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0004",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0005",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0005",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0006",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0006",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0006",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0006",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0007",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0007",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0008",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0008",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0008",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0009",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0009",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0009",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0009",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0010",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0010",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0011",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0011",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0011",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0012",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0012",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0012",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0012",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0013",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0013",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0014",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0014",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0014",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0014",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0015",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0015",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0016",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0016",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0017",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0017",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0017",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0018",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0018",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0018",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0018",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0018",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0019",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0019",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0019",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0020",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0020",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0020",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0021",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0021",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0021",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0021",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0021",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0022",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0022",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0022",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0022",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0022",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0023",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0023",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0023",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0024",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0024",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0024",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0024",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0025",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0025",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0026",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0026",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0026",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0026",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0027",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0027",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0028",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0028",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0028",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0028",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0029",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0029",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0030",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0030",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0030",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0031",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0031",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0031",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0031",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0032",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0032",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0032",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0033",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0033",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0033",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0033",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0034",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0034",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0034",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0034",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0034",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0035",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0035",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0035",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0035",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0036",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0036",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0036",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0037",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0037",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0037",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0037",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0038",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0038",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0038",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0038",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0038",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0039",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0039",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0040",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0040",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0040",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0040",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0040",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0041",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0041",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0041",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0041",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0041",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0042",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0042",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0042",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0043",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0043",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0044",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0044",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0045",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0045",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0045",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0046",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0046",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0046",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0047",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0047",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0047",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0047",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0047",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0048",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0048",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0048",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0049",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0049",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0049",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0049",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0049",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0050",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0050",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0050",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0051",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0051",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0051",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0052",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0052",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0052",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0053",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0053",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0053",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0053",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0053",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0054",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0054",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0054",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0054",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0055",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0055",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0055",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0055",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0056",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0056",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0056",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0057",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0057",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0057",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0057",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0058",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0058",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0058",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0058",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0059",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0059",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0059",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0060",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0060",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0060",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0061",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0061",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0061",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0062",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0062",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0063",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0063",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0064",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0064",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0065",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0065",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0065",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0066",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0066",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0066",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0066",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0067",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0067",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0067",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0067",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0068",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0068",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0068",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0068",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0068",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0069",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0069",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0069",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0070",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0070",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0070",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0070",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0070",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0071",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0071",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0071",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0071",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0071",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0072",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0072",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0072",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0072",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0072",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0073",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0073",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0073",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0073",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0074",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0074",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0075",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0075",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0075",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0076",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0076",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0076",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0076",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0076",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0077",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0077",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0077",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0078",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0078",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0078",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0078",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0079",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0079",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0079",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0079",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0080",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0080",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0081",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0081",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0081",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0082",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0082",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0082",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0083",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0083",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0083",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0083",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0083",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0084",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0084",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0085",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0085",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0086",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0086",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0086",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0086",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0086",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0087",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0087",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0087",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0087",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0087",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0088",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0088",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0088",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0088",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0088",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0089",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0089",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0089",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0089",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0090",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0090",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0090",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0090",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0091",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0091",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0091",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0091",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0091",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0092",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0092",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0093",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0093",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0093",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0093",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0093",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0094",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0094",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0094",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0094",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0094",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0095",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0095",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0096",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0096",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0096",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0096",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0097",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0097",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0097",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0097",
+      "section_id": "SEC0003"
+    },
+    {
+      "student_id": "EST0097",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0098",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0098",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0099",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0099",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0099",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0099",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0100",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0100",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0100",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0101",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0101",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0102",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0102",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0102",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0103",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0103",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0103",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0103",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0104",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0104",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0104",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0105",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0105",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0105",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0105",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0105",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0106",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0106",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0106",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0106",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0107",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0107",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0107",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0107",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0107",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0108",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0108",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0108",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0108",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0109",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0109",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0109",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0110",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0110",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0110",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0110",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0110",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0111",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0111",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0112",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0112",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0113",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0113",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0113",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0114",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0114",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0115",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0115",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0115",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0115",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0115",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0116",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0116",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0116",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0116",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0117",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0117",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0117",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0117",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0117",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0118",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0118",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0119",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0119",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0120",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0120",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0120",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0120",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0120",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0121",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0121",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0121",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0121",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0122",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0122",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0122",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0123",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0123",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0123",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0124",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0124",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0124",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0125",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0125",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0125",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0125",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0125",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0126",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0126",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0126",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0126",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0127",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0127",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0128",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0128",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0129",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0129",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0129",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0130",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0130",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0130",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0130",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0131",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0131",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0131",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0132",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0132",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0132",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0132",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0133",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0133",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0134",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0134",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0134",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0135",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0135",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0135",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0136",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0136",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0136",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0136",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0137",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0137",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0138",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0138",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0138",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0138",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0138",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0139",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0139",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0139",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0139",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0140",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0140",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0140",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0140",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0141",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0141",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0141",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0141",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0142",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0142",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0142",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0143",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0143",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0143",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0143",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0144",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0144",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0144",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0144",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0145",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0145",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0145",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0145",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0146",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0146",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0146",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0146",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0146",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0147",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0147",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0147",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0147",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0148",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0148",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0148",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0148",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0149",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0149",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0149",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0149",
+      "section_id": "SEC0026"
+    },
+    {
+      "student_id": "EST0149",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0150",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0150",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0150",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0150",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0151",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0151",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0151",
+      "section_id": "SEC0015"
+    },
+    {
+      "student_id": "EST0151",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0151",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0152",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0152",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0152",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0152",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0152",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0153",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0153",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0153",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0153",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0153",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0154",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0154",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0154",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0154",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0155",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0155",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0155",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0155",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0155",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0156",
+      "section_id": "SEC0004"
+    },
+    {
+      "student_id": "EST0156",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0156",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0156",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0157",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0157",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0157",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0157",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0157",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0158",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0158",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0159",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0159",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0159",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0160",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0160",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0160",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0161",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0161",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0162",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0162",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0163",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0163",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0163",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0164",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0164",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0164",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0164",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0165",
+      "section_id": "SEC0028"
+    },
+    {
+      "student_id": "EST0165",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0165",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0165",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0165",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0166",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0166",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0166",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0167",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0167",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0167",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0167",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0168",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0168",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0168",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0168",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0168",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0169",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0169",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0169",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0170",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0170",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0171",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0171",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0172",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0172",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0172",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0172",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0173",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0173",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0173",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0173",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0173",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0174",
+      "section_id": "SEC0001"
+    },
+    {
+      "student_id": "EST0174",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0174",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0174",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0174",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0175",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0175",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0175",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0176",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0176",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0176",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0176",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0177",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0177",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0177",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0177",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0178",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0178",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0178",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0179",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0179",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0179",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0180",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0180",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0180",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0180",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0181",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0181",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0181",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0181",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0181",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0182",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0182",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0182",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0182",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0183",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0183",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0184",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0184",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0184",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0185",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0185",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0185",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0185",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0185",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0186",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0186",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0187",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0187",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0187",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0188",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0188",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0188",
+      "section_id": "SEC0006"
+    },
+    {
+      "student_id": "EST0188",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0189",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0189",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0190",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0190",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0190",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0190",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0190",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0191",
+      "section_id": "SEC0018"
+    },
+    {
+      "student_id": "EST0191",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0191",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0192",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0192",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0192",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0193",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0193",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0193",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0193",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0194",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0194",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0195",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0195",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0195",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0195",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0195",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0196",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0196",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0196",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0196",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0196",
+      "section_id": "SEC0007"
+    },
+    {
+      "student_id": "EST0197",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0197",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0197",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0197",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0198",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0198",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0198",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0198",
+      "section_id": "SEC0020"
+    },
+    {
+      "student_id": "EST0198",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0199",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0199",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0199",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0199",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0200",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0200",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0200",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0200",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0200",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0201",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0201",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0201",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0201",
+      "section_id": "SEC0021"
+    },
+    {
+      "student_id": "EST0201",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0202",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0202",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0202",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0202",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0202",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0203",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0203",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0203",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0204",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0204",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0204",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0204",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0204",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0205",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0205",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0205",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0205",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0206",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0206",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0207",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0207",
+      "section_id": "SEC0005"
+    },
+    {
+      "student_id": "EST0207",
+      "section_id": "SEC0017"
+    },
+    {
+      "student_id": "EST0207",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0208",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0208",
+      "section_id": "SEC0016"
+    },
+    {
+      "student_id": "EST0208",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0209",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0209",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0209",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0209",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0210",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0210",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0210",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0210",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0210",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0211",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0211",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0211",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0211",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0212",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0212",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0212",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0212",
+      "section_id": "SEC0023"
+    },
+    {
+      "student_id": "EST0213",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0213",
+      "section_id": "SEC0009"
+    },
+    {
+      "student_id": "EST0213",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0213",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0214",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0214",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0214",
+      "section_id": "SEC0014"
+    },
+    {
+      "student_id": "EST0214",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0214",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0215",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0215",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0215",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0215",
+      "section_id": "SEC0024"
+    },
+    {
+      "student_id": "EST0215",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0216",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0216",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0216",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0217",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0217",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0217",
+      "section_id": "SEC0027"
+    },
+    {
+      "student_id": "EST0218",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0218",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0218",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0218",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0218",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0219",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0219",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0220",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0220",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0220",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0221",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0221",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0221",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0221",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0221",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0222",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0222",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0222",
+      "section_id": "SEC0013"
+    },
+    {
+      "student_id": "EST0222",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0223",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0223",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0224",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0224",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0224",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0225",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0225",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0226",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0226",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0227",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0227",
+      "section_id": "SEC0025"
+    },
+    {
+      "student_id": "EST0227",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0227",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0228",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0228",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0228",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0228",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0228",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0229",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0229",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0230",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0230",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0230",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0230",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0231",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0231",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0231",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0231",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0232",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0232",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0232",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0232",
+      "section_id": "SEC0010"
+    },
+    {
+      "student_id": "EST0233",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0233",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0233",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0233",
+      "section_id": "SEC0012"
+    },
+    {
+      "student_id": "EST0234",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0234",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0234",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0234",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0234",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0235",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0235",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0236",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0236",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0236",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0237",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0237",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0237",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0237",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0238",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0238",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0238",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0238",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0238",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0239",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0239",
+      "section_id": "SEC0030"
+    },
+    {
+      "student_id": "EST0240",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0240",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0240",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0241",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0241",
+      "section_id": "SEC0029"
+    },
+    {
+      "student_id": "EST0241",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0241",
+      "section_id": "SEC0022"
+    },
+    {
+      "student_id": "EST0242",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0242",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0243",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0243",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0243",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0244",
+      "section_id": "SEC0008"
+    },
+    {
+      "student_id": "EST0244",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0244",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0245",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0245",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0246",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0246",
+      "section_id": "SEC0002"
+    },
+    {
+      "student_id": "EST0247",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0248",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0249",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0250",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0251",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0252",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0253",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0254",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0255",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0256",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0257",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0258",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0259",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0260",
+      "section_id": "SEC0011"
+    },
+    {
+      "student_id": "EST0261",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0262",
+      "section_id": "SEC0019"
+    },
+    {
+      "student_id": "EST0263",
+      "section_id": "SEC0019"
+    }
+  ],
+  "teacher_availability": [
+    {
+      "teacher_id": "T0001",
+      "day": "LUNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "LUNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "LUNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "MARTES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "MARTES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "MARTES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "MARTES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "MARTES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "MARTES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "MIERCOLES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "MIERCOLES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "MIERCOLES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "MIERCOLES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "MIERCOLES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "JUEVES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "JUEVES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "JUEVES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "JUEVES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "JUEVES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "JUEVES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "VIERNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "VIERNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "VIERNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "VIERNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "VIERNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0001",
+      "day": "VIERNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "LUNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "LUNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "LUNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "LUNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "LUNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "MARTES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "MARTES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "MARTES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "MARTES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "MARTES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "MARTES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "MIERCOLES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "MIERCOLES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "MIERCOLES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "MIERCOLES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "JUEVES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "JUEVES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "JUEVES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "JUEVES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "JUEVES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "JUEVES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "VIERNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "VIERNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "VIERNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "VIERNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0002",
+      "day": "VIERNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "LUNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "LUNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "LUNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "LUNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "MARTES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "MARTES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "MARTES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "MIERCOLES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "MIERCOLES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "MIERCOLES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "JUEVES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "JUEVES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "JUEVES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "JUEVES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "JUEVES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "VIERNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "VIERNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "VIERNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "VIERNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0003",
+      "day": "VIERNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "LUNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "LUNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "LUNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "LUNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "LUNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "MARTES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "MARTES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "MARTES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "MARTES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "MARTES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "MIERCOLES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "MIERCOLES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "MIERCOLES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "MIERCOLES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "MIERCOLES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "JUEVES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "JUEVES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "JUEVES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "JUEVES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "VIERNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "VIERNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "VIERNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "VIERNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "VIERNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0004",
+      "day": "VIERNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "LUNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "LUNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "LUNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "LUNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "MARTES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "MARTES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "MARTES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "MARTES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "MARTES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "MIERCOLES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "MIERCOLES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "MIERCOLES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "MIERCOLES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "JUEVES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "JUEVES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "JUEVES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "JUEVES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "VIERNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "VIERNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "VIERNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "VIERNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0005",
+      "day": "VIERNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "LUNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "LUNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "LUNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "MARTES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "MARTES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "MARTES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "MARTES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "MIERCOLES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "MIERCOLES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "JUEVES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "JUEVES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "JUEVES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "JUEVES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "JUEVES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "JUEVES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "VIERNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0006",
+      "day": "VIERNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "LUNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "LUNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "LUNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "LUNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "MARTES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "MARTES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "MARTES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "MARTES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "MARTES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "MIERCOLES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "MIERCOLES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "MIERCOLES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "MIERCOLES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "MIERCOLES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "JUEVES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "JUEVES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "JUEVES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "JUEVES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "JUEVES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "VIERNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "VIERNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "VIERNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "VIERNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "VIERNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0007",
+      "day": "VIERNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "LUNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "LUNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "LUNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "LUNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "MARTES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "MARTES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "MARTES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "MARTES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "MARTES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "MARTES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "MIERCOLES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "MIERCOLES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "MIERCOLES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "MIERCOLES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "JUEVES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "JUEVES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "JUEVES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "JUEVES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "JUEVES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "VIERNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "VIERNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "VIERNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "VIERNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "VIERNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0008",
+      "day": "VIERNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "LUNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "LUNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "LUNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "LUNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "LUNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "MARTES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "MARTES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "MARTES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "MARTES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "MIERCOLES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "MIERCOLES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "MIERCOLES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "JUEVES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "JUEVES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "JUEVES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "JUEVES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "JUEVES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "JUEVES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "VIERNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "VIERNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0009",
+      "day": "VIERNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "LUNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "LUNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "LUNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "LUNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "LUNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "MARTES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "MARTES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "MARTES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "MARTES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "MIERCOLES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "MIERCOLES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "MIERCOLES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "MIERCOLES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "JUEVES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "JUEVES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "JUEVES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "JUEVES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "JUEVES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "JUEVES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "VIERNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "VIERNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "VIERNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "VIERNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0010",
+      "day": "VIERNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "LUNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "LUNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "LUNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "MARTES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "MARTES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "MARTES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "MARTES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "MIERCOLES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "MIERCOLES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "MIERCOLES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "JUEVES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "JUEVES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "JUEVES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "JUEVES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "JUEVES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "VIERNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "VIERNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "VIERNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "VIERNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0011",
+      "day": "VIERNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "LUNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "LUNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "LUNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "LUNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "MARTES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "MARTES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "MARTES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "MARTES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "MARTES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "MIERCOLES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "MIERCOLES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "MIERCOLES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "MIERCOLES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "JUEVES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "JUEVES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "JUEVES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "VIERNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "VIERNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "VIERNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "VIERNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0012",
+      "day": "VIERNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "LUNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "LUNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "LUNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "MARTES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "MARTES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "MARTES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "MIERCOLES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "MIERCOLES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "MIERCOLES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "MIERCOLES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "JUEVES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "JUEVES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "JUEVES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "JUEVES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "VIERNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "VIERNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "VIERNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "VIERNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0013",
+      "day": "VIERNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "LUNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "LUNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "LUNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "LUNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "LUNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "MARTES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "MARTES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "MARTES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "MARTES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "MIERCOLES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "MIERCOLES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "MIERCOLES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "MIERCOLES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "JUEVES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "JUEVES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "JUEVES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "JUEVES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "VIERNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "VIERNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "VIERNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "VIERNES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0014",
+      "day": "VIERNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "LUNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "LUNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "LUNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "LUNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "LUNES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "MARTES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "MARTES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "MARTES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "MIERCOLES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "MIERCOLES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "MIERCOLES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "MIERCOLES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "MIERCOLES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "MIERCOLES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "JUEVES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "JUEVES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "JUEVES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "JUEVES",
+      "block_id": "B5"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "JUEVES",
+      "block_id": "B6"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "VIERNES",
+      "block_id": "B1"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "VIERNES",
+      "block_id": "B2"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "VIERNES",
+      "block_id": "B3"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "VIERNES",
+      "block_id": "B4"
+    },
+    {
+      "teacher_id": "T0015",
+      "day": "VIERNES",
+      "block_id": "B5"
+    }
+  ]
+}

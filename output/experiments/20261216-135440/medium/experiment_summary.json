@@ -1,0 +1,139 @@
+{
+  "profile": "medium",
+  "seeds": [
+    2027
+  ],
+  "iterations": 500,
+  "official_baseline_explanation": "La línea base depende de la semilla, los parámetros del generador y la versión del código; estas corridas usan una única construcción determinista por semilla y el valor oficial es baseline_windows.",
+  "official_baseline_values": [
+    1941
+  ],
+  "rows": [
+    {
+      "seed": 2027,
+      "baseline_windows": 1941,
+      "configurations": {
+        "a_original": {
+          "windows": 1729,
+          "reduction_percent": 10.922205048943843,
+          "hard_conflicts": 0,
+          "E": 1,
+          "U": 1249,
+          "maximum_classes_per_day": 5,
+          "histogram": {
+            "0": 1084,
+            "1": 1249,
+            "2": 1026,
+            "3": 336,
+            "4": 54,
+            "5+": 1
+          },
+          "discrepancy": false,
+          "metadata": {
+            "seed": 2027,
+            "iterations": 500,
+            "max_iterations": 500,
+            "maximum_seconds": 3600.0,
+            "initial_temperature": 0.05,
+            "initial_temperature_original": 100.0,
+            "temperature_final_target": 0.05,
+            "temperature_final": 0.05,
+            "alpha": 0.022360679774997897,
+            "iterations_per_level": 200,
+            "calibration": null,
+            "level_acceptance": [
+              {
+                "level": 1,
+                "temperature": 100.0,
+                "attempted": 150,
+                "accepted": 143,
+                "acceptance_rate": 0.9533333333333334
+              },
+              {
+                "level": 2,
+                "temperature": 2.23606797749979,
+                "attempted": 126,
+                "accepted": 87,
+                "acceptance_rate": 0.6904761904761905
+              }
+            ],
+            "minimum_temperature": 0.01,
+            "curve_interval": 200,
+            "windows_total": 1729,
+            "single_class_days": 1249,
+            "cost_initial": 4472.0,
+            "cost_best": 4230.0,
+            "cost_current_final": 4230.0,
+            "windows_initial": 1941,
+            "single_class_days_initial": 1264,
+            "w": 2.0,
+            "p": 3.0,
+            "tope_diario": 4,
+            "E_total": 1,
+            "U_total": 1249,
+            "maximum_classes_per_day": 5,
+            "counters": {
+              "movements_proposed": 341,
+              "discarded_hard_conflict": 0,
+              "accepted_improvements": 55,
+              "accepted_worse": 36,
+              "accepted_equal": 182,
+              "rejected_metropolis": 68,
+              "best_updates": 20,
+              "moves_move": 275,
+              "moves_interchange": 7,
+              "moves_reassign_room": 59
+            },
+            "curve": [
+              {
+                "iteration": 0,
+                "temperature": 100.0,
+                "current_cost": 4472.0,
+                "best_cost": 4472.0,
+                "current_windows": 1941,
+                "best_windows": 1941
+              },
+              {
+                "iteration": 500,
+                "temperature": 0.05,
+                "current_cost": 4230.0,
+                "best_cost": 4230.0,
+                "current_windows": 1941,
+                "best_windows": 1729
+              }
+            ],
+            "audit_every": 0,
+            "max_cost_discrepancy": 0.0
+          },
+          "runtime": {
+            "seconds_elapsed": 12.596490816002188,
+            "iterations_per_second": 39.69359461325654,
+            "pid": null,
+            "priority_applied": "process_pool",
+            "stopped_by": null
+          }
+        }
+      }
+    }
+  ],
+  "statistics": {
+    "a_original": {
+      "average": 10.922205048943843,
+      "minimum": 10.922205048943843,
+      "maximum": 10.922205048943843
+    }
+  },
+  "best_configuration": "a_original",
+  "verdict_10_percent": true,
+  "seeds_below_10_percent": {
+    "a_original": []
+  },
+  "diagnosis": null,
+  "wilcoxon": {
+    "baseline_vs_best": null,
+    "a_vs_d": null
+  },
+  "run_directory": "output/experiments/20261216-135440",
+  "complete": true,
+  "failed_tasks": []
+}
