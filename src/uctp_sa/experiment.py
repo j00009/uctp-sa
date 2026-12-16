@@ -85,6 +85,7 @@ def run_experiment(
     ctx = multiprocessing.get_context("spawn")
 
     seed_prepared: dict[int, dict[str, Any]] = {}
+    failed_tasks: list[dict[str, Any]] = []
     with ProcessPoolExecutor(max_workers=used_workers, mp_context=ctx) as executor:
         seed_futures = {
             executor.submit(_prepare_seed_task, profile, seed, str(profile_root / f"seed-{seed}"), priority): seed
@@ -92,14 +93,20 @@ def run_experiment(
         }
         for future in as_completed(seed_futures):
             seed = seed_futures[future]
-            seed_prepared[seed] = future.result()
+            try:
+                seed_prepared[seed] = future.result()
+            except Exception as exc:
+                error = f"{type(exc).__name__}: {exc}"
+                for name in selected_names:
+                    failed_tasks.append({"seed": seed, "configuration": name, "error": error, "phase": "seed"})
 
     interleaved_tasks: list[tuple[int, str]] = []
     for index in range(len(selected_names)):
         name = selected_names[index]
         for seed in seeds:
-            interleaved_tasks.append((seed, name))
-
+            if seed in seed_prepared:
+                interleaved_tasks.append((seed, name))
+    task_count = len(interleaved_tasks)
     results: dict[tuple[int, str], dict[str, Any]] = {}
     priority_warning: str | None = None
     completed = 0
@@ -119,19 +126,25 @@ def run_experiment(
         }
         for future in as_completed(futures):
             seed, name = futures[future]
+            result = None
             try:
                 result = future.result()
                 results[(seed, name)] = result
                 if result.get("priority_warning") and priority_warning is None:
                     priority_warning = result["priority_warning"]
+            except Exception as exc:
+                error = f"{type(exc).__name__}: {exc}"
+                failed_tasks.append({"seed": seed, "configuration": name, "error": error, "phase": "config"})
             finally:
                 completed += 1
-                if 'result' in locals():
+                if result is not None:
                     print(
                         f"{completed}/{task_count} | semilla={seed} | config={name} | "
-                        f"ventanas={result.get('windows', 'error')} | tiempo={result.get('seconds', 0.0):.3f}s",
+                        f"ventanas={result['windows']} | tiempo={result['seconds']:.3f}s",
                         flush=True,
                     )
+                else:
+                    print(f"{completed}/{task_count} | semilla={seed} | config={name} | FALLÓ", flush=True)
 
     if priority_warning:
         print("Aviso: no fue posible aplicar prioridad alta; el worker continuó con prioridad normal.", flush=True)
@@ -139,14 +152,19 @@ def run_experiment(
     rows: list[dict[str, Any]] = []
     for seed in seeds:
         seed_dir = profile_root / f"seed-{seed}"
-        baseline_report = json.loads((seed_dir / "baseline_report.json").read_text(encoding="utf-8"))
+        baseline_report_path = seed_dir / "baseline_report.json"
+        if not baseline_report_path.exists():
+            continue
+        baseline_report = json.loads(baseline_report_path.read_text(encoding="utf-8"))
         row: dict[str, Any] = {
             "seed": seed,
             "baseline_windows": baseline_report["windows"]["total"],
             "configurations": {},
         }
         for name in selected_names:
-            result = results[(seed, name)]
+            result = results.get((seed, name))
+            if result is None:
+                continue
             row["configurations"][name] = {
                 "windows": result["windows"],
                 "reduction_percent": result["reduction_percent"],
@@ -159,9 +177,13 @@ def run_experiment(
                 "metadata": result["metadata"],
                 "runtime": {
                     "seconds_elapsed": result["seconds"],
-                    "iterations_per_second": result["metadata"]["runtime"]["iterations_per_second"],
-                    "pid": result["metadata"]["runtime"]["pid"],
-                    "priority_applied": result["metadata"]["runtime"]["priority_applied"],
+                    "iterations_per_second": (
+                        result["metadata"]["iterations"] / result["seconds"]
+                        if result["seconds"] > 0 else 0.0
+                    ),
+                    "pid": None,
+                    "priority_applied": "process_pool",
+                    "stopped_by": None,
                 },
             }
         atomic_write_json(seed_dir / "seed_summary.json", row)
@@ -169,7 +191,8 @@ def run_experiment(
 
     summary = _summarize(profile, seeds, iterations, rows, base_dir=profile_root.parent, configs=selected_names)
     summary["run_directory"] = str(run_root)
-    summary["complete"] = True
+    summary["complete"] = not failed_tasks
+    summary["failed_tasks"] = failed_tasks
     atomic_write_json(profile_root / "experiment_summary.json", summary)
     return summary
 
@@ -193,8 +216,9 @@ def _summarize(
             "maximum": max(reductions) if reductions else 0.0,
         }
 
-    best_name = max(names, key=lambda name: statistics[name]["average"])
-    best = statistics[best_name]
+    available_names = [name for name in names if any(name in row["configurations"] for row in rows)]
+    best_name = max(available_names, key=lambda name: statistics[name]["average"]) if available_names else None
+    best = statistics[best_name] if best_name is not None else {"average": 0.0, "minimum": 0.0, "maximum": 0.0}
     verdict = best["average"] >= 10.0 and best["minimum"] >= 10.0
 
     overlap_values = []
@@ -202,6 +226,8 @@ def _summarize(
         candidate_profile = Path(base_dir) / profile / f"seed-{seed}" / "instance.json"
         candidate_run = Path(base_dir) / f"seed-{seed}" / "instance.json"
         instance_path = candidate_profile if candidate_profile.exists() else candidate_run
+        if not instance_path.exists():
+            continue
         instance = json.loads(instance_path.read_text(encoding="utf-8"))
         enrollment_count = len(instance["enrollments"])
         student_count = len(instance["students"])
@@ -231,15 +257,21 @@ def _summarize(
     wilcoxon = {"baseline_vs_best": None, "a_vs_d": None}
     try:
         from scipy.stats import wilcoxon as scipy_wilcoxon
-        baseline_windows = [row["baseline_windows"] for row in rows]
-        best_windows = [row["configurations"][best_name]["windows"] for row in rows]
-        if len(rows) >= 2:
+        paired = [row for row in rows if best_name is not None and best_name in row["configurations"]]
+        baseline_windows = [row["baseline_windows"] for row in paired]
+        best_windows = [row["configurations"][best_name]["windows"] for row in paired]
+        if len(paired) >= 2:
             result = scipy_wilcoxon(baseline_windows, best_windows, alternative="two-sided")
             wilcoxon["baseline_vs_best"] = {"statistic": float(result.statistic), "p_value": float(result.pvalue)}
 
-            if "a_original" in names and "d_calibrated_l10" in names:
-                a_windows = [row["configurations"]["a_original"]["windows"] for row in rows]
-                d_windows = [row["configurations"]["d_calibrated_l10"]["windows"] for row in rows]
+        if "a_original" in names and "d_calibrated_l10" in names:
+            ad_paired = [
+                row for row in rows
+                if "a_original" in row["configurations"] and "d_calibrated_l10" in row["configurations"]
+            ]
+            if len(ad_paired) >= 2:
+                a_windows = [row["configurations"]["a_original"]["windows"] for row in ad_paired]
+                d_windows = [row["configurations"]["d_calibrated_l10"]["windows"] for row in ad_paired]
                 result = scipy_wilcoxon(a_windows, d_windows, alternative="two-sided")
                 wilcoxon["a_vs_d"] = {"statistic": float(result.statistic), "p_value": float(result.pvalue)}
     except Exception:
@@ -259,7 +291,10 @@ def _summarize(
         "best_configuration": best_name,
         "verdict_10_percent": verdict,
         "seeds_below_10_percent": {
-            name: [row["seed"] for row in rows if row["configurations"][name]["reduction_percent"] < 10.0]
+            name: [
+                row["seed"] for row in rows
+                if name in row["configurations"] and row["configurations"][name]["reduction_percent"] < 10.0
+            ]
             for name in names
         },
         "diagnosis": diagnosis,
@@ -435,13 +470,9 @@ def _run_config_task(profile: str, seed: int, name: str, init: str, iterations: 
 
     meta = solution["sa_metadata"]
     seconds_elapsed = float(meta.pop("seconds_elapsed", 0.0))
+    stopped_by = meta.pop("stopped_by", None)
     iterations_per_second = meta["iterations"] / seconds_elapsed if seconds_elapsed > 0 else 0.0
-    meta["runtime"] = {
-        "seconds_elapsed": seconds_elapsed,
-        "iterations_per_second": iterations_per_second,
-        "pid": os.getpid(),
-        "priority_applied": applied_priority,
-    }
+    meta.pop("runtime", None)
 
     config_dir = seed_dir / name
     config_dir.mkdir(parents=True, exist_ok=True)
