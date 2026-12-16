@@ -428,6 +428,14 @@ def _run() -> None:
             sensitivity = run_sensitivity("low", selected_seeds, args.iterations)
             print("Sensibilidad:", json.dumps(sensitivity, ensure_ascii=False, indent=2))
         print("Wilcoxon:", json.dumps(summary["wilcoxon"], ensure_ascii=False))
+        if not summary.get("complete", True):
+            print("Tareas fallidas:")
+            for failure in summary.get("failed_tasks", []):
+                print(
+                    f"- semilla={failure['seed']} | config={failure['configuration']} | "
+                    f"fase={failure['phase']} | error={failure['error']}"
+                )
+            raise SystemExit(1)
         return
     if args.command == "schema":
         if args.schema_command == "export":

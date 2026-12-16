@@ -77,8 +77,6 @@ def test_parallel_runs_are_reproducible_and_no_overwrite(tmp_path):
         for name in ("a_original", "d_calibrated_l10"):
             run1 = summary1["run_directory"]
             run2 = summary2["run_directory"]
-            solution1 = json.loads((__import__("pathlib").Path(run1) / "low" / f"seed-{seed}" / name / "solution.json").read_text())
-            solution2 = json.loads((__import__("pathlib").Path(run2) / "low" / f"seed-{seed}" / name / "solution.json").read_text())
-            solution1["sa_metadata"].pop("runtime", None)
-            solution2["sa_metadata"].pop("runtime", None)
-            assert solution1 == solution2
+            solution1_path = __import__("pathlib").Path(run1) / "low" / f"seed-{seed}" / name / "solution.json"
+            solution2_path = __import__("pathlib").Path(run2) / "low" / f"seed-{seed}" / name / "solution.json"
+            assert solution1_path.read_bytes() == solution2_path.read_bytes()
