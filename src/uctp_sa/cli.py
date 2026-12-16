@@ -87,9 +87,13 @@ def build_parser() -> argparse.ArgumentParser:
     experiment.add_argument("--seeds", type=int, default=10, help="Cantidad de semillas oficiales/nuevas")
     experiment.add_argument("--iterations", type=int, default=36000)
     experiment.add_argument("--init", choices=["baseline", "witness"], default="baseline")
-    experiment.add_argument("--medium-seeds", type=int, nargs="+", default=[2103, 2111, 2129])
-    experiment.add_argument("--high-seeds", type=int, nargs="+", default=[2137])
+    experiment.add_argument("--medium-seeds", type=int, nargs="+", default=None)
+    experiment.add_argument("--high-seeds", type=int, nargs="+", default=None)
     experiment.add_argument("--sensitivity", action="store_true", help="Repetir configuración c con T_final 0.05 y 0.20")
+    experiment.add_argument("--workers", type=int, default=0, help="Procesos paralelos; 0 calcula automáticamente")
+    experiment.add_argument("--cpu-fraction", type=float, default=0.8, help="Fracción automática de núcleos, entre 0.1 y 1.0")
+    experiment.add_argument("--configs", default="a,b,c,d", help="Configuraciones separadas por coma: a,b,c,d")
+    experiment.add_argument("--priority", choices=["normal", "high"], default="high", help="Prioridad de los procesos worker")
 
     schema = sub.add_parser("schema", help="Exportar JSON Schemas de los contratos")
     schema_sub = schema.add_subparsers(dest="schema_command", required=True)
@@ -382,26 +386,29 @@ def _run() -> None:
         if count > len(DEFAULT_SEEDS):
             selected_seeds = DEFAULT_SEEDS
         print("Semillas oficiales:", ", ".join(str(seed) for seed in selected_seeds))
-        summary = run_experiment(args.profile, selected_seeds, args.iterations, args.init)
+        summary = run_experiment(
+            args.profile,
+            selected_seeds,
+            args.iterations,
+            args.init,
+            workers=args.workers,
+            cpu_fraction=args.cpu_fraction,
+            configs=args.configs,
+            priority=args.priority,
+        )
 
-        print("\nSemilla | Base | (a) | Red. | (b) | Red. | (c) | Red. | (d) | Red. | Conf. | Disc. interno/verificador")
-        print("--------|------|-----|------|-----|------|-----|------|-----|------|-------|--------------------------")
+        print("\nSemilla | Base | Configuración | Ventanas | Red. | Conf. | Disc.")
+        print("--------|------|---------------|----------|------|-------|------")
         for row in summary["rows"]:
-            configs = row["configurations"]
-            discrepancy = any(configs[name]["discrepancy"] for name in configs)
-            conflict = max(configs[name]["hard_conflicts"] for name in configs)
-            print(
-                f"{row['seed']} | {row['baseline_windows']} | "
-                f"{configs['a_original']['windows']} | {configs['a_original']['reduction_percent']:.2f}% | "
-                f"{configs['b_calibrated']['windows']} | {configs['b_calibrated']['reduction_percent']:.2f}% | "
-                f"{configs['c_calibrated_l']['windows']} | {configs['c_calibrated_l']['reduction_percent']:.2f}% | "
-                f"{configs['d_calibrated_l10']['windows']} | {configs['d_calibrated_l10']['reduction_percent']:.2f}% | "
-                f"{conflict} | {'sí' if discrepancy else 'no'}"
-            )
+            for name, config in row["configurations"].items():
+                print(
+                    f"{row['seed']} | {row['baseline_windows']} | {name} | "
+                    f"{config['windows']} | {config['reduction_percent']:.2f}% | "
+                    f"{config['hard_conflicts']} | {'sí' if config['discrepancy'] else 'no'}"
+                )
 
         print("\nPromedio / mínimo / máximo de reducción:")
-        for name in ("a_original", "b_calibrated", "c_calibrated_l", "d_calibrated_l10"):
-            stats = summary["statistics"][name]
+        for name, stats in summary["statistics"].items():
             print(f"{name}: {stats['average']:.2f}% / {stats['minimum']:.2f}% / {stats['maximum']:.2f}%")
 
         print("\nVeredicto 10%:", "CUMPLE" if summary["verdict_10_percent"] else "NO CUMPLE")
@@ -410,7 +417,7 @@ def _run() -> None:
         print("Explicación:", summary["official_baseline_explanation"])
         if summary["diagnosis"]:
             print("Diagnóstico:", json.dumps(summary["diagnosis"], ensure_ascii=False))
-        print("Resumen guardado en:", Path("output") / "experiments" / args.profile / "experiment_summary.json")
+        print("Resumen guardado en:", summary["run_directory"])
         if args.profile == "low" and args.medium_seeds:
             medium = run_profile_best("medium", args.medium_seeds, args.iterations)
             print("Perfil medio:", json.dumps(medium, ensure_ascii=False, indent=2))
@@ -421,6 +428,14 @@ def _run() -> None:
             sensitivity = run_sensitivity("low", selected_seeds, args.iterations)
             print("Sensibilidad:", json.dumps(sensitivity, ensure_ascii=False, indent=2))
         print("Wilcoxon:", json.dumps(summary["wilcoxon"], ensure_ascii=False))
+        if not summary.get("complete", True):
+            print("Tareas fallidas:")
+            for failure in summary.get("failed_tasks", []):
+                print(
+                    f"- semilla={failure['seed']} | config={failure['configuration']} | "
+                    f"fase={failure['phase']} | error={failure['error']}"
+                )
+            raise SystemExit(1)
         return
     if args.command == "schema":
         if args.schema_command == "export":
