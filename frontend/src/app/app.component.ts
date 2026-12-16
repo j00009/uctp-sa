@@ -21,6 +21,7 @@ import { UctpApiService } from './core/services/uctp-api.service';
           <a routerLink="/jobs" routerLinkActive="active">Historial</a>
           <a routerLink="/compare" routerLinkActive="active">Comparación</a>
           <a routerLink="/students" routerLinkActive="active">Estudiantes</a>
+          <a routerLink="/experiments" routerLinkActive="active">Experimentos</a>
         </nav>
 
         <div class="mode-box">

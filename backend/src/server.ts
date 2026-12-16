@@ -1,6 +1,7 @@
 import cors from 'cors';
 import crypto from 'node:crypto';
 import express, { Request, Response } from 'express';
+import { experimentsRouter } from './experiments.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -15,6 +16,7 @@ import {
   safeReadJson,
   spawnUctpCli,
 } from './runner.js';
+
 
 type JobState = 'queued' | 'running' | 'finished' | 'cancelled' | 'failed' | 'time_limit';
 
@@ -170,6 +172,7 @@ async function verifyJobFiles(job: JobRecord): Promise<{ ok: boolean; report?: u
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use('/api/v1', experimentsRouter);
 
 app.get('/api/v1/health', (_req: Request, res: Response) => {
   res.json({
@@ -373,7 +376,7 @@ app.post('/api/v1/jobs/sa', (req: Request, res: Response) => {
     initial_solution_id,
     seed = 101,
     iterations = 36000,
-    maximum_seconds = 180,
+    maximum_seconds = 3600,
     w = 2,
     p = 3,
     tope_diario = 4,
