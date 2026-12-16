@@ -94,6 +94,7 @@ def build_parser() -> argparse.ArgumentParser:
     experiment.add_argument("--cpu-fraction", type=float, default=0.8, help="Fracción automática de núcleos, entre 0.1 y 1.0")
     experiment.add_argument("--configs", default="a,b,c,d", help="Configuraciones separadas por coma: a,b,c,d")
     experiment.add_argument("--priority", choices=["normal", "high"], default="high", help="Prioridad de los procesos worker")
+    experiment.add_argument("--name", default=None, help="Nombre personalizado opcional para el experimento")
 
     schema = sub.add_parser("schema", help="Exportar JSON Schemas de los contratos")
     schema_sub = schema.add_subparsers(dest="schema_command", required=True)
@@ -395,6 +396,7 @@ def _run() -> None:
             cpu_fraction=args.cpu_fraction,
             configs=args.configs,
             priority=args.priority,
+            name=args.name,
         )
 
         print("\nSemilla | Base | Configuración | Ventanas | Red. | Conf. | Disc.")

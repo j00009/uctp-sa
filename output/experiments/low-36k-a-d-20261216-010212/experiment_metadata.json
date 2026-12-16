@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "low-36k-a-d-20261216-010212",
+  "display_name": "low-36k-a-d-20261216-010212",
+  "profile": "low",
+  "seeds": [
+    2027,
+    2031,
+    2037,
+    2041,
+    2053,
+    2063,
+    2069,
+    2081,
+    2087,
+    2099
+  ],
+  "iterations": 36000,
+  "initialization": null,
+  "configurations": [
+    "a_original",
+    "d_calibrated_l10"
+  ],
+  "workers": null,
+  "status": "completed",
+  "created_at": "2026-12-16T20:35:34.897734Z",
+  "duration": null,
+  "project_version": null,
+  "git_commit": "b8601c53beb7c82d6f2975e682c00c0011fc0c92",
+  "migration": {
+    "original_directory": "20261216-010212",
+    "migrated_from": "output/experiments/20261216-010212",
+    "original_timestamp": "20261216-010212"
+  }
+}

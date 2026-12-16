@@ -349,6 +349,22 @@ Comando completo de perfil bajo:
 uctp-sa experiment --profile low --seeds 10 --iterations 36000 --init baseline --medium-seeds 2103 2111 2129 --high-seeds 2137 --sensitivity
 ```
 
+Cada ejecución nueva usa una ruta descriptiva que incluye perfil, iteraciones, inicialización, configuraciones y timestamp. Ejemplo:
+
+```text
+low-36k-baseline-a-d-20261216-010212
+```
+
+Se puede asignar un identificador personalizado:
+
+```bash
+uctp-sa experiment --profile low --seeds 10 --iterations 36000 --init baseline --configs a,d --name "validacion final"
+```
+
+El nombre personalizado se normaliza y conserva el timestamp para evitar colisiones. Dentro de la raíz de cada ejecución se crea `experiment_metadata.json` con estado (`running`, `completed`, `failed`, `interrupted` cuando sea detectable), semillas, iteraciones, inicialización, configuraciones, duración y referencias Git disponibles.
+
+Los archivos históricos con nombres temporales siguen siendo válidos y descubribles. La migración aprobada solo renombró los cinco experimentos completos y conservó los parciales y agregados.
+
 El experimento ejecuta las configuraciones:
 
 - `a_original`: `T0 = 100`, sin calibrar;
