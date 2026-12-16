@@ -5,6 +5,7 @@ import { InstancesPageComponent } from './features/instances/instances-page.comp
 import { JobDetailPageComponent } from './features/jobs/job-detail-page.component';
 import { JobsListPageComponent } from './features/jobs/jobs-list-page.component';
 import { StudentsPageComponent } from './features/students/students-page.component';
+import { ExperimentsPageComponent } from './features/experiments/experiments-page.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'instances', pathMatch: 'full' },
@@ -14,5 +15,6 @@ export const routes: Routes = [
   { path: 'jobs/:id', component: JobDetailPageComponent },
   { path: 'compare', component: ComparePageComponent },
   { path: 'students', component: StudentsPageComponent },
+  { path: 'experiments', component: ExperimentsPageComponent },
   { path: '**', redirectTo: 'instances' },
 ];
