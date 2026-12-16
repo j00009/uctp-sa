@@ -7,7 +7,7 @@ import sys
 import time
 from pathlib import Path
 from pydantic import ValidationError
-from .config import config_from_profile, GeneratorConfig, load_grid, DEFAULT_DAYS, DEFAULT_BLOCKS
+from .config import PROFILES, config_from_profile, GeneratorConfig, load_grid, DEFAULT_DAYS, DEFAULT_BLOCKS
 from .generator import generate_instance
 from .validation import validate_instance, validate_solution
 from .verifier import verify_solution, build_student_report
@@ -137,7 +137,7 @@ def _run() -> None:
                 "teachers": args.teachers, "rooms": args.rooms,
             }
         else:
-            values = {}
+            values = dict(PROFILES[args.profile])
             for name in ("sections", "students", "teachers", "rooms"):
                 value = getattr(args, name)
                 if value is not None:

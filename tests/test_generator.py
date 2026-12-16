@@ -29,3 +29,22 @@ def test_custom_grid():
     ).normalized()
     instance, solution = generate_instance(cfg)
     assert validate_solution(instance, solution) == []
+
+
+def test_cli_generate_respects_medium_profile(tmp_path, monkeypatch):
+    import sys
+    from uctp_sa.cli import main
+    import json
+
+    out_dir = tmp_path / "med"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["uctp-sa", "generate", "--profile", "medium", "--seed", "2103", "--output", str(out_dir)],
+    )
+    main()
+    inst = json.loads((out_dir / "instance.json").read_text(encoding="utf-8"))
+    assert len(inst["sections"]) == 75
+    assert len(inst["students"]) == 750
+    assert len(inst["teachers"]) == 35
+    assert len(inst["rooms"]) == 20
