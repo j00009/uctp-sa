@@ -32,3 +32,15 @@ Cada ejecución mantiene la estructura histórica `<raíz>/<perfil>/seed-<semill
 El backend descubre tanto directorios timestamp históricos como directorios descriptivos mediante el contenido existente de `experiment_summary.json`. Los resultados parciales y los layouts agregados históricos siguen siendo compatibles; no se eliminan ni se migran automáticamente.
 
 La migración histórica aprobada renombró únicamente experimentos completos con `experiment_summary.json`. Los directorios parciales y agregados se dejaron intactos. El registro de reversión se conserva en `MIGRACION_RENOMBRADO_EXPERIMENTOS.json`.
+
+## SA incremental y vecindad
+
+`FeasibleMoves` mantiene máscaras enteras persistentes de slots ocupados por estudiante, docente y sala. Al aplicar o deshacer un movimiento, actualiza esas máscaras mediante registro de cambios; no reconstruye todas las máscaras para cada propuesta. Las máscaras permiten comprobar rápidamente los destinos ocupados por recursos, mientras `is_factible` continúa validando la solución completa después de propuestas tentativas.
+
+El costo usado por el SA combina `incremental_window_cost` con auditoría contra `_cost_details`. Una prueba controla 5.000 movimientos aleatorios factibles en perfiles bajo y medio y verifica exactamente C, V, U y E contra el costo completo.
+
+## Arranque frío y modo temporalmente infeasible
+
+Existe calibración opt-in por tasa de aceptación. `calibrate_initial_temperature_acceptance` muestrea propuestas factibles con una semilla propia derivada y usa bisección para aproximar una aceptación objetivo configurable entre 20 % y 30 %.
+
+Cuando `--allow-infeasible` está activo, una propuesta puede aceptar conflictos temporales con `--hard-conflict-weight` (por defecto 50). Este modo no cambia el comportamiento por defecto. El motor conserva solo soluciones con H=0 como mejor solución final y `verify_solution` sigue siendo la medición oficial independiente.

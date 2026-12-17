@@ -357,6 +357,20 @@ Las rutas están en `backend/src/experiments.ts`. Angular carga esos endpoints c
 
 **Pregunta típica:** ¿El programa usa realmente máscaras en el costo? `_slot_masks` las construye en reasignación de sala, pero el costo incremental usa conjuntos ocupados y `_windows`. Por ello no declarar que son el núcleo de toda la optimización.
 
+## 5.4 Máscaras de bits por estudiante, docente y sala
+
+**Qué es:** una máscara representa qué slots están ocupados usando un bit por día y bloque. Ahora `FeasibleMoves` mantiene enteros persistentes `student_masks`, `teacher_masks` y `room_masks`.
+
+**Ejemplo mínimo:** con seis bloques, ocupar B1 y B4 produce una máscara donde esos dos bits están activos. Para mover una sesión, el motor limpia el propio slot y compara las máscaras de sus estudiantes y docente con el destino.
+
+**Dónde está:** `_rebuild_masks`, `_add_assignment`, `_remove_assignment` y `move`, en `src/uctp_sa/moves.py`.
+
+**Costo:** las máscaras se inicializan una vez al crear `FeasibleMoves`; aplicar o deshacer actualiza solo recursos afectados. Consultar un bit es rápido, aunque la complejidad de un movimiento aún depende de recorrer destinos y salas candidatas.
+
+**Elección y alternativa:** reemplaza parte de la búsqueda con conjuntos ocupados por inspección directa de enteros. Alternativa: reconstruir diccionarios `teacher_busy`, `room_busy` y `student_busy` en cada propuesta.
+
+**Pregunta típica:** ¿Las máscaras sustituyen `is_factible`? No. Aceleran candidatos; `_assignment_conflicts` e `is_factible` siguen verificando restricciones.
+
 ## 5.5 Grafo de conflictos
 
 **Qué es:** en sentido práctico, las restricciones forman un grafo implícito: estudiantes, docentes y salas son vértices o recursos; dos sesiones conflictúan si compiten por el mismo recurso y tiempo.
@@ -433,6 +447,12 @@ T0 puede ser 100 fijo o calibrada. `calibrate_initial_temperature` prueba 500 mo
 
 **Ejemplo mínimo:** si el promedio positivo es 5, T0≈5/0.2231≈22.41 y aceptación de Δ=5≈0.80.
 
+### Calibración nueva por tasa de aceptación
+
+Además del modo histórico de 500 propuestas y 80 % de aceptación, existe `calibrate_initial_temperature_acceptance`. Muestrea hasta 2000 propuestas factibles con RNG propio derivado de la semilla, usa bisección y busca que el promedio de `exp(-ΔC/T0)` sea el objetivo, entre 20 % y 30 %.
+
+**Evidencia real:** con objetivo 25 %, T0 fue 4.872542 en perfil bajo y 6.634206 en perfil alto. Los perfiles tuvieron 277 y 19 deltas positivos respectivamente, por lo que no se debe usar la cifra histórica 46.235 como T0 calibrado actual.
+
 **Elección y alternativa:** calibrar automatiza T0. Alternativa es fijar temperatura o ejecutar ensayos previos. En 10 semillas, la diferencia entre configuración a y d no fue significativa.
 
 ### Iteraciones por nivel L
@@ -480,6 +500,8 @@ Suponga costo actual 20 y T=10:
 **Elección y alternativa:** el recálculo completo cuesta recorrer todas las asignaciones, inscripciones y estudiantes. El incremental es más rápido, pero puede tener errores si se omite un recurso afectado.
 
 **Auditoría de deriva:** con `audit_every=N`, el código recalcula `_cost_details` completo y compara contra el acumulado. Si la diferencia excede `1e-9`, lanza `SAError`. En el experimento oficial, `audit_every=0` según los JSON revisados, por lo que no hubo auditoría periódica automática de esas corridas. **NO VERIFICADO** que todas las ejecuciones usen el mismo valor.
+
+**Veredicto de validez:** una prueba aplicó 5000 movimientos aleatorios factibles en perfiles bajo y medio y comparó C, V, U y E contra `_cost_details` completo en cada movimiento. Coincidieron exactamente. Por tanto, no hay deriva incremental confirmada en esos componentes y movimientos.
 
 **Pregunta típica:** ¿El incremental calcula E? El código actual calcula todas las ventanas y U con función subset; para E usa el cálculo completo actual dentro de la función, comentado como sujeto a comparación final. Se sincroniza con `_cost_details` después de aceptar. Cualquier afirmación adicional debe contrastarse con el JSON y tests.
 
@@ -612,10 +634,13 @@ El experimento oficial obtuvo promedios similares: 36.36% frente a 36.70%. El p=
 ## 8.4 Perfil medio y alto
 
 - Medio 500 iteraciones, una semilla 2027: reducción 10.92%, 1941→1729 ventanas, cero conflictos.
-- Medio 36000, una semilla 2027, `a` y `d`: 17.57% y 14.63%; cero conflictos. Wilcoxon **NO CALCULABLE** con una semilla.
-- Perfil alto: no hay resultados oficiales completos verificables en el inventario. **NO VERIFICADO**.
+- Medio 36000, una semilla 2027, `a` y `d`: 17.57% y 14.63%; cero conflictos.
+- Alto 36000, una semilla 2027: a/b/d llegaron a 2960 ventanas (4.98 %) y c a 2991 (3.98 %); cero conflictos. Wilcoxon **NO CALCULABLE** con una semilla.
+- Una corrida opt-in corta alta de 2000 iteraciones llegó a 3006 ventanas (3.499 %) con T0=6.634206 y modo temporariamente infeasible.
 
-**Ejemplo límite:** una sola semilla puede coincidir con el criterio 10%, pero no estima variabilidad.
+**Movilidad alta:** desde la línea base, 91.25 % de las sesiones tenían cero o un destino factible y solo 3.32 % de pares intercambiados muestreados fueron factibles.
+
+**Velocidad:** las máscaras persistentes llevaron el benchmark alto de aproximadamente 28.92 a 48.68 iteraciones por segundo en 500 iteraciones. Aún no supera 300 iteraciones por segundo.
 
 ## 8.5 Ejecuciones históricas y limitaciones
 
