@@ -68,6 +68,9 @@ def build_parser() -> argparse.ArgumentParser:
     sa.add_argument("--progress-every", type=int, default=500)
     sa.add_argument("--cancel-file", help="Archivo de cancelación")
     sa.add_argument("--json-errors", action="store_true", help="Emitir errores en stderr como JSON")
+    sa.add_argument("--k-per-session", type=int, default=None, help="Iteraciones totales por sesión")
+    sa.add_argument("--level-length-sessions", type=int, default=None, help="Iteraciones por nivel como múltiplo de sesiones")
+    sa.add_argument("--acceptance-target", type=float, default=None, help="Calibrar T0 para aceptar 0.20-0.30 de empeoramientos")
 
     compare = sub.add_parser("compare", help="Comparar ventanas de línea base y solución SA")
     compare.add_argument("--instance", required=True)
@@ -286,6 +289,9 @@ def _run() -> None:
                 cancel_check=cancel_check,
                 progress_callback=progress_callback,
                 progress_every=args.progress_every,
+                iterations_per_session=args.k_per_session,
+                level_length_sessions=args.level_length_sessions,
+                acceptance_target=args.acceptance_target,
             )
         except (SAError, BaselineFailure) as exc:
             _write_progress(args.progress_file, "failed", 0, args.iterations, 0.0, 0.0, 100.0, started)
