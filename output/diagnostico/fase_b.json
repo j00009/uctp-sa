@@ -1,0 +1,208 @@
+{
+  "low": {
+    "sessions": 60,
+    "destination_counts": {
+      "minimum": 1,
+      "median": 2.0,
+      "maximum": 6,
+      "zero_or_one_percent": 35.0,
+      "zero_percent": 0.0
+    },
+    "interchange_pairs_sampled": 5000,
+    "interchange_feasible_percent": 6.34,
+    "calibration_25": {
+      "t0": 4.872542144635055,
+      "measured_acceptance": 0.2500000000043798,
+      "positive_delta_count": 277
+    },
+    "run_2000_seconds": 7.322085257997969,
+    "iterations_per_second": 273.1462321905341,
+    "signed_categories": {
+      "accepted_improvements": 85,
+      "accepted_worse": 78,
+      "accepted_equal": 883,
+      "rejected_metropolis": 293,
+      "proposed_improvements": 85,
+      "proposed_worse": 371,
+      "proposed_equal": 883
+    },
+    "level_acceptance": [
+      {
+        "level": 1,
+        "temperature": 100.0,
+        "attempted": 139,
+        "accepted": 138,
+        "acceptance_rate": 0.9928057553956835
+      },
+      {
+        "level": 2,
+        "temperature": 42.97529725877132,
+        "attempted": 129,
+        "accepted": 122,
+        "acceptance_rate": 0.9457364341085271
+      },
+      {
+        "level": 3,
+        "temperature": 18.468761744797575,
+        "attempted": 139,
+        "accepted": 128,
+        "acceptance_rate": 0.920863309352518
+      },
+      {
+        "level": 4,
+        "temperature": 7.937005259840998,
+        "attempted": 143,
+        "accepted": 119,
+        "acceptance_rate": 0.8321678321678322
+      },
+      {
+        "level": 5,
+        "temperature": 3.4109516038609833,
+        "attempted": 138,
+        "accepted": 113,
+        "acceptance_rate": 0.8188405797101449
+      },
+      {
+        "level": 6,
+        "temperature": 1.4658665911120854,
+        "attempted": 137,
+        "accepted": 105,
+        "acceptance_rate": 0.7664233576642335
+      },
+      {
+        "level": 7,
+        "temperature": 0.6299605249474366,
+        "attempted": 127,
+        "accepted": 76,
+        "acceptance_rate": 0.5984251968503937
+      },
+      {
+        "level": 8,
+        "temperature": 0.2707274082090771,
+        "attempted": 134,
+        "accepted": 91,
+        "acceptance_rate": 0.6791044776119403
+      },
+      {
+        "level": 9,
+        "temperature": 0.11634590843881815,
+        "attempted": 126,
+        "accepted": 77,
+        "acceptance_rate": 0.6111111111111112
+      },
+      {
+        "level": 10,
+        "temperature": 0.05,
+        "attempted": 127,
+        "accepted": 77,
+        "acceptance_rate": 0.6062992125984252
+      }
+    ],
+    "hard_conflicts_discrepancy": 0.0,
+    "windows_final": 467,
+    "baseline_windows": 705
+  },
+  "high": {
+    "sessions": 240,
+    "destination_counts": {
+      "minimum": 1,
+      "median": 1.0,
+      "maximum": 2,
+      "zero_or_one_percent": 91.25,
+      "zero_percent": 0.0
+    },
+    "interchange_pairs_sampled": 5000,
+    "interchange_feasible_percent": 3.32,
+    "calibration_25": {
+      "t0": 6.634206273445458,
+      "measured_acceptance": 0.250000000006566,
+      "positive_delta_count": 19
+    },
+    "run_2000_seconds": 38.1843088429996,
+    "iterations_per_second": 52.37753571036978,
+    "signed_categories": {
+      "accepted_improvements": 15,
+      "accepted_worse": 5,
+      "accepted_equal": 1285,
+      "rejected_metropolis": 27,
+      "proposed_improvements": 15,
+      "proposed_worse": 32,
+      "proposed_equal": 1285
+    },
+    "level_acceptance": [
+      {
+        "level": 1,
+        "temperature": 100.0,
+        "attempted": 139,
+        "accepted": 139,
+        "acceptance_rate": 1.0
+      },
+      {
+        "level": 2,
+        "temperature": 42.97529725877132,
+        "attempted": 139,
+        "accepted": 139,
+        "acceptance_rate": 1.0
+      },
+      {
+        "level": 3,
+        "temperature": 18.468761744797575,
+        "attempted": 135,
+        "accepted": 134,
+        "acceptance_rate": 0.9925925925925926
+      },
+      {
+        "level": 4,
+        "temperature": 7.937005259840998,
+        "attempted": 127,
+        "accepted": 126,
+        "acceptance_rate": 0.9921259842519685
+      },
+      {
+        "level": 5,
+        "temperature": 3.4109516038609833,
+        "attempted": 141,
+        "accepted": 138,
+        "acceptance_rate": 0.9787234042553191
+      },
+      {
+        "level": 6,
+        "temperature": 1.4658665911120854,
+        "attempted": 129,
+        "accepted": 126,
+        "acceptance_rate": 0.9767441860465116
+      },
+      {
+        "level": 7,
+        "temperature": 0.6299605249474366,
+        "attempted": 130,
+        "accepted": 124,
+        "acceptance_rate": 0.9538461538461539
+      },
+      {
+        "level": 8,
+        "temperature": 0.2707274082090771,
+        "attempted": 134,
+        "accepted": 127,
+        "acceptance_rate": 0.9477611940298507
+      },
+      {
+        "level": 9,
+        "temperature": 0.11634590843881815,
+        "attempted": 132,
+        "accepted": 129,
+        "acceptance_rate": 0.9772727272727273
+      },
+      {
+        "level": 10,
+        "temperature": 0.05,
+        "attempted": 126,
+        "accepted": 123,
+        "acceptance_rate": 0.9761904761904762
+      }
+    ],
+    "hard_conflicts_discrepancy": 0.0,
+    "windows_final": 2995,
+    "baseline_windows": 3115
+  }
+}

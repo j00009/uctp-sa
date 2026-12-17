@@ -71,6 +71,8 @@ def build_parser() -> argparse.ArgumentParser:
     sa.add_argument("--k-per-session", type=int, default=None, help="Iteraciones totales por sesión")
     sa.add_argument("--level-length-sessions", type=int, default=None, help="Iteraciones por nivel como múltiplo de sesiones")
     sa.add_argument("--acceptance-target", type=float, default=None, help="Calibrar T0 para aceptar 0.20-0.30 de empeoramientos")
+    sa.add_argument("--allow-infeasible", action="store_true", help="Permitir conflictos temporales con peso moderado")
+    sa.add_argument("--hard-conflict-weight", type=float, default=50.0, help="Peso temporal de conflictos duros")
 
     compare = sub.add_parser("compare", help="Comparar ventanas de línea base y solución SA")
     compare.add_argument("--instance", required=True)
