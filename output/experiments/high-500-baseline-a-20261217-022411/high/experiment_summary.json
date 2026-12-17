@@ -1,0 +1,35 @@
+{
+  "profile": "high",
+  "seeds": [
+    2027
+  ],
+  "iterations": 500,
+  "official_baseline_explanation": "La línea base depende de la semilla, los parámetros del generador y la versión del código; estas corridas usan una única construcción determinista por semilla y el valor oficial es baseline_windows.",
+  "official_baseline_values": [],
+  "rows": [],
+  "statistics": {
+    "a_original": {
+      "average": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    }
+  },
+  "best_configuration": null,
+  "verdict_10_percent": false,
+  "seeds_below_10_percent": {
+    "a_original": []
+  },
+  "diagnosis": {
+    "average_acceptance": 0.0,
+    "average_best_updates": 0.0,
+    "overlap_enrollments_per_student": 0.0,
+    "warning_high_overlap": false
+  },
+  "wilcoxon": {
+    "baseline_vs_best": null,
+    "a_vs_d": null
+  },
+  "run_directory": "output/experiments/high-500-baseline-a-20261217-022411",
+  "complete": false,
+  "workers": 1
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "high-500-baseline-a-20261217-022429",
+  "display_name": "high-500-baseline-a-20261217-022429",
+  "profile": "high",
+  "seeds": [
+    2027
+  ],
+  "iterations": 500,
+  "initialization": "baseline",
+  "configurations": [
+    "a"
+  ],
+  "workers": 1,
+  "status": "completed",
+  "created_at": "2026-12-17T05:24:29.949316Z",
+  "duration": 41.285,
+  "project_version": "0.1.0",
+  "git_commit": "75eed0216ca1a2c511c0c66743a93b7ee23669ce",
+  "completed_at": "2026-12-17T05:25:11.234336Z"
+}

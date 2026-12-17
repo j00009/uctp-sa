@@ -1,0 +1,3355 @@
+{
+  "seed": 2031,
+  "baseline_windows": 1797,
+  "configurations": {
+    "a_original": {
+      "windows": 1634,
+      "reduction_percent": 9.070673344462994,
+      "hard_conflicts": 0,
+      "E": 3,
+      "U": 1223,
+      "maximum_classes_per_day": 5,
+      "histogram": {
+        "0": 1199,
+        "1": 1223,
+        "2": 953,
+        "3": 322,
+        "4": 50,
+        "5+": 3
+      },
+      "discrepancy": false,
+      "metadata": {
+        "seed": 2031,
+        "iterations": 36000,
+        "max_iterations": 36000,
+        "maximum_seconds": 3600.0,
+        "initial_temperature": 0.05,
+        "initial_temperature_original": 100.0,
+        "temperature_final_target": 0.05,
+        "temperature_final": 0.05,
+        "alpha": 0.9584257903052955,
+        "iterations_per_level": 200,
+        "calibration": null,
+        "level_acceptance": [
+          {
+            "level": 1,
+            "temperature": 100.0,
+            "attempted": 129,
+            "accepted": 123,
+            "acceptance_rate": 0.9534883720930233
+          },
+          {
+            "level": 2,
+            "temperature": 95.84257903052955,
+            "attempted": 129,
+            "accepted": 123,
+            "acceptance_rate": 0.9534883720930233
+          },
+          {
+            "level": 3,
+            "temperature": 91.85799955223303,
+            "attempted": 121,
+            "accepted": 118,
+            "acceptance_rate": 0.9752066115702479
+          },
+          {
+            "level": 4,
+            "temperature": 88.03907581671241,
+            "attempted": 128,
+            "accepted": 125,
+            "acceptance_rate": 0.9765625
+          },
+          {
+            "level": 5,
+            "temperature": 84.37892081738042,
+            "attempted": 139,
+            "accepted": 132,
+            "acceptance_rate": 0.9496402877697842
+          },
+          {
+            "level": 6,
+            "temperature": 80.87093386950578,
+            "attempted": 128,
+            "accepted": 123,
+            "acceptance_rate": 0.9609375
+          },
+          {
+            "level": 7,
+            "temperature": 77.50878870660837,
+            "attempted": 136,
+            "accepted": 128,
+            "acceptance_rate": 0.9411764705882353
+          },
+          {
+            "level": 8,
+            "temperature": 74.28642207173729,
+            "attempted": 131,
+            "accepted": 122,
+            "acceptance_rate": 0.9312977099236641
+          },
+          {
+            "level": 9,
+            "temperature": 71.19802278305757,
+            "attempted": 138,
+            "accepted": 131,
+            "acceptance_rate": 0.9492753623188406
+          },
+          {
+            "level": 10,
+            "temperature": 68.23802125402638,
+            "attempted": 144,
+            "accepted": 132,
+            "acceptance_rate": 0.9166666666666666
+          },
+          {
+            "level": 11,
+            "temperature": 65.40107944925978,
+            "attempted": 119,
+            "accepted": 114,
+            "acceptance_rate": 0.957983193277311
+          },
+          {
+            "level": 12,
+            "temperature": 62.68208125797623,
+            "attempted": 134,
+            "accepted": 126,
+            "acceptance_rate": 0.9402985074626866
+          },
+          {
+            "level": 13,
+            "temperature": 60.07612326765662,
+            "attempted": 135,
+            "accepted": 124,
+            "acceptance_rate": 0.9185185185185185
+          },
+          {
+            "level": 14,
+            "temperature": 57.57850592128215,
+            "attempted": 145,
+            "accepted": 138,
+            "acceptance_rate": 0.9517241379310345
+          },
+          {
+            "level": 15,
+            "temperature": 55.184725042202984,
+            "attempted": 131,
+            "accepted": 120,
+            "acceptance_rate": 0.916030534351145
+          },
+          {
+            "level": 16,
+            "temperature": 52.890463711353824,
+            "attempted": 131,
+            "accepted": 120,
+            "acceptance_rate": 0.916030534351145
+          },
+          {
+            "level": 17,
+            "temperature": 50.69158448216784,
+            "attempted": 122,
+            "accepted": 109,
+            "acceptance_rate": 0.8934426229508197
+          },
+          {
+            "level": 18,
+            "temperature": 48.58412191914937,
+            "attempted": 140,
+            "accepted": 126,
+            "acceptance_rate": 0.9
+          },
+          {
+            "level": 19,
+            "temperature": 46.56427544664956,
+            "attempted": 130,
+            "accepted": 115,
+            "acceptance_rate": 0.8846153846153846
+          },
+          {
+            "level": 20,
+            "temperature": 44.628402494948574,
+            "attempted": 141,
+            "accepted": 127,
+            "acceptance_rate": 0.900709219858156
+          },
+          {
+            "level": 21,
+            "temperature": 42.77301193128391,
+            "attempted": 135,
+            "accepted": 125,
+            "acceptance_rate": 0.9259259259259259
+          },
+          {
+            "level": 22,
+            "temperature": 40.99475776397862,
+            "attempted": 134,
+            "accepted": 127,
+            "acceptance_rate": 0.9477611940298507
+          },
+          {
+            "level": 23,
+            "temperature": 39.290433108315355,
+            "attempted": 139,
+            "accepted": 127,
+            "acceptance_rate": 0.9136690647482014
+          },
+          {
+            "level": 24,
+            "temperature": 37.65696440327449,
+            "attempted": 124,
+            "accepted": 115,
+            "acceptance_rate": 0.9274193548387096
+          },
+          {
+            "level": 25,
+            "temperature": 36.09140586870674,
+            "attempted": 122,
+            "accepted": 106,
+            "acceptance_rate": 0.8688524590163934
+          },
+          {
+            "level": 26,
+            "temperature": 34.59093419294444,
+            "attempted": 134,
+            "accepted": 113,
+            "acceptance_rate": 0.8432835820895522
+          },
+          {
+            "level": 27,
+            "temperature": 33.152843441271244,
+            "attempted": 133,
+            "accepted": 122,
+            "acceptance_rate": 0.9172932330827067
+          },
+          {
+            "level": 28,
+            "temperature": 31.774540176068125,
+            "attempted": 119,
+            "accepted": 110,
+            "acceptance_rate": 0.9243697478991597
+          },
+          {
+            "level": 29,
+            "temperature": 30.45353877983546,
+            "attempted": 140,
+            "accepted": 118,
+            "acceptance_rate": 0.8428571428571429
+          },
+          {
+            "level": 30,
+            "temperature": 29.187456972656765,
+            "attempted": 137,
+            "accepted": 117,
+            "acceptance_rate": 0.8540145985401459
+          },
+          {
+            "level": 31,
+            "temperature": 27.97401151602037,
+            "attempted": 128,
+            "accepted": 113,
+            "acceptance_rate": 0.8828125
+          },
+          {
+            "level": 32,
+            "temperature": 26.81101409525126,
+            "attempted": 129,
+            "accepted": 112,
+            "acceptance_rate": 0.8682170542635659
+          },
+          {
+            "level": 33,
+            "temperature": 25.696367373127607,
+            "attempted": 134,
+            "accepted": 114,
+            "acceptance_rate": 0.8507462686567164
+          },
+          {
+            "level": 34,
+            "temperature": 24.628061207565036,
+            "attempted": 127,
+            "accepted": 115,
+            "acceptance_rate": 0.905511811023622
+          },
+          {
+            "level": 35,
+            "temperature": 23.60416902654771,
+            "attempted": 124,
+            "accepted": 109,
+            "acceptance_rate": 0.8790322580645161
+          },
+          {
+            "level": 36,
+            "temperature": 22.622844353768766,
+            "attempted": 136,
+            "accepted": 114,
+            "acceptance_rate": 0.8382352941176471
+          },
+          {
+            "level": 37,
+            "temperature": 21.682317478714523,
+            "attempted": 132,
+            "accepted": 113,
+            "acceptance_rate": 0.8560606060606061
+          },
+          {
+            "level": 38,
+            "temperature": 20.78089226518729,
+            "attempted": 124,
+            "accepted": 99,
+            "acceptance_rate": 0.7983870967741935
+          },
+          {
+            "level": 39,
+            "temperature": 19.91694309251133,
+            "attempted": 140,
+            "accepted": 108,
+            "acceptance_rate": 0.7714285714285715
+          },
+          {
+            "level": 40,
+            "temperature": 19.08891192390577,
+            "attempted": 126,
+            "accepted": 110,
+            "acceptance_rate": 0.873015873015873
+          },
+          {
+            "level": 41,
+            "temperature": 18.295305496737566,
+            "attempted": 128,
+            "accepted": 95,
+            "acceptance_rate": 0.7421875
+          },
+          {
+            "level": 42,
+            "temperature": 17.534692629587518,
+            "attempted": 152,
+            "accepted": 119,
+            "acceptance_rate": 0.7828947368421053
+          },
+          {
+            "level": 43,
+            "temperature": 16.805701641272858,
+            "attempted": 137,
+            "accepted": 95,
+            "acceptance_rate": 0.6934306569343066
+          },
+          {
+            "level": 44,
+            "temperature": 16.10701787717194,
+            "attempted": 134,
+            "accepted": 119,
+            "acceptance_rate": 0.8880597014925373
+          },
+          {
+            "level": 45,
+            "temperature": 15.437381338390042,
+            "attempted": 139,
+            "accepted": 112,
+            "acceptance_rate": 0.8057553956834532
+          },
+          {
+            "level": 46,
+            "temperature": 14.795584409490695,
+            "attempted": 129,
+            "accepted": 100,
+            "acceptance_rate": 0.7751937984496124
+          },
+          {
+            "level": 47,
+            "temperature": 14.180469680694829,
+            "attempted": 138,
+            "accepted": 98,
+            "acceptance_rate": 0.7101449275362319
+          },
+          {
+            "level": 48,
+            "temperature": 13.590927860620223,
+            "attempted": 134,
+            "accepted": 104,
+            "acceptance_rate": 0.7761194029850746
+          },
+          {
+            "level": 49,
+            "temperature": 13.025895775797196,
+            "attempted": 129,
+            "accepted": 97,
+            "acceptance_rate": 0.751937984496124
+          },
+          {
+            "level": 50,
+            "temperature": 12.484354453352838,
+            "attempted": 132,
+            "accepted": 95,
+            "acceptance_rate": 0.7196969696969697
+          },
+          {
+            "level": 51,
+            "temperature": 11.965327283406129,
+            "attempted": 136,
+            "accepted": 104,
+            "acceptance_rate": 0.7647058823529411
+          },
+          {
+            "level": 52,
+            "temperature": 11.467878257860034,
+            "attempted": 120,
+            "accepted": 85,
+            "acceptance_rate": 0.7083333333333334
+          },
+          {
+            "level": 53,
+            "temperature": 10.99111028241442,
+            "attempted": 139,
+            "accepted": 100,
+            "acceptance_rate": 0.7194244604316546
+          },
+          {
+            "level": 54,
+            "temperature": 10.5341635587557,
+            "attempted": 129,
+            "accepted": 88,
+            "acceptance_rate": 0.6821705426356589
+          },
+          {
+            "level": 55,
+            "temperature": 10.096214034005676,
+            "attempted": 139,
+            "accepted": 91,
+            "acceptance_rate": 0.6546762589928058
+          },
+          {
+            "level": 56,
+            "temperature": 9.676471914633305,
+            "attempted": 140,
+            "accepted": 112,
+            "acceptance_rate": 0.8
+          },
+          {
+            "level": 57,
+            "temperature": 9.274180242149422,
+            "attempted": 125,
+            "accepted": 91,
+            "acceptance_rate": 0.728
+          },
+          {
+            "level": 58,
+            "temperature": 8.888613528015817,
+            "attempted": 126,
+            "accepted": 88,
+            "acceptance_rate": 0.6984126984126984
+          },
+          {
+            "level": 59,
+            "temperature": 8.5190764453069,
+            "attempted": 118,
+            "accepted": 70,
+            "acceptance_rate": 0.5932203389830508
+          },
+          {
+            "level": 60,
+            "temperature": 8.164902574764493,
+            "attempted": 131,
+            "accepted": 86,
+            "acceptance_rate": 0.6564885496183206
+          },
+          {
+            "level": 61,
+            "temperature": 7.825453202984402,
+            "attempted": 124,
+            "accepted": 85,
+            "acceptance_rate": 0.6854838709677419
+          },
+          {
+            "level": 62,
+            "temperature": 7.5001161705674315,
+            "attempted": 141,
+            "accepted": 87,
+            "acceptance_rate": 0.6170212765957447
+          },
+          {
+            "level": 63,
+            "temperature": 7.188304768157617,
+            "attempted": 125,
+            "accepted": 90,
+            "acceptance_rate": 0.72
+          },
+          {
+            "level": 64,
+            "temperature": 6.8894566783767885,
+            "attempted": 129,
+            "accepted": 66,
+            "acceptance_rate": 0.5116279069767442
+          },
+          {
+            "level": 65,
+            "temperature": 6.6030329617473695,
+            "attempted": 126,
+            "accepted": 84,
+            "acceptance_rate": 0.6666666666666666
+          },
+          {
+            "level": 66,
+            "temperature": 6.328517084774639,
+            "attempted": 130,
+            "accepted": 84,
+            "acceptance_rate": 0.6461538461538462
+          },
+          {
+            "level": 67,
+            "temperature": 6.065413988435698,
+            "attempted": 140,
+            "accepted": 64,
+            "acceptance_rate": 0.45714285714285713
+          },
+          {
+            "level": 68,
+            "temperature": 5.8132491953952785,
+            "attempted": 134,
+            "accepted": 92,
+            "acceptance_rate": 0.6865671641791045
+          },
+          {
+            "level": 69,
+            "temperature": 5.571567954338343,
+            "attempted": 138,
+            "accepted": 76,
+            "acceptance_rate": 0.5507246376811594
+          },
+          {
+            "level": 70,
+            "temperature": 5.339934419876386,
+            "attempted": 136,
+            "accepted": 84,
+            "acceptance_rate": 0.6176470588235294
+          },
+          {
+            "level": 71,
+            "temperature": 5.117930866548474,
+            "attempted": 139,
+            "accepted": 70,
+            "acceptance_rate": 0.5035971223021583
+          },
+          {
+            "level": 72,
+            "temperature": 4.905156935499587,
+            "attempted": 138,
+            "accepted": 87,
+            "acceptance_rate": 0.6304347826086957
+          },
+          {
+            "level": 73,
+            "temperature": 4.701228912477693,
+            "attempted": 140,
+            "accepted": 76,
+            "acceptance_rate": 0.5428571428571428
+          },
+          {
+            "level": 74,
+            "temperature": 4.505779035847538,
+            "attempted": 128,
+            "accepted": 69,
+            "acceptance_rate": 0.5390625
+          },
+          {
+            "level": 75,
+            "temperature": 4.318454833373209,
+            "attempted": 133,
+            "accepted": 89,
+            "acceptance_rate": 0.6691729323308271
+          },
+          {
+            "level": 76,
+            "temperature": 4.1389184865734405,
+            "attempted": 136,
+            "accepted": 79,
+            "acceptance_rate": 0.5808823529411765
+          },
+          {
+            "level": 77,
+            "temperature": 3.9668462215033475,
+            "attempted": 146,
+            "accepted": 73,
+            "acceptance_rate": 0.5
+          },
+          {
+            "level": 78,
+            "temperature": 3.8019277248639214,
+            "attempted": 134,
+            "accepted": 75,
+            "acceptance_rate": 0.5597014925373134
+          },
+          {
+            "level": 79,
+            "temperature": 3.643865584386318,
+            "attempted": 141,
+            "accepted": 69,
+            "acceptance_rate": 0.48936170212765956
+          },
+          {
+            "level": 80,
+            "temperature": 3.4923747524817244,
+            "attempted": 117,
+            "accepted": 67,
+            "acceptance_rate": 0.5726495726495726
+          },
+          {
+            "level": 81,
+            "temperature": 3.3471820321895573,
+            "attempted": 132,
+            "accepted": 78,
+            "acceptance_rate": 0.5909090909090909
+          },
+          {
+            "level": 82,
+            "temperature": 3.2080255844969616,
+            "attempted": 137,
+            "accepted": 65,
+            "acceptance_rate": 0.4744525547445255
+          },
+          {
+            "level": 83,
+            "temperature": 3.074654456141108,
+            "attempted": 144,
+            "accepted": 53,
+            "acceptance_rate": 0.3680555555555556
+          },
+          {
+            "level": 84,
+            "temperature": 2.9468281270427403,
+            "attempted": 128,
+            "accepted": 61,
+            "acceptance_rate": 0.4765625
+          },
+          {
+            "level": 85,
+            "temperature": 2.8243160765548123,
+            "attempted": 144,
+            "accepted": 62,
+            "acceptance_rate": 0.4305555555555556
+          },
+          {
+            "level": 86,
+            "temperature": 2.7068973677439976,
+            "attempted": 128,
+            "accepted": 61,
+            "acceptance_rate": 0.4765625
+          },
+          {
+            "level": 87,
+            "temperature": 2.594360248955365,
+            "attempted": 125,
+            "accepted": 57,
+            "acceptance_rate": 0.456
+          },
+          {
+            "level": 88,
+            "temperature": 2.4865017719416893,
+            "attempted": 117,
+            "accepted": 42,
+            "acceptance_rate": 0.358974358974359
+          },
+          {
+            "level": 89,
+            "temperature": 2.3831274258687314,
+            "attempted": 133,
+            "accepted": 57,
+            "acceptance_rate": 0.42857142857142855
+          },
+          {
+            "level": 90,
+            "temperature": 2.284050786536463,
+            "attempted": 126,
+            "accepted": 68,
+            "acceptance_rate": 0.5396825396825397
+          },
+          {
+            "level": 91,
+            "temperature": 2.1890931801836415,
+            "attempted": 129,
+            "accepted": 54,
+            "acceptance_rate": 0.4186046511627907
+          },
+          {
+            "level": 92,
+            "temperature": 2.098083361269439,
+            "attempted": 133,
+            "accepted": 71,
+            "acceptance_rate": 0.5338345864661654
+          },
+          {
+            "level": 93,
+            "temperature": 2.010857203651053,
+            "attempted": 133,
+            "accepted": 64,
+            "acceptance_rate": 0.48120300751879697
+          },
+          {
+            "level": 94,
+            "temperature": 1.927257404600357,
+            "attempted": 135,
+            "accepted": 60,
+            "acceptance_rate": 0.4444444444444444
+          },
+          {
+            "level": 95,
+            "temperature": 1.84713320112583,
+            "attempted": 127,
+            "accepted": 67,
+            "acceptance_rate": 0.5275590551181102
+          },
+          {
+            "level": 96,
+            "temperature": 1.7703400980881738,
+            "attempted": 131,
+            "accepted": 63,
+            "acceptance_rate": 0.48091603053435117
+          },
+          {
+            "level": 97,
+            "temperature": 1.6967396076193124,
+            "attempted": 124,
+            "accepted": 60,
+            "acceptance_rate": 0.4838709677419355
+          },
+          {
+            "level": 98,
+            "temperature": 1.6261989993748365,
+            "attempted": 126,
+            "accepted": 50,
+            "acceptance_rate": 0.3968253968253968
+          },
+          {
+            "level": 99,
+            "temperature": 1.5585910611695084,
+            "attempted": 130,
+            "accepted": 47,
+            "acceptance_rate": 0.36153846153846153
+          },
+          {
+            "level": 100,
+            "temperature": 1.4937938695641553,
+            "attempted": 131,
+            "accepted": 78,
+            "acceptance_rate": 0.5954198473282443
+          },
+          {
+            "level": 101,
+            "temperature": 1.4316905699902311,
+            "attempted": 133,
+            "accepted": 70,
+            "acceptance_rate": 0.5263157894736842
+          },
+          {
+            "level": 102,
+            "temperature": 1.3721691660155262,
+            "attempted": 132,
+            "accepted": 63,
+            "acceptance_rate": 0.4772727272727273
+          },
+          {
+            "level": 103,
+            "temperature": 1.315122317370989,
+            "attempted": 139,
+            "accepted": 56,
+            "acceptance_rate": 0.4028776978417266
+          },
+          {
+            "level": 104,
+            "temperature": 1.2604471463744218,
+            "attempted": 123,
+            "accepted": 69,
+            "acceptance_rate": 0.5609756097560976
+          },
+          {
+            "level": 105,
+            "temperature": 1.2080450524019597,
+            "attempted": 126,
+            "accepted": 39,
+            "acceptance_rate": 0.30952380952380953
+          },
+          {
+            "level": 106,
+            "temperature": 1.1578215340727505,
+            "attempted": 136,
+            "accepted": 52,
+            "acceptance_rate": 0.38235294117647056
+          },
+          {
+            "level": 107,
+            "temperature": 1.1096860188261655,
+            "attempted": 132,
+            "accepted": 53,
+            "acceptance_rate": 0.4015151515151515
+          },
+          {
+            "level": 108,
+            "temperature": 1.0635516995842047,
+            "attempted": 131,
+            "accepted": 43,
+            "acceptance_rate": 0.3282442748091603
+          },
+          {
+            "level": 109,
+            "temperature": 1.0193353782045316,
+            "attempted": 131,
+            "accepted": 49,
+            "acceptance_rate": 0.37404580152671757
+          },
+          {
+            "level": 110,
+            "temperature": 0.9769573154418255,
+            "attempted": 137,
+            "accepted": 59,
+            "acceptance_rate": 0.4306569343065693
+          },
+          {
+            "level": 111,
+            "temperature": 0.9363410871468715,
+            "attempted": 126,
+            "accepted": 53,
+            "acceptance_rate": 0.42063492063492064
+          },
+          {
+            "level": 112,
+            "temperature": 0.8974134464440598,
+            "attempted": 136,
+            "accepted": 56,
+            "acceptance_rate": 0.4117647058823529
+          },
+          {
+            "level": 113,
+            "temperature": 0.8601041916387471,
+            "attempted": 131,
+            "accepted": 70,
+            "acceptance_rate": 0.5343511450381679
+          },
+          {
+            "level": 114,
+            "temperature": 0.8243460396162635,
+            "attempted": 125,
+            "accepted": 64,
+            "acceptance_rate": 0.512
+          },
+          {
+            "level": 115,
+            "temperature": 0.7900745045042578,
+            "attempted": 125,
+            "accepted": 52,
+            "acceptance_rate": 0.416
+          },
+          {
+            "level": 116,
+            "temperature": 0.757227781379558,
+            "attempted": 130,
+            "accepted": 49,
+            "acceptance_rate": 0.3769230769230769
+          },
+          {
+            "level": 117,
+            "temperature": 0.7257466348098285,
+            "attempted": 122,
+            "accepted": 49,
+            "acceptance_rate": 0.4016393442622951
+          },
+          {
+            "level": 118,
+            "temperature": 0.6955742920290185,
+            "attempted": 134,
+            "accepted": 81,
+            "acceptance_rate": 0.6044776119402985
+          },
+          {
+            "level": 119,
+            "temperature": 0.6666563405539585,
+            "attempted": 141,
+            "accepted": 73,
+            "acceptance_rate": 0.5177304964539007
+          },
+          {
+            "level": 120,
+            "temperature": 0.6389406300574639,
+            "attempted": 128,
+            "accepted": 71,
+            "acceptance_rate": 0.5546875
+          },
+          {
+            "level": 121,
+            "temperature": 0.6123771783209884,
+            "attempted": 135,
+            "accepted": 44,
+            "acceptance_rate": 0.32592592592592595
+          },
+          {
+            "level": 122,
+            "temperature": 0.5869180810972201,
+            "attempted": 136,
+            "accepted": 52,
+            "acceptance_rate": 0.38235294117647056
+          },
+          {
+            "level": 123,
+            "temperature": 0.5625174257200707,
+            "attempted": 130,
+            "accepted": 45,
+            "acceptance_rate": 0.34615384615384615
+          },
+          {
+            "level": 124,
+            "temperature": 0.5391312083062592,
+            "attempted": 144,
+            "accepted": 70,
+            "acceptance_rate": 0.4861111111111111
+          },
+          {
+            "level": 125,
+            "temperature": 0.5167172543991754,
+            "attempted": 139,
+            "accepted": 80,
+            "acceptance_rate": 0.5755395683453237
+          },
+          {
+            "level": 126,
+            "temperature": 0.4952351429119121,
+            "attempted": 125,
+            "accepted": 49,
+            "acceptance_rate": 0.392
+          },
+          {
+            "level": 127,
+            "temperature": 0.4746461332323053,
+            "attempted": 136,
+            "accepted": 65,
+            "acceptance_rate": 0.47794117647058826
+          },
+          {
+            "level": 128,
+            "temperature": 0.4549130953585248,
+            "attempted": 148,
+            "accepted": 58,
+            "acceptance_rate": 0.3918918918918919
+          },
+          {
+            "level": 129,
+            "temperature": 0.4360004429392224,
+            "attempted": 135,
+            "accepted": 56,
+            "acceptance_rate": 0.4148148148148148
+          },
+          {
+            "level": 130,
+            "temperature": 0.41787406909748315,
+            "attempted": 140,
+            "accepted": 69,
+            "acceptance_rate": 0.4928571428571429
+          },
+          {
+            "level": 131,
+            "temperature": 0.4005012849228449,
+            "attempted": 131,
+            "accepted": 64,
+            "acceptance_rate": 0.48854961832061067
+          },
+          {
+            "level": 132,
+            "temperature": 0.38385076052046396,
+            "attempted": 135,
+            "accepted": 45,
+            "acceptance_rate": 0.3333333333333333
+          },
+          {
+            "level": 133,
+            "temperature": 0.3678924685111144,
+            "attempted": 127,
+            "accepted": 49,
+            "acceptance_rate": 0.3858267716535433
+          },
+          {
+            "level": 134,
+            "temperature": 0.3525976298801309,
+            "attempted": 135,
+            "accepted": 73,
+            "acceptance_rate": 0.5407407407407407
+          },
+          {
+            "level": 135,
+            "temperature": 0.3379386620776385,
+            "attempted": 142,
+            "accepted": 67,
+            "acceptance_rate": 0.47183098591549294
+          },
+          {
+            "level": 136,
+            "temperature": 0.3238891292764749,
+            "attempted": 133,
+            "accepted": 60,
+            "acceptance_rate": 0.45112781954887216
+          },
+          {
+            "level": 137,
+            "temperature": 0.3104236946980995,
+            "attempted": 139,
+            "accepted": 82,
+            "acceptance_rate": 0.5899280575539568
+          },
+          {
+            "level": 138,
+            "temperature": 0.2975180749205158,
+            "attempted": 143,
+            "accepted": 69,
+            "acceptance_rate": 0.4825174825174825
+          },
+          {
+            "level": 139,
+            "temperature": 0.28514899608580546,
+            "attempted": 128,
+            "accepted": 57,
+            "acceptance_rate": 0.4453125
+          },
+          {
+            "level": 140,
+            "temperature": 0.2732941519282997,
+            "attempted": 121,
+            "accepted": 60,
+            "acceptance_rate": 0.49586776859504134
+          },
+          {
+            "level": 141,
+            "temperature": 0.26193216354769616,
+            "attempted": 125,
+            "accepted": 47,
+            "acceptance_rate": 0.376
+          },
+          {
+            "level": 142,
+            "temperature": 0.2510425408545766,
+            "attempted": 127,
+            "accepted": 66,
+            "acceptance_rate": 0.5196850393700787
+          },
+          {
+            "level": 143,
+            "temperature": 0.24060564561879702,
+            "attempted": 123,
+            "accepted": 41,
+            "acceptance_rate": 0.3333333333333333
+          },
+          {
+            "level": 144,
+            "temperature": 0.2306026560541114,
+            "attempted": 136,
+            "accepted": 43,
+            "acceptance_rate": 0.3161764705882353
+          },
+          {
+            "level": 145,
+            "temperature": 0.22101553287516196,
+            "attempted": 136,
+            "accepted": 63,
+            "acceptance_rate": 0.4632352941176471
+          },
+          {
+            "level": 146,
+            "temperature": 0.21182698676562312,
+            "attempted": 136,
+            "accepted": 70,
+            "acceptance_rate": 0.5147058823529411
+          },
+          {
+            "level": 147,
+            "temperature": 0.2030204471988317,
+            "attempted": 127,
+            "accepted": 76,
+            "acceptance_rate": 0.5984251968503937
+          },
+          {
+            "level": 148,
+            "temperature": 0.1945800325546748,
+            "attempted": 129,
+            "accepted": 72,
+            "acceptance_rate": 0.5581395348837209
+          },
+          {
+            "level": 149,
+            "temperature": 0.18649052147884432,
+            "attempted": 124,
+            "accepted": 65,
+            "acceptance_rate": 0.5241935483870968
+          },
+          {
+            "level": 150,
+            "temperature": 0.17873732543280804,
+            "attempted": 128,
+            "accepted": 35,
+            "acceptance_rate": 0.2734375
+          },
+          {
+            "level": 151,
+            "temperature": 0.17130646238499384,
+            "attempted": 133,
+            "accepted": 67,
+            "acceptance_rate": 0.5037593984962406
+          },
+          {
+            "level": 152,
+            "temperature": 0.1641845315957421,
+            "attempted": 126,
+            "accepted": 51,
+            "acceptance_rate": 0.40476190476190477
+          },
+          {
+            "level": 153,
+            "temperature": 0.15735868945055387,
+            "attempted": 124,
+            "accepted": 47,
+            "acceptance_rate": 0.3790322580645161
+          },
+          {
+            "level": 154,
+            "temperature": 0.15081662629805265,
+            "attempted": 131,
+            "accepted": 74,
+            "acceptance_rate": 0.5648854961832062
+          },
+          {
+            "level": 155,
+            "temperature": 0.14454654425088953,
+            "attempted": 132,
+            "accepted": 42,
+            "acceptance_rate": 0.3181818181818182
+          },
+          {
+            "level": 156,
+            "temperature": 0.13853713590955816,
+            "attempted": 128,
+            "accepted": 44,
+            "acceptance_rate": 0.34375
+          },
+          {
+            "level": 157,
+            "temperature": 0.1327775639707504,
+            "attempted": 132,
+            "accepted": 55,
+            "acceptance_rate": 0.4166666666666667
+          },
+          {
+            "level": 158,
+            "temperature": 0.12725744168347838,
+            "attempted": 133,
+            "accepted": 75,
+            "acceptance_rate": 0.5639097744360902
+          },
+          {
+            "level": 159,
+            "temperature": 0.12196681411771783,
+            "attempted": 135,
+            "accepted": 66,
+            "acceptance_rate": 0.4888888888888889
+          },
+          {
+            "level": 160,
+            "temperature": 0.11689614021179279,
+            "attempted": 131,
+            "accepted": 55,
+            "acceptance_rate": 0.4198473282442748
+          },
+          {
+            "level": 161,
+            "temperature": 0.11203627556612614,
+            "attempted": 131,
+            "accepted": 41,
+            "acceptance_rate": 0.31297709923664124
+          },
+          {
+            "level": 162,
+            "temperature": 0.10737845595232631,
+            "attempted": 131,
+            "accepted": 51,
+            "acceptance_rate": 0.3893129770992366
+          },
+          {
+            "level": 163,
+            "temperature": 0.10291428150787071,
+            "attempted": 125,
+            "accepted": 55,
+            "acceptance_rate": 0.44
+          },
+          {
+            "level": 164,
+            "temperature": 0.09863570158788265,
+            "attempted": 120,
+            "accepted": 53,
+            "acceptance_rate": 0.44166666666666665
+          },
+          {
+            "level": 165,
+            "temperature": 0.09453500024668372,
+            "attempted": 139,
+            "accepted": 63,
+            "acceptance_rate": 0.45323741007194246
+          },
+          {
+            "level": 166,
+            "temperature": 0.09060478232293916,
+            "attempted": 124,
+            "accepted": 37,
+            "acceptance_rate": 0.29838709677419356
+          },
+          {
+            "level": 167,
+            "temperature": 0.08683796010330223,
+            "attempted": 131,
+            "accepted": 49,
+            "acceptance_rate": 0.37404580152671757
+          },
+          {
+            "level": 168,
+            "temperature": 0.08322774054050716,
+            "attempted": 126,
+            "accepted": 52,
+            "acceptance_rate": 0.4126984126984127
+          },
+          {
+            "level": 169,
+            "temperature": 0.07976761300285966,
+            "attempted": 126,
+            "accepted": 40,
+            "acceptance_rate": 0.31746031746031744
+          },
+          {
+            "level": 170,
+            "temperature": 0.07645133753303274,
+            "attempted": 128,
+            "accepted": 56,
+            "acceptance_rate": 0.4375
+          },
+          {
+            "level": 171,
+            "temperature": 0.0732729335949938,
+            "attempted": 134,
+            "accepted": 65,
+            "acceptance_rate": 0.48507462686567165
+          },
+          {
+            "level": 172,
+            "temperature": 0.07022666928876937,
+            "attempted": 129,
+            "accepted": 67,
+            "acceptance_rate": 0.5193798449612403
+          },
+          {
+            "level": 173,
+            "temperature": 0.06730705101359741,
+            "attempted": 135,
+            "accepted": 39,
+            "acceptance_rate": 0.28888888888888886
+          },
+          {
+            "level": 174,
+            "temperature": 0.06450881356082594,
+            "attempted": 123,
+            "accepted": 56,
+            "acceptance_rate": 0.45528455284552843
+          },
+          {
+            "level": 175,
+            "temperature": 0.06182691061869156,
+            "attempted": 119,
+            "accepted": 65,
+            "acceptance_rate": 0.5462184873949579
+          },
+          {
+            "level": 176,
+            "temperature": 0.05925650567185433,
+            "attempted": 134,
+            "accepted": 40,
+            "acceptance_rate": 0.29850746268656714
+          },
+          {
+            "level": 177,
+            "temperature": 0.056792963279277214,
+            "attempted": 131,
+            "accepted": 72,
+            "acceptance_rate": 0.549618320610687
+          },
+          {
+            "level": 178,
+            "temperature": 0.05443184071472089,
+            "attempted": 141,
+            "accepted": 70,
+            "acceptance_rate": 0.49645390070921985
+          },
+          {
+            "level": 179,
+            "temperature": 0.05216887995477833,
+            "attempted": 137,
+            "accepted": 62,
+            "acceptance_rate": 0.45255474452554745
+          },
+          {
+            "level": 180,
+            "temperature": 0.05000000000000051,
+            "attempted": 120,
+            "accepted": 54,
+            "acceptance_rate": 0.45
+          }
+        ],
+        "minimum_temperature": 0.01,
+        "curve_interval": 200,
+        "windows_total": 1634,
+        "single_class_days": 1223,
+        "cost_initial": 4324.0,
+        "cost_best": 4089.0,
+        "cost_current_final": 4089.0,
+        "windows_initial": 1797,
+        "single_class_days_initial": 1259,
+        "w": 2.0,
+        "p": 3.0,
+        "tope_diario": 4,
+        "E_total": 3,
+        "U_total": 1223,
+        "maximum_classes_per_day": 5,
+        "counters": {
+          "movements_proposed": 23711,
+          "discarded_hard_conflict": 0,
+          "accepted_improvements": 1601,
+          "accepted_worse": 1585,
+          "accepted_equal": 10936,
+          "rejected_metropolis": 9589,
+          "best_updates": 24,
+          "moves_move": 19637,
+          "moves_interchange": 437,
+          "moves_reassign_room": 3637
+        },
+        "curve": [
+          {
+            "iteration": 0,
+            "temperature": 100.0,
+            "current_cost": 4324.0,
+            "best_cost": 4324.0,
+            "current_windows": 1797,
+            "best_windows": 1797
+          },
+          {
+            "iteration": 200,
+            "temperature": 100.0,
+            "current_cost": 4336.0,
+            "best_cost": 4279.0,
+            "current_windows": 1797,
+            "best_windows": 1777
+          },
+          {
+            "iteration": 400,
+            "temperature": 95.84257903052955,
+            "current_cost": 4345.0,
+            "best_cost": 4230.0,
+            "current_windows": 1797,
+            "best_windows": 1751
+          },
+          {
+            "iteration": 600,
+            "temperature": 91.85799955223303,
+            "current_cost": 4357.0,
+            "best_cost": 4230.0,
+            "current_windows": 1797,
+            "best_windows": 1751
+          },
+          {
+            "iteration": 800,
+            "temperature": 88.03907581671241,
+            "current_cost": 4332.0,
+            "best_cost": 4230.0,
+            "current_windows": 1797,
+            "best_windows": 1751
+          },
+          {
+            "iteration": 1000,
+            "temperature": 84.37892081738042,
+            "current_cost": 4335.0,
+            "best_cost": 4230.0,
+            "current_windows": 1797,
+            "best_windows": 1751
+          },
+          {
+            "iteration": 1200,
+            "temperature": 80.87093386950578,
+            "current_cost": 4294.0,
+            "best_cost": 4230.0,
+            "current_windows": 1797,
+            "best_windows": 1751
+          },
+          {
+            "iteration": 1400,
+            "temperature": 77.50878870660837,
+            "current_cost": 4295.0,
+            "best_cost": 4230.0,
+            "current_windows": 1797,
+            "best_windows": 1751
+          },
+          {
+            "iteration": 1600,
+            "temperature": 74.28642207173729,
+            "current_cost": 4395.0,
+            "best_cost": 4230.0,
+            "current_windows": 1797,
+            "best_windows": 1751
+          },
+          {
+            "iteration": 2200,
+            "temperature": 65.40107944925978,
+            "current_cost": 4358.0,
+            "best_cost": 4230.0,
+            "current_windows": 1797,
+            "best_windows": 1751
+          },
+          {
+            "iteration": 2800,
+            "temperature": 57.57850592128215,
+            "current_cost": 4291.0,
+            "best_cost": 4230.0,
+            "current_windows": 1797,
+            "best_windows": 1751
+          },
+          {
+            "iteration": 3800,
+            "temperature": 46.56427544664956,
+            "current_cost": 4287.0,
+            "best_cost": 4199.0,
+            "current_windows": 1797,
+            "best_windows": 1668
+          },
+          {
+            "iteration": 4000,
+            "temperature": 44.628402494948574,
+            "current_cost": 4306.0,
+            "best_cost": 4199.0,
+            "current_windows": 1797,
+            "best_windows": 1668
+          },
+          {
+            "iteration": 4200,
+            "temperature": 42.77301193128391,
+            "current_cost": 4297.0,
+            "best_cost": 4199.0,
+            "current_windows": 1797,
+            "best_windows": 1668
+          },
+          {
+            "iteration": 4400,
+            "temperature": 40.99475776397862,
+            "current_cost": 4264.0,
+            "best_cost": 4199.0,
+            "current_windows": 1797,
+            "best_windows": 1668
+          },
+          {
+            "iteration": 4600,
+            "temperature": 39.290433108315355,
+            "current_cost": 4276.0,
+            "best_cost": 4199.0,
+            "current_windows": 1797,
+            "best_windows": 1668
+          },
+          {
+            "iteration": 4800,
+            "temperature": 37.65696440327449,
+            "current_cost": 4237.0,
+            "best_cost": 4199.0,
+            "current_windows": 1797,
+            "best_windows": 1668
+          },
+          {
+            "iteration": 5200,
+            "temperature": 34.59093419294444,
+            "current_cost": 4270.0,
+            "best_cost": 4199.0,
+            "current_windows": 1797,
+            "best_windows": 1668
+          },
+          {
+            "iteration": 5400,
+            "temperature": 33.152843441271244,
+            "current_cost": 4235.0,
+            "best_cost": 4199.0,
+            "current_windows": 1797,
+            "best_windows": 1668
+          },
+          {
+            "iteration": 5600,
+            "temperature": 31.774540176068125,
+            "current_cost": 4267.0,
+            "best_cost": 4199.0,
+            "current_windows": 1797,
+            "best_windows": 1668
+          },
+          {
+            "iteration": 6000,
+            "temperature": 29.187456972656765,
+            "current_cost": 4179.0,
+            "best_cost": 4179.0,
+            "current_windows": 1797,
+            "best_windows": 1701
+          },
+          {
+            "iteration": 6200,
+            "temperature": 27.97401151602037,
+            "current_cost": 4204.0,
+            "best_cost": 4140.0,
+            "current_windows": 1797,
+            "best_windows": 1675
+          },
+          {
+            "iteration": 6400,
+            "temperature": 26.81101409525126,
+            "current_cost": 4182.0,
+            "best_cost": 4140.0,
+            "current_windows": 1797,
+            "best_windows": 1675
+          },
+          {
+            "iteration": 6800,
+            "temperature": 24.628061207565036,
+            "current_cost": 4173.0,
+            "best_cost": 4140.0,
+            "current_windows": 1797,
+            "best_windows": 1675
+          },
+          {
+            "iteration": 7000,
+            "temperature": 23.60416902654771,
+            "current_cost": 4142.0,
+            "best_cost": 4140.0,
+            "current_windows": 1797,
+            "best_windows": 1675
+          },
+          {
+            "iteration": 7400,
+            "temperature": 21.682317478714523,
+            "current_cost": 4174.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 8000,
+            "temperature": 19.08891192390577,
+            "current_cost": 4130.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 8400,
+            "temperature": 17.534692629587518,
+            "current_cost": 4168.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 9200,
+            "temperature": 14.795584409490695,
+            "current_cost": 4184.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 9400,
+            "temperature": 14.180469680694829,
+            "current_cost": 4134.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 9800,
+            "temperature": 13.025895775797196,
+            "current_cost": 4149.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 10000,
+            "temperature": 12.484354453352838,
+            "current_cost": 4221.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 10200,
+            "temperature": 11.965327283406129,
+            "current_cost": 4147.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 10800,
+            "temperature": 10.5341635587557,
+            "current_cost": 4119.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 11000,
+            "temperature": 10.096214034005676,
+            "current_cost": 4168.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 11200,
+            "temperature": 9.676471914633305,
+            "current_cost": 4150.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 11400,
+            "temperature": 9.274180242149422,
+            "current_cost": 4163.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 11800,
+            "temperature": 8.5190764453069,
+            "current_cost": 4133.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 12200,
+            "temperature": 7.825453202984402,
+            "current_cost": 4151.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 12800,
+            "temperature": 6.8894566783767885,
+            "current_cost": 4126.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 13000,
+            "temperature": 6.6030329617473695,
+            "current_cost": 4137.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 13200,
+            "temperature": 6.328517084774639,
+            "current_cost": 4126.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 13600,
+            "temperature": 5.8132491953952785,
+            "current_cost": 4139.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 13800,
+            "temperature": 5.571567954338343,
+            "current_cost": 4141.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 14000,
+            "temperature": 5.339934419876386,
+            "current_cost": 4126.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 14200,
+            "temperature": 5.117930866548474,
+            "current_cost": 4124.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 14400,
+            "temperature": 4.905156935499587,
+            "current_cost": 4117.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 14600,
+            "temperature": 4.701228912477693,
+            "current_cost": 4119.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 14800,
+            "temperature": 4.505779035847538,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 15000,
+            "temperature": 4.318454833373209,
+            "current_cost": 4124.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 15200,
+            "temperature": 4.1389184865734405,
+            "current_cost": 4126.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 15400,
+            "temperature": 3.9668462215033475,
+            "current_cost": 4144.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 15600,
+            "temperature": 3.8019277248639214,
+            "current_cost": 4117.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 15800,
+            "temperature": 3.643865584386318,
+            "current_cost": 4131.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 16000,
+            "temperature": 3.4923747524817244,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 16200,
+            "temperature": 3.3471820321895573,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 16600,
+            "temperature": 3.074654456141108,
+            "current_cost": 4119.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 17200,
+            "temperature": 2.7068973677439976,
+            "current_cost": 4119.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 17400,
+            "temperature": 2.594360248955365,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 17800,
+            "temperature": 2.3831274258687314,
+            "current_cost": 4117.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 18000,
+            "temperature": 2.284050786536463,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 18400,
+            "temperature": 2.098083361269439,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 18800,
+            "temperature": 1.927257404600357,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 19200,
+            "temperature": 1.7703400980881738,
+            "current_cost": 4117.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 19400,
+            "temperature": 1.6967396076193124,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 19600,
+            "temperature": 1.6261989993748365,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 19800,
+            "temperature": 1.5585910611695084,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 20000,
+            "temperature": 1.4937938695641553,
+            "current_cost": 4117.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 20200,
+            "temperature": 1.4316905699902311,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 20600,
+            "temperature": 1.315122317370989,
+            "current_cost": 4117.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 20800,
+            "temperature": 1.2604471463744218,
+            "current_cost": 4117.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 21000,
+            "temperature": 1.2080450524019597,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 21200,
+            "temperature": 1.1578215340727505,
+            "current_cost": 4117.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 21600,
+            "temperature": 1.0635516995842047,
+            "current_cost": 4117.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 21800,
+            "temperature": 1.0193353782045316,
+            "current_cost": 4122.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 22000,
+            "temperature": 0.9769573154418255,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 22200,
+            "temperature": 0.9363410871468715,
+            "current_cost": 4117.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 22400,
+            "temperature": 0.8974134464440598,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 22600,
+            "temperature": 0.8601041916387471,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 23200,
+            "temperature": 0.757227781379558,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 23600,
+            "temperature": 0.6955742920290185,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 23800,
+            "temperature": 0.6666563405539585,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 24400,
+            "temperature": 0.5869180810972201,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 24800,
+            "temperature": 0.5391312083062592,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 25000,
+            "temperature": 0.5167172543991754,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 25200,
+            "temperature": 0.4952351429119121,
+            "current_cost": 4117.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 25600,
+            "temperature": 0.4549130953585248,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 26600,
+            "temperature": 0.3678924685111144,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 27200,
+            "temperature": 0.3238891292764749,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 27400,
+            "temperature": 0.3104236946980995,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 28000,
+            "temperature": 0.2732941519282997,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 28200,
+            "temperature": 0.26193216354769616,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 28600,
+            "temperature": 0.24060564561879702,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 29200,
+            "temperature": 0.21182698676562312,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 29400,
+            "temperature": 0.2030204471988317,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 29600,
+            "temperature": 0.1945800325546748,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 29800,
+            "temperature": 0.18649052147884432,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 30000,
+            "temperature": 0.17873732543280804,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 30800,
+            "temperature": 0.15081662629805265,
+            "current_cost": 4115.0,
+            "best_cost": 4092.0,
+            "current_windows": 1797,
+            "best_windows": 1653
+          },
+          {
+            "iteration": 31200,
+            "temperature": 0.13853713590955816,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 31400,
+            "temperature": 0.1327775639707504,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 31600,
+            "temperature": 0.12725744168347838,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 31800,
+            "temperature": 0.12196681411771783,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 32000,
+            "temperature": 0.11689614021179279,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 32400,
+            "temperature": 0.10737845595232631,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 32600,
+            "temperature": 0.10291428150787071,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 32800,
+            "temperature": 0.09863570158788265,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 33200,
+            "temperature": 0.09060478232293916,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 33600,
+            "temperature": 0.08322774054050716,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 33800,
+            "temperature": 0.07976761300285966,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 34200,
+            "temperature": 0.0732729335949938,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 34400,
+            "temperature": 0.07022666928876937,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 34600,
+            "temperature": 0.06730705101359741,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 34800,
+            "temperature": 0.06450881356082594,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 35200,
+            "temperature": 0.05925650567185433,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 35600,
+            "temperature": 0.05443184071472089,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 35800,
+            "temperature": 0.05216887995477833,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          },
+          {
+            "iteration": 36000,
+            "temperature": 0.05000000000000051,
+            "current_cost": 4089.0,
+            "best_cost": 4089.0,
+            "current_windows": 1797,
+            "best_windows": 1634
+          }
+        ],
+        "audit_every": 0,
+        "max_cost_discrepancy": 0.0
+      },
+      "runtime": {
+        "seconds_elapsed": 1185.050710728001,
+        "iterations_per_second": 30.378446824342618,
+        "pid": null,
+        "priority_applied": "process_pool",
+        "stopped_by": null
+      }
+    },
+    "d_calibrated_l10": {
+      "windows": 1651,
+      "reduction_percent": 8.124652198107958,
+      "hard_conflicts": 0,
+      "E": 4,
+      "U": 1186,
+      "maximum_classes_per_day": 5,
+      "histogram": {
+        "0": 1227,
+        "1": 1186,
+        "2": 951,
+        "3": 326,
+        "4": 56,
+        "5+": 4
+      },
+      "discrepancy": false,
+      "metadata": {
+        "seed": 2031,
+        "iterations": 36000,
+        "max_iterations": 36000,
+        "maximum_seconds": 3600.0,
+        "initial_temperature": 74.78369821452844,
+        "initial_temperature_original": 100.0,
+        "temperature_final_target": 0.05,
+        "temperature_final": 0.05,
+        "alpha": 0.7277188282786367,
+        "iterations_per_level": 1500,
+        "calibration": {
+          "t0": 74.78369821452844,
+          "positive_delta_average": 16.6875,
+          "initial_acceptance_estimate": 0.8038461330928452,
+          "positive_delta_count": 48
+        },
+        "level_acceptance": [
+          {
+            "level": 1,
+            "temperature": 74.78369821452844,
+            "attempted": 984,
+            "accepted": 935,
+            "acceptance_rate": 0.9502032520325203
+          },
+          {
+            "level": 2,
+            "temperature": 54.42150523901981,
+            "attempted": 985,
+            "accepted": 918,
+            "acceptance_rate": 0.9319796954314721
+          },
+          {
+            "level": 3,
+            "temperature": 39.60355402569918,
+            "attempted": 981,
+            "accepted": 903,
+            "acceptance_rate": 0.9204892966360856
+          },
+          {
+            "level": 4,
+            "temperature": 28.82025193125149,
+            "attempted": 985,
+            "accepted": 863,
+            "acceptance_rate": 0.8761421319796955
+          },
+          {
+            "level": 5,
+            "temperature": 20.97303996610545,
+            "attempted": 998,
+            "accepted": 837,
+            "acceptance_rate": 0.8386773547094188
+          },
+          {
+            "level": 6,
+            "temperature": 15.262476069575275,
+            "attempted": 987,
+            "accepted": 774,
+            "acceptance_rate": 0.78419452887538
+          },
+          {
+            "level": 7,
+            "temperature": 11.10679120198205,
+            "attempted": 988,
+            "accepted": 732,
+            "acceptance_rate": 0.7408906882591093
+          },
+          {
+            "level": 8,
+            "temperature": 8.082621079441848,
+            "attempted": 985,
+            "accepted": 607,
+            "acceptance_rate": 0.616243654822335
+          },
+          {
+            "level": 9,
+            "temperature": 5.881875541351631,
+            "attempted": 1012,
+            "accepted": 515,
+            "acceptance_rate": 0.508893280632411
+          },
+          {
+            "level": 10,
+            "temperature": 4.280351577033181,
+            "attempted": 975,
+            "accepted": 433,
+            "acceptance_rate": 0.4441025641025641
+          },
+          {
+            "level": 11,
+            "temperature": 3.114892434259201,
+            "attempted": 1008,
+            "accepted": 452,
+            "acceptance_rate": 0.44841269841269843
+          },
+          {
+            "level": 12,
+            "temperature": 2.266765872473096,
+            "attempted": 989,
+            "accepted": 457,
+            "acceptance_rate": 0.4620829120323559
+          },
+          {
+            "level": 13,
+            "temperature": 1.6495682046981228,
+            "attempted": 1009,
+            "accepted": 448,
+            "acceptance_rate": 0.44400396432111
+          },
+          {
+            "level": 14,
+            "temperature": 1.2004218410886123,
+            "attempted": 963,
+            "accepted": 365,
+            "acceptance_rate": 0.3790238836967809
+          },
+          {
+            "level": 15,
+            "temperature": 0.8735695756370887,
+            "attempted": 1014,
+            "accepted": 420,
+            "acceptance_rate": 0.41420118343195267
+          },
+          {
+            "level": 16,
+            "temperature": 0.6357130280024881,
+            "attempted": 987,
+            "accepted": 444,
+            "acceptance_rate": 0.44984802431610943
+          },
+          {
+            "level": 17,
+            "temperature": 0.46262033985943474,
+            "attempted": 1005,
+            "accepted": 440,
+            "acceptance_rate": 0.43781094527363185
+          },
+          {
+            "level": 18,
+            "temperature": 0.3366575316603725,
+            "attempted": 1003,
+            "accepted": 390,
+            "acceptance_rate": 0.38883349950149554
+          },
+          {
+            "level": 19,
+            "temperature": 0.2449920244710643,
+            "attempted": 999,
+            "accepted": 416,
+            "acceptance_rate": 0.4164164164164164
+          },
+          {
+            "level": 20,
+            "temperature": 0.178285308985694,
+            "attempted": 980,
+            "accepted": 421,
+            "acceptance_rate": 0.42959183673469387
+          },
+          {
+            "level": 21,
+            "temperature": 0.12974157615436394,
+            "attempted": 989,
+            "accepted": 370,
+            "acceptance_rate": 0.3741152679474216
+          },
+          {
+            "level": 22,
+            "temperature": 0.09441538777807723,
+            "attempted": 999,
+            "accepted": 386,
+            "acceptance_rate": 0.3863863863863864
+          },
+          {
+            "level": 23,
+            "temperature": 0.06870785536533547,
+            "attempted": 1012,
+            "accepted": 421,
+            "acceptance_rate": 0.4160079051383399
+          },
+          {
+            "level": 24,
+            "temperature": 0.05,
+            "attempted": 994,
+            "accepted": 425,
+            "acceptance_rate": 0.4275653923541248
+          }
+        ],
+        "minimum_temperature": 0.01,
+        "curve_interval": 200,
+        "windows_total": 1651,
+        "single_class_days": 1186,
+        "cost_initial": 4324.0,
+        "cost_best": 4035.0,
+        "cost_current_final": 4044.0,
+        "windows_initial": 1797,
+        "single_class_days_initial": 1259,
+        "w": 2.0,
+        "p": 3.0,
+        "tope_diario": 4,
+        "E_total": 4,
+        "U_total": 1186,
+        "maximum_classes_per_day": 5,
+        "counters": {
+          "movements_proposed": 23831,
+          "discarded_hard_conflict": 0,
+          "accepted_improvements": 1389,
+          "accepted_worse": 1364,
+          "accepted_equal": 10619,
+          "rejected_metropolis": 10459,
+          "best_updates": 38,
+          "moves_move": 19836,
+          "moves_interchange": 436,
+          "moves_reassign_room": 3559
+        },
+        "curve": [
+          {
+            "iteration": 0,
+            "temperature": 74.78369821452844,
+            "current_cost": 4324.0,
+            "best_cost": 4324.0,
+            "current_windows": 1797,
+            "best_windows": 1797
+          },
+          {
+            "iteration": 200,
+            "temperature": 74.78369821452844,
+            "current_cost": 4375.0,
+            "best_cost": 4297.0,
+            "current_windows": 1797,
+            "best_windows": 1746
+          },
+          {
+            "iteration": 600,
+            "temperature": 74.78369821452844,
+            "current_cost": 4341.0,
+            "best_cost": 4254.0,
+            "current_windows": 1797,
+            "best_windows": 1749
+          },
+          {
+            "iteration": 1000,
+            "temperature": 74.78369821452844,
+            "current_cost": 4269.0,
+            "best_cost": 4254.0,
+            "current_windows": 1797,
+            "best_windows": 1749
+          },
+          {
+            "iteration": 1200,
+            "temperature": 74.78369821452844,
+            "current_cost": 4304.0,
+            "best_cost": 4222.0,
+            "current_windows": 1797,
+            "best_windows": 1701
+          },
+          {
+            "iteration": 1400,
+            "temperature": 74.78369821452844,
+            "current_cost": 4294.0,
+            "best_cost": 4222.0,
+            "current_windows": 1797,
+            "best_windows": 1701
+          },
+          {
+            "iteration": 1800,
+            "temperature": 54.42150523901981,
+            "current_cost": 4320.0,
+            "best_cost": 4222.0,
+            "current_windows": 1797,
+            "best_windows": 1701
+          },
+          {
+            "iteration": 2400,
+            "temperature": 54.42150523901981,
+            "current_cost": 4235.0,
+            "best_cost": 4222.0,
+            "current_windows": 1797,
+            "best_windows": 1701
+          },
+          {
+            "iteration": 2800,
+            "temperature": 54.42150523901981,
+            "current_cost": 4190.0,
+            "best_cost": 4153.0,
+            "current_windows": 1797,
+            "best_windows": 1704
+          },
+          {
+            "iteration": 3000,
+            "temperature": 54.42150523901981,
+            "current_cost": 4215.0,
+            "best_cost": 4153.0,
+            "current_windows": 1797,
+            "best_windows": 1704
+          },
+          {
+            "iteration": 3200,
+            "temperature": 39.60355402569918,
+            "current_cost": 4225.0,
+            "best_cost": 4153.0,
+            "current_windows": 1797,
+            "best_windows": 1704
+          },
+          {
+            "iteration": 3600,
+            "temperature": 39.60355402569918,
+            "current_cost": 4235.0,
+            "best_cost": 4153.0,
+            "current_windows": 1797,
+            "best_windows": 1704
+          },
+          {
+            "iteration": 3800,
+            "temperature": 39.60355402569918,
+            "current_cost": 4238.0,
+            "best_cost": 4153.0,
+            "current_windows": 1797,
+            "best_windows": 1704
+          },
+          {
+            "iteration": 4200,
+            "temperature": 39.60355402569918,
+            "current_cost": 4247.0,
+            "best_cost": 4153.0,
+            "current_windows": 1797,
+            "best_windows": 1704
+          },
+          {
+            "iteration": 4800,
+            "temperature": 28.82025193125149,
+            "current_cost": 4221.0,
+            "best_cost": 4153.0,
+            "current_windows": 1797,
+            "best_windows": 1704
+          },
+          {
+            "iteration": 5200,
+            "temperature": 28.82025193125149,
+            "current_cost": 4179.0,
+            "best_cost": 4144.0,
+            "current_windows": 1797,
+            "best_windows": 1648
+          },
+          {
+            "iteration": 5600,
+            "temperature": 28.82025193125149,
+            "current_cost": 4232.0,
+            "best_cost": 4144.0,
+            "current_windows": 1797,
+            "best_windows": 1648
+          },
+          {
+            "iteration": 5800,
+            "temperature": 28.82025193125149,
+            "current_cost": 4212.0,
+            "best_cost": 4144.0,
+            "current_windows": 1797,
+            "best_windows": 1648
+          },
+          {
+            "iteration": 6000,
+            "temperature": 28.82025193125149,
+            "current_cost": 4279.0,
+            "best_cost": 4144.0,
+            "current_windows": 1797,
+            "best_windows": 1648
+          },
+          {
+            "iteration": 6400,
+            "temperature": 20.97303996610545,
+            "current_cost": 4172.0,
+            "best_cost": 4141.0,
+            "current_windows": 1797,
+            "best_windows": 1633
+          },
+          {
+            "iteration": 6800,
+            "temperature": 20.97303996610545,
+            "current_cost": 4292.0,
+            "best_cost": 4128.0,
+            "current_windows": 1797,
+            "best_windows": 1664
+          },
+          {
+            "iteration": 7400,
+            "temperature": 20.97303996610545,
+            "current_cost": 4251.0,
+            "best_cost": 4128.0,
+            "current_windows": 1797,
+            "best_windows": 1664
+          },
+          {
+            "iteration": 7800,
+            "temperature": 15.262476069575275,
+            "current_cost": 4208.0,
+            "best_cost": 4128.0,
+            "current_windows": 1797,
+            "best_windows": 1664
+          },
+          {
+            "iteration": 8400,
+            "temperature": 15.262476069575275,
+            "current_cost": 4160.0,
+            "best_cost": 4128.0,
+            "current_windows": 1797,
+            "best_windows": 1664
+          },
+          {
+            "iteration": 8800,
+            "temperature": 15.262476069575275,
+            "current_cost": 4193.0,
+            "best_cost": 4117.0,
+            "current_windows": 1797,
+            "best_windows": 1663
+          },
+          {
+            "iteration": 9200,
+            "temperature": 11.10679120198205,
+            "current_cost": 4133.0,
+            "best_cost": 4113.0,
+            "current_windows": 1797,
+            "best_windows": 1671
+          },
+          {
+            "iteration": 9400,
+            "temperature": 11.10679120198205,
+            "current_cost": 4110.0,
+            "best_cost": 4097.0,
+            "current_windows": 1797,
+            "best_windows": 1643
+          },
+          {
+            "iteration": 9600,
+            "temperature": 11.10679120198205,
+            "current_cost": 4122.0,
+            "best_cost": 4084.0,
+            "current_windows": 1797,
+            "best_windows": 1705
+          },
+          {
+            "iteration": 9800,
+            "temperature": 11.10679120198205,
+            "current_cost": 4127.0,
+            "best_cost": 4084.0,
+            "current_windows": 1797,
+            "best_windows": 1705
+          },
+          {
+            "iteration": 10200,
+            "temperature": 11.10679120198205,
+            "current_cost": 4145.0,
+            "best_cost": 4084.0,
+            "current_windows": 1797,
+            "best_windows": 1705
+          },
+          {
+            "iteration": 10400,
+            "temperature": 11.10679120198205,
+            "current_cost": 4088.0,
+            "best_cost": 4084.0,
+            "current_windows": 1797,
+            "best_windows": 1705
+          },
+          {
+            "iteration": 10600,
+            "temperature": 8.082621079441848,
+            "current_cost": 4112.0,
+            "best_cost": 4084.0,
+            "current_windows": 1797,
+            "best_windows": 1705
+          },
+          {
+            "iteration": 10800,
+            "temperature": 8.082621079441848,
+            "current_cost": 4123.0,
+            "best_cost": 4084.0,
+            "current_windows": 1797,
+            "best_windows": 1705
+          },
+          {
+            "iteration": 11200,
+            "temperature": 8.082621079441848,
+            "current_cost": 4081.0,
+            "best_cost": 4049.0,
+            "current_windows": 1797,
+            "best_windows": 1671
+          },
+          {
+            "iteration": 11400,
+            "temperature": 8.082621079441848,
+            "current_cost": 4071.0,
+            "best_cost": 4049.0,
+            "current_windows": 1797,
+            "best_windows": 1671
+          },
+          {
+            "iteration": 12200,
+            "temperature": 5.881875541351631,
+            "current_cost": 4081.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 12400,
+            "temperature": 5.881875541351631,
+            "current_cost": 4082.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 12600,
+            "temperature": 5.881875541351631,
+            "current_cost": 4064.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 12800,
+            "temperature": 5.881875541351631,
+            "current_cost": 4061.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 13400,
+            "temperature": 5.881875541351631,
+            "current_cost": 4075.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 14000,
+            "temperature": 4.280351577033181,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 14400,
+            "temperature": 4.280351577033181,
+            "current_cost": 4055.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 14600,
+            "temperature": 4.280351577033181,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 14800,
+            "temperature": 4.280351577033181,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 15000,
+            "temperature": 4.280351577033181,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 15200,
+            "temperature": 3.114892434259201,
+            "current_cost": 4066.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 15400,
+            "temperature": 3.114892434259201,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 16000,
+            "temperature": 3.114892434259201,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 16200,
+            "temperature": 3.114892434259201,
+            "current_cost": 4054.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 16600,
+            "temperature": 2.266765872473096,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 17200,
+            "temperature": 2.266765872473096,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 17400,
+            "temperature": 2.266765872473096,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 18000,
+            "temperature": 2.266765872473096,
+            "current_cost": 4058.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 18200,
+            "temperature": 1.6495682046981228,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 18400,
+            "temperature": 1.6495682046981228,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 18600,
+            "temperature": 1.6495682046981228,
+            "current_cost": 4049.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 18800,
+            "temperature": 1.6495682046981228,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 19000,
+            "temperature": 1.6495682046981228,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 19600,
+            "temperature": 1.2004218410886123,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 19800,
+            "temperature": 1.2004218410886123,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 20600,
+            "temperature": 1.2004218410886123,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 21600,
+            "temperature": 0.8735695756370887,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 21800,
+            "temperature": 0.8735695756370887,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 22000,
+            "temperature": 0.8735695756370887,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 22200,
+            "temperature": 0.8735695756370887,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 22800,
+            "temperature": 0.6357130280024881,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 23600,
+            "temperature": 0.6357130280024881,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 24000,
+            "temperature": 0.6357130280024881,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 24400,
+            "temperature": 0.46262033985943474,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 24600,
+            "temperature": 0.46262033985943474,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 25000,
+            "temperature": 0.46262033985943474,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 25200,
+            "temperature": 0.46262033985943474,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 25400,
+            "temperature": 0.46262033985943474,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 25600,
+            "temperature": 0.3366575316603725,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 25800,
+            "temperature": 0.3366575316603725,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 26000,
+            "temperature": 0.3366575316603725,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 26400,
+            "temperature": 0.3366575316603725,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 27000,
+            "temperature": 0.3366575316603725,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 27200,
+            "temperature": 0.2449920244710643,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 27400,
+            "temperature": 0.2449920244710643,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 28000,
+            "temperature": 0.2449920244710643,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 28600,
+            "temperature": 0.178285308985694,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 28800,
+            "temperature": 0.178285308985694,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 29000,
+            "temperature": 0.178285308985694,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 30400,
+            "temperature": 0.12974157615436394,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 30800,
+            "temperature": 0.12974157615436394,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 31200,
+            "temperature": 0.12974157615436394,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 31400,
+            "temperature": 0.12974157615436394,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 31600,
+            "temperature": 0.09441538777807723,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 31800,
+            "temperature": 0.09441538777807723,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 32200,
+            "temperature": 0.09441538777807723,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 32400,
+            "temperature": 0.09441538777807723,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 32600,
+            "temperature": 0.09441538777807723,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 33000,
+            "temperature": 0.09441538777807723,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 33400,
+            "temperature": 0.06870785536533547,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 33600,
+            "temperature": 0.06870785536533547,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 33800,
+            "temperature": 0.06870785536533547,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 34400,
+            "temperature": 0.06870785536533547,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 34800,
+            "temperature": 0.05,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 35200,
+            "temperature": 0.05,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 35400,
+            "temperature": 0.05,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 35600,
+            "temperature": 0.05,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 35800,
+            "temperature": 0.05,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          },
+          {
+            "iteration": 36000,
+            "temperature": 0.05,
+            "current_cost": 4044.0,
+            "best_cost": 4035.0,
+            "current_windows": 1797,
+            "best_windows": 1651
+          }
+        ],
+        "audit_every": 0,
+        "max_cost_discrepancy": 0.0
+      },
+      "runtime": {
+        "seconds_elapsed": 1200.5305633539992,
+        "iterations_per_second": 29.986741778088923,
+        "pid": null,
+        "priority_applied": "process_pool",
+        "stopped_by": null
+      }
+    }
+  }
+}

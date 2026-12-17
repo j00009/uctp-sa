@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "uctp-sa",
+  "created_at": "1970-01-01T00:00:00Z",
+  "comparison_version": "1.0",
+  "baseline": {
+    "hard_conflicts": 0,
+    "windows_total": 722,
+    "daily_average_per_student": 0.48133333333333334,
+    "U": 533,
+    "E": 1,
+    "maximum_classes_per_day": 5
+  },
+  "optimized": {
+    "hard_conflicts": 0,
+    "windows_total": 486,
+    "daily_average_per_student": 0.324,
+    "U": 388,
+    "E": 0,
+    "maximum_classes_per_day": 4
+  },
+  "comparison": {
+    "V": 722,
+    "V_optimized": 486,
+    "U": 533,
+    "U_optimized": 388,
+    "E": 1,
+    "E_optimized": 0,
+    "promedio_diario": 0.48133333333333334,
+    "reduccion_absoluta": 236,
+    "porcentaje_reduccion": 32.686980609418285,
+    "absolute_reduction": 236,
+    "percentage_reduction": 32.686980609418285,
+    "goal_at_least_10_percent": true,
+    "veredicto_10_por_ciento": true,
+    "all_solutions_feasible": true,
+    "students": 300,
+    "students_improved": 139,
+    "students_worsened": 68,
+    "students_equal": 93,
+    "estudiantes": {
+      "ventanas": {
+        "mejoran": 139,
+        "empeoran": 68,
+        "iguales": 93,
+        "delta_promedio": -0.7866666666666666,
+        "mediana": 0.0,
+        "histograma": {
+          "-8": 1,
+          "-7": 4,
+          "-6": 6,
+          "-5": 6,
+          "-4": 11,
+          "-3": 33,
+          "-2": 34,
+          "-1": 44,
+          "0": 93,
+          "1": 33,
+          "2": 21,
+          "3": 10,
+          "4": 4
+        }
+      },
+      "costo_individual": {
+        "mejoran": 170,
+        "empeoran": 53,
+        "iguales": 77,
+        "delta_promedio": -1.7633333333333334,
+        "mediana": -1.0,
+        "histograma": {
+          "-12": 1,
+          "-11": 1,
+          "-9": 2,
+          "-8": 5,
+          "-7": 12,
+          "-6": 20,
+          "-5": 23,
+          "-4": 19,
+          "-3": 34,
+          "-2": 24,
+          "-1": 29,
+          "0": 77,
+          "1": 17,
+          "2": 16,
+          "3": 11,
+          "4": 5,
+          "5": 1,
+          "6": 2,
+          "7": 1
+        }
+      },
+      "10_mas_perjudicados": [
+        {
+          "id": "EST0105",
+          "ventanas_antes": 1,
+          "ventanas_despues": 4,
+          "costo_antes": 1.0,
+          "costo_despues": 8.0,
+          "delta_costo": 7.0
+        },
+        {
+          "id": "EST0066",
+          "ventanas_antes": 3,
+          "ventanas_despues": 7,
+          "costo_antes": 5.0,
+          "costo_despues": 11.0,
+          "delta_costo": 6.0
+        },
+        {
+          "id": "EST0139",
+          "ventanas_antes": 2,
+          "ventanas_despues": 4,
+          "costo_antes": 2.0,
+          "costo_despues": 8.0,
+          "delta_costo": 6.0
+        },
+        {
+          "id": "EST0194",
+          "ventanas_antes": 3,
+          "ventanas_despues": 4,
+          "costo_antes": 3.0,
+          "costo_despues": 8.0,
+          "delta_costo": 5.0
+        },
+        {
+          "id": "EST0012",
+          "ventanas_antes": 0,
+          "ventanas_despues": 0,
+          "costo_antes": 4.0,
+          "costo_despues": 8.0,
+          "delta_costo": 4.0
+        },
+        {
+          "id": "EST0016",
+          "ventanas_antes": 0,
+          "ventanas_despues": 0,
+          "costo_antes": 4.0,
+          "costo_despues": 8.0,
+          "delta_costo": 4.0
+        },
+        {
+          "id": "EST0059",
+          "ventanas_antes": 0,
+          "ventanas_despues": 0,
+          "costo_antes": 4.0,
+          "costo_despues": 8.0,
+          "delta_costo": 4.0
+        },
+        {
+          "id": "EST0086",
+          "ventanas_antes": 2,
+          "ventanas_despues": 6,
+          "costo_antes": 4.0,
+          "costo_despues": 8.0,
+          "delta_costo": 4.0
+        },
+        {
+          "id": "EST0098",
+          "ventanas_antes": 0,
+          "ventanas_despues": 0,
+          "costo_antes": 4.0,
+          "costo_despues": 8.0,
+          "delta_costo": 4.0
+        },
+        {
+          "id": "EST0048",
+          "ventanas_antes": 5,
+          "ventanas_despues": 6,
+          "costo_antes": 7.0,
+          "costo_despues": 10.0,
+          "delta_costo": 3.0
+        }
+      ],
+      "mejoran": 139,
+      "empeoran": 68,
+      "iguales": 93
+    },
+    "parametros": {
+      "w": 2.0,
+      "p": 3.0,
+      "tope_diario": 4
+    },
+    "improvement_with_daily_overload": false,
+    "warning": null
+  }
+}
