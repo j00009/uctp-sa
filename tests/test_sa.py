@@ -424,3 +424,52 @@ def test_derived_alpha_and_acceptance_calibration():
     result = calibrate_initial_temperature_acceptance(instance, assignments, seed=2027, target_acceptance=0.25, samples=500)
     assert result["t0"] > 0
     assert abs(result["measured_acceptance"] - 0.25) <= 0.05
+
+
+def test_incremental_cost_components_match_full_after_5000_moves_in_low_and_medium():
+    from random import Random
+
+    for profile, sections, students, teachers, rooms in (
+        ("low", 30, 300, 15, 10),
+        ("medium", 75, 750, 35, 20),
+    ):
+        config = GeneratorConfig(
+            sections=sections,
+            students=students,
+            teachers=teachers,
+            rooms=rooms,
+            sessions_per_section=2,
+            seed=2027,
+            days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+            time_blocks=[
+                {"id": "B1", "start": "08:30", "end": "10:00"},
+                {"id": "B2", "start": "10:10", "end": "11:40"},
+                {"id": "B3", "start": "11:50", "end": "13:20"},
+                {"id": "B4", "start": "14:30", "end": "16:00"},
+                {"id": "B5", "start": "16:10", "end": "17:40"},
+                {"id": "B6", "start": "17:50", "end": "19:20"},
+            ],
+        ).normalized()
+        instance, witness = generate_instance(config)
+        assignments = {a["session_id"]: dict(a) for a in witness["assignments"]}
+        rng = Random(2027)
+
+        for step in range(5000):
+            neighborhood = FeasibleMoves(instance, assignments, rng)
+            move = neighborhood.proposal(55, 35, 10)
+            if move is None:
+                continue
+
+            before = {sid: dict(a) for sid, a in assignments.items()}
+            neighborhood.apply(move)
+            after = {sid: dict(a) for sid, a in assignments.items()}
+
+            incremental_cost, incremental_v, incremental_u, incremental_e = incremental_window_cost(
+                instance, before, after, move, w=2.0, p=3.0, tope_diario=4
+            )
+            full = _cost_details(instance, after, w=2.0, p=3.0, tope_diario=4)
+
+            assert incremental_v == int(full["windows"]), (profile, step, "V")
+            assert incremental_u == int(full["U"]), (profile, step, "U")
+            assert incremental_e == int(full["E"]), (profile, step, "E")
+            assert incremental_cost == float(full["cost"]), (profile, step, "C")
