@@ -1,0 +1,20 @@
+{
+  "base_windows": 722,
+  "puntos": {
+    "9000": {
+      "iteration": 8800,
+      "best_windows": 467,
+      "reduccion_porcentaje": 35.3185595567867
+    },
+    "18000": {
+      "iteration": 18000,
+      "best_windows": 403,
+      "reduccion_porcentaje": 44.18282548476454
+    },
+    "36000": {
+      "iteration": 36000,
+      "best_windows": 409,
+      "reduccion_porcentaje": 43.35180055401662
+    }
+  }
+}
