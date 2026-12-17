@@ -5,7 +5,9 @@ from uctp_sa.moves import FeasibleMoves
 from uctp_sa.sa import (
     _windows,
     calculate_alpha,
+    calculate_derived_alpha,
     calibrate_initial_temperature,
+    calibrate_initial_temperature_acceptance,
     incremental_window_cost,
     _cost_details,
     simulated_annealing_move,
@@ -405,3 +407,20 @@ def test_move_session_ids_are_sorted():
         move = getattr(neighborhood, move_name)()
         if move is not None:
             neighborhood.undo(move)
+
+
+def test_derived_alpha_and_acceptance_calibration():
+    alpha = calculate_derived_alpha(100.0, 0.05, 600, 2400)
+    assert 0.0 < alpha < 1.0
+    config = GeneratorConfig(
+        sections=6, students=20, teachers=3, rooms=4,
+        sessions_per_section=2, seed=77,
+        days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+        time_blocks=[{"id": "A", "start": "08:00", "end": "09:30"}, {"id": "B", "start": "09:45", "end": "11:15"}],
+    ).normalized()
+    instance, witness = generate_instance(config)
+    baseline = build_greedy_baseline(instance, seed=2027)
+    assignments = {a["session_id"]: dict(a) for a in baseline["assignments"]}
+    result = calibrate_initial_temperature_acceptance(instance, assignments, seed=2027, target_acceptance=0.25, samples=500)
+    assert result["t0"] > 0
+    assert abs(result["measured_acceptance"] - 0.25) <= 0.05

@@ -160,6 +160,59 @@ def calculate_alpha(t0: float, t_final: float, levels: int) -> float:
     return (t_final / t0) ** (1.0 / (levels - 1))
 
 
+def calculate_derived_alpha(t0: float, t_final: float, iterations_per_session: int, level_length: int) -> float:
+    if t0 <= 0 or t_final <= 0:
+        raise ValueError("T0 y T_final deben ser mayores que cero")
+    if iterations_per_session < 1 or level_length < 1:
+        raise ValueError("N y L deben ser positivos")
+    return (t_final / t0) ** (float(level_length) / float(iterations_per_session))
+
+
+def calibrate_initial_temperature_acceptance(
+    instance: dict[str, Any],
+    assignments: dict[str, dict[str, str]],
+    seed: int,
+    target_acceptance: float,
+    samples: int = 2000,
+    w: float = 2.0,
+    p: float = 3.0,
+    tope_diario: int = 4,
+) -> dict[str, Any]:
+    if not 0.20 <= target_acceptance <= 0.30:
+        raise ValueError("target_acceptance debe estar entre 0.20 y 0.30")
+    if samples < 1:
+        raise ValueError("samples debe ser al menos 1")
+
+    rng = Random(seed ^ 0x5F3759)
+    deltas: list[float] = []
+    current = {sid: dict(a) for sid, a in assignments.items()}
+    for _ in range(samples):
+        neighborhood = FeasibleMoves(instance, current, rng)
+        move = neighborhood.proposal(55, 35, 10)
+        if move is None:
+            continue
+        before = {sid: dict(a) for sid, a in current.items()}
+        neighborhood.apply(move)
+        if _assignment_conflicts(instance, current) == 0:
+            delta = _cost(instance, current, w, p, tope_diario)[0] - _cost(instance, before, w, p, tope_diario)[0]
+            if delta > 0:
+                deltas.append(delta)
+        neighborhood.undo(move)
+    if not deltas:
+        return {"t0": 1.0, "target_acceptance": target_acceptance, "measured_acceptance": 1.0, "positive_delta_count": 0}
+    lo, hi = 1e-9, 1e9
+    for _ in range(60):
+        mid = (lo + hi) / 2.0
+        measured = sum(math.exp(-delta / mid) for delta in deltas) / len(deltas)
+        if measured > target_acceptance:
+            hi = mid
+        else:
+            lo = mid
+    t0 = (lo + hi) / 2.0
+    measured = sum(math.exp(-delta / t0) for delta in deltas) / len(deltas)
+    return {"t0": t0, "target_acceptance": target_acceptance, "measured_acceptance": measured, "positive_delta_count": len(deltas)}
+
+
 def simulated_annealing_move(
     instance: dict[str, Any],
     initial_solution: dict[str, Any],
@@ -185,6 +238,9 @@ def simulated_annealing_move(
     cancel_check: Any | None = None,
     progress_callback: Any | None = None,
     progress_every: int = 500,
+    iterations_per_session: int | None = None,
+    level_length_sessions: int | None = None,
+    acceptance_target: float | None = None,
 ) -> dict[str, Any]:
     """Optimize a schedule with feasible moves.
 
@@ -251,11 +307,28 @@ def simulated_annealing_move(
     cancelled = False
 
     calibration = None
-    if calibrate_t0:
+    if acceptance_target is not None:
+        calibrate_t0 = True
+        calibration = calibrate_initial_temperature_acceptance(
+            instance, assignments, seed=seed, target_acceptance=acceptance_target,
+            samples=calibration_samples, w=w, p=p, tope_diario=tope_diario,
+        )
+        temperature = calibration["t0"]
+    elif calibrate_t0:
         calibration = calibrate_initial_temperature(
             instance, assignments, seed=seed, w=w, p=p, tope_diario=tope_diario, samples=calibration_samples
         )
         temperature = calibration["t0"]
+
+    if iterations_per_session is not None:
+        if iterations_per_session < 1:
+            raise SAError("iterations_per_session debe ser al menos 1")
+        max_iterations = iterations_per_session * len(instance["sessions"])
+
+    if level_length_sessions is not None:
+        if level_length_sessions < 1:
+            raise SAError("level_length_sessions debe ser al menos 1")
+        iterations_per_level = level_length_sessions * len(instance["sessions"])
 
     if proportional_l_k is not None:
         if proportional_l_k < 1:
@@ -265,7 +338,14 @@ def simulated_annealing_move(
     if not 0.05 <= final_temperature <= 0.2:
         raise SAError("final_temperature debe estar entre 0.05 y 0.2")
     levels = max(2, (max_iterations + iterations_per_level - 1) // iterations_per_level)
-    alpha = calculate_alpha(temperature, final_temperature, levels)
+    if iterations_per_session is not None and level_length_sessions is not None:
+        alpha = calculate_derived_alpha(
+            temperature, final_temperature,
+            iterations_per_session * len(instance["sessions"]),
+            level_length_sessions * len(instance["sessions"]),
+        )
+    else:
+        alpha = calculate_alpha(temperature, final_temperature, levels)
 
     counters = {
         "movements_proposed": 0,
@@ -331,13 +411,10 @@ def simulated_annealing_move(
             counters["discarded_hard_conflict"] += 1
             moves.undo(move)
         else:
-            incremental_cost, candidate_windows, candidate_single, _ = incremental_window_cost(
+            incremental_cost, candidate_windows, candidate_single, incremental_e = incremental_window_cost(
                 instance, before_assignments, assignments, move, w, p, tope_diario
             )
-            details_after = _cost_details(instance, assignments, w, p, tope_diario)
-            candidate_windows = int(details_after["windows"])
-            candidate_single = int(details_after["U"])
-            candidate_cost = float(details_after["cost"])
+            candidate_cost = float(incremental_cost)
 
             level_attempted += 1
             delta = candidate_cost - current_cost
@@ -346,11 +423,8 @@ def simulated_annealing_move(
                 accept = rng.random() < math.exp(-delta / temperature)
 
             if accept:
-                synchronized = _cost_details(instance, assignments, w, p, tope_diario)
-                incremental_accumulated_cost = float(synchronized["cost"])
-                current_cost = incremental_accumulated_cost
-                candidate_windows = int(synchronized["windows"])
-                candidate_single = int(synchronized["U"])
+                incremental_accumulated_cost = candidate_cost
+                current_cost = candidate_cost
 
                 if delta < 0:
                     counters["accepted_improvements"] += 1
@@ -368,9 +442,6 @@ def simulated_annealing_move(
             else:
                 counters["rejected_metropolis"] += 1
                 moves.undo(move)
-                synchronized = _cost_details(instance, assignments, w, p, tope_diario)
-                incremental_accumulated_cost = float(synchronized["cost"])
-                current_cost = incremental_accumulated_cost
 
         iterations += 1
         if iterations % curve_interval == 0:
@@ -464,6 +535,7 @@ def simulated_annealing_move(
             "curve": curve,
             "audit_every": audit_every,
             "max_cost_discrepancy": max_cost_discrepancy,
+            "time_capped": (time.monotonic() - started >= maximum_seconds and iterations < max_iterations),
         },
     }
     return add_solution_identity(instance, solution)
