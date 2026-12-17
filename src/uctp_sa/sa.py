@@ -241,6 +241,8 @@ def simulated_annealing_move(
     iterations_per_session: int | None = None,
     level_length_sessions: int | None = None,
     acceptance_target: float | None = None,
+    allow_infeasible: bool = False,
+    hard_conflict_weight: float = 50.0,
 ) -> dict[str, Any]:
     """Optimize a schedule with feasible moves.
 
@@ -358,6 +360,9 @@ def simulated_annealing_move(
         "moves_move": 0,
         "moves_interchange": 0,
         "moves_reassign_room": 0,
+        "proposed_improvements": 0,
+        "proposed_equal": 0,
+        "proposed_worse": 0,
     }
     curve: list[dict[str, Any]] = [{
         "iteration": 0,
@@ -407,7 +412,7 @@ def simulated_annealing_move(
         moves.apply(move)
 
         candidate_hard = _assignment_conflicts(instance, assignments)
-        if candidate_hard > 0:
+        if candidate_hard > 0 and not allow_infeasible:
             counters["discarded_hard_conflict"] += 1
             moves.undo(move)
         else:
@@ -415,9 +420,21 @@ def simulated_annealing_move(
                 instance, before_assignments, assignments, move, w, p, tope_diario
             )
             candidate_cost = float(incremental_cost)
+            if allow_infeasible:
+                details_after = _cost_details(instance, assignments, w, p, tope_diario)
+                candidate_windows = int(details_after["windows"])
+                candidate_single = int(details_after["U"])
+                candidate_cost = float(details_after["windows"] + w * details_after["U"] + p * details_after["E"] + hard_conflict_weight * candidate_hard)
 
             level_attempted += 1
             delta = candidate_cost - current_cost
+            if delta < 0:
+                counters["proposed_improvements"] += 1
+            elif delta > 0:
+                counters["proposed_worse"] += 1
+            else:
+                counters["proposed_equal"] += 1
+
             accept = delta <= 0
             if not accept:
                 accept = rng.random() < math.exp(-delta / temperature)
@@ -432,7 +449,7 @@ def simulated_annealing_move(
                     counters["accepted_worse"] += 1
                 else:
                     counters["accepted_equal"] += 1
-                if candidate_cost < best_cost:
+                if candidate_hard == 0 and candidate_cost < best_cost:
                     best_cost = candidate_cost
                     best = {sid: dict(a) for sid, a in assignments.items()}
                     best_windows = candidate_windows

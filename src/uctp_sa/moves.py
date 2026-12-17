@@ -31,12 +31,58 @@ class FeasibleMoves:
         for enrollment in instance["enrollments"]:
             self.section_students.setdefault(enrollment["section_id"], []).append(enrollment["student_id"])
 
+        self._slot_count = len(self.days) * len(self.blocks)
+        self._day_index = {day: index for index, day in enumerate(self.days)}
+        self._block_index = {block: index for index, block in enumerate(self.blocks)}
+        self.student_masks: dict[str, int] = {student["id"]: 0 for student in instance["students"]}
+        self.teacher_masks: dict[str, int] = {teacher["id"]: 0 for teacher in instance["teachers"]}
+        self.room_masks: dict[str, int] = {room_id: 0 for room_id in self.rooms}
+        self._student_count_for_section: dict[str, set[str]] = {
+            section_id: set(student_ids)
+            for section_id, student_ids in self.section_students.items()
+        }
+        self._rebuild_masks()
+
+    def _slot_index(self, day: str, block_id: str) -> int:
+        return self._day_index[day] * len(self.blocks) + self._block_index[block_id]
+
+    def _rebuild_masks(self) -> None:
+        self.student_masks = {student["id"]: 0 for student in self.instance["students"]}
+        self.teacher_masks = {teacher["id"]: 0 for teacher in self.instance["teachers"]}
+        self.room_masks = {room_id: 0 for room_id in self.rooms}
+        for assignment in self.assignments.values():
+            self._add_assignment(assignment)
+
+    def _add_assignment(self, assignment: dict[str, str]) -> None:
+        bit = 1 << self._slot_index(assignment["day"], assignment["block_id"])
+        section = self.sections[assignment["section_id"]]
+        teacher_id = section["teacher_id"]
+        self.teacher_masks[teacher_id] = self.teacher_masks.get(teacher_id, 0) | bit
+        self.room_masks[assignment["room_id"]] = self.room_masks.get(assignment["room_id"], 0) | bit
+        for student_id in self.section_students[assignment["section_id"]]:
+            self.student_masks[student_id] = self.student_masks.get(student_id, 0) | bit
+
+    def _remove_assignment(self, assignment: dict[str, str]) -> None:
+        bit = 1 << self._slot_index(assignment["day"], assignment["block_id"])
+        section = self.sections[assignment["section_id"]]
+        teacher_id = section["teacher_id"]
+        self.teacher_masks[teacher_id] = self.teacher_masks.get(teacher_id, 0) & ~bit
+        self.room_masks[assignment["room_id"]] = self.room_masks.get(assignment["room_id"], 0) & ~bit
+        for student_id in self.section_students[assignment["section_id"]]:
+            self.student_masks[student_id] = self.student_masks.get(student_id, 0) & ~bit
+
     def apply(self, move: Move) -> None:
         for session_id, change in move.changes.items():
+            self._remove_assignment(change["old"])
+        for session_id, change in move.changes.items():
+            self._add_assignment(change["new"])
             self.assignments[session_id] = dict(change["new"])
 
     def undo(self, move: Move) -> None:
         for session_id, change in move.changes.items():
+            self._remove_assignment(change["new"])
+        for session_id, change in move.changes.items():
+            self._add_assignment(change["old"])
             self.assignments[session_id] = dict(change["old"])
 
     def _slot_masks(self) -> tuple[dict[tuple[str, str, str], str], dict[tuple[str, str, str], str], dict[str, dict[str, int]]]:
@@ -138,39 +184,28 @@ class FeasibleMoves:
                 if sid != session_id and a["section_id"] == section_id
             }
 
-            teacher_busy = {
-                (teacher_id, a["day"], a["block_id"])
-                for sid, a in self.assignments.items()
-                if sid != session_id
-                and self.sections[a["section_id"]]["teacher_id"] == teacher_id
-            }
-            room_busy = {
-                (a["room_id"], a["day"], a["block_id"])
-                for sid, a in self.assignments.items()
-                if sid != session_id
-            }
-            student_busy = {
-                (student_id, a["day"], a["block_id"])
-                for sid, a in self.assignments.items()
-                if sid != session_id
-                for student_id in self.section_students[a["section_id"]]
-            }
+            own_bit = 1 << self._slot_index(old["day"], old["block_id"])
+            teacher_busy_mask = self.teacher_masks[teacher_id] & ~own_bit
+            student_busy_mask = 0
+            for student_id in students:
+                student_busy_mask |= self.student_masks[student_id] & ~own_bit
 
             destinations: list[tuple[str, str, str]] = []
             for day in self.days:
                 if day in sibling_days:
                     continue
                 for block_id in self.blocks:
+                    bit = 1 << self._slot_index(day, block_id)
                     if (teacher_id, day, block_id) not in self.availability:
                         continue
-                    if (teacher_id, day, block_id) in teacher_busy:
+                    if teacher_busy_mask & bit:
                         continue
-                    if any((student_id, day, block_id) in student_busy for student_id in students):
+                    if student_busy_mask & bit:
                         continue
                     for room_id, room in sorted(self.rooms.items(), key=lambda item: (item[1]["capacity"], item[0])):
                         if room["capacity"] < max(len(students), section["capacity"]):
                             continue
-                        if (room_id, day, block_id) in room_busy:
+                        if self.room_masks[room_id] & bit:
                             continue
                         destinations.append((day, block_id, room_id))
                         break

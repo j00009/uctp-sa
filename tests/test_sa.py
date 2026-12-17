@@ -473,3 +473,20 @@ def test_incremental_cost_components_match_full_after_5000_moves_in_low_and_medi
             assert incremental_u == int(full["U"]), (profile, step, "U")
             assert incremental_e == int(full["E"]), (profile, step, "E")
             assert incremental_cost == float(full["cost"]), (profile, step, "C")
+
+
+def test_allow_infeasible_returns_only_feasible_best_solution():
+    config = GeneratorConfig(
+        sections=6, students=20, teachers=3, rooms=4,
+        sessions_per_section=2, seed=42,
+        days=["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"],
+        time_blocks=[{"id": "A", "start": "08:00", "end": "09:30"}, {"id": "B", "start": "09:45", "end": "11:15"}],
+    ).normalized()
+    instance, witness = generate_instance(config)
+    optimized = simulated_annealing_move(
+        instance, witness, seed=2027, temperature=100.0,
+        max_iterations=500, maximum_seconds=30.0,
+        allow_infeasible=True, hard_conflict_weight=50.0,
+    )
+    report = verify_solution(instance, optimized)
+    assert report["hard_conflicts"] == 0

@@ -1,0 +1,19 @@
+{
+  "profile": "high",
+  "seed": 2027,
+  "iterations": 2000,
+  "seconds": 89.99043781900036,
+  "iterations_per_second": 22.224583505445786,
+  "baseline_windows": 3115,
+  "windows": 3006,
+  "reduction_percent": 3.4991974317817016,
+  "hard_conflicts": 0,
+  "discrepancy": 0.0,
+  "time_capped": false,
+  "calibration": {
+    "t0": 6.634206273445458,
+    "target_acceptance": 0.25,
+    "measured_acceptance": 0.250000000006566,
+    "positive_delta_count": 19
+  }
+}
