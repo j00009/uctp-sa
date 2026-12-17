@@ -1,0 +1,262 @@
+{
+  "profile": "high",
+  "seeds": [
+    2027
+  ],
+  "iterations": 500,
+  "official_baseline_explanation": "La línea base depende de la semilla, los parámetros del generador y la versión del código; estas corridas usan una única construcción determinista por semilla y el valor oficial es baseline_windows.",
+  "official_baseline_values": [
+    3115
+  ],
+  "rows": [
+    {
+      "seed": 2027,
+      "baseline_windows": 3115,
+      "configurations": {
+        "a_original": {
+          "windows": 3078,
+          "reduction_percent": 1.187800963081862,
+          "hard_conflicts": 0,
+          "E": 3,
+          "U": 2121,
+          "maximum_classes_per_day": 5,
+          "histogram": {
+            "0": 1608,
+            "1": 2121,
+            "2": 1699,
+            "3": 500,
+            "4": 69,
+            "5+": 3
+          },
+          "discrepancy": false,
+          "metadata": {
+            "seed": 2027,
+            "iterations": 500,
+            "max_iterations": 500,
+            "maximum_seconds": 3600.0,
+            "initial_temperature": 0.05,
+            "initial_temperature_original": 100.0,
+            "temperature_final_target": 0.05,
+            "temperature_final": 0.05,
+            "alpha": 0.022360679774997897,
+            "iterations_per_level": 200,
+            "calibration": null,
+            "level_acceptance": [
+              {
+                "level": 1,
+                "temperature": 100.0,
+                "attempted": 139,
+                "accepted": 139,
+                "acceptance_rate": 1.0
+              },
+              {
+                "level": 2,
+                "temperature": 2.23606797749979,
+                "attempted": 139,
+                "accepted": 137,
+                "acceptance_rate": 0.9856115107913669
+              }
+            ],
+            "minimum_temperature": 0.01,
+            "curve_interval": 200,
+            "windows_total": 3078,
+            "single_class_days": 2121,
+            "cost_initial": 7370.0,
+            "cost_best": 7329.0,
+            "cost_current_final": 7329.0,
+            "windows_initial": 3115,
+            "single_class_days_initial": 2123,
+            "w": 2.0,
+            "p": 3.0,
+            "tope_diario": 4,
+            "E_total": 3,
+            "U_total": 2121,
+            "maximum_classes_per_day": 5,
+            "counters": {
+              "movements_proposed": 344,
+              "discarded_hard_conflict": 0,
+              "accepted_improvements": 7,
+              "accepted_worse": 3,
+              "accepted_equal": 332,
+              "rejected_metropolis": 2,
+              "best_updates": 5,
+              "moves_move": 282,
+              "moves_interchange": 4,
+              "moves_reassign_room": 58
+            },
+            "curve": [
+              {
+                "iteration": 0,
+                "temperature": 100.0,
+                "current_cost": 7370.0,
+                "best_cost": 7370.0,
+                "current_windows": 3115,
+                "best_windows": 3115
+              },
+              {
+                "iteration": 400,
+                "temperature": 2.23606797749979,
+                "current_cost": 7356.0,
+                "best_cost": 7356.0,
+                "current_windows": 3115,
+                "best_windows": 3101
+              },
+              {
+                "iteration": 500,
+                "temperature": 0.05,
+                "current_cost": 7329.0,
+                "best_cost": 7329.0,
+                "current_windows": 3115,
+                "best_windows": 3078
+              }
+            ],
+            "audit_every": 0,
+            "max_cost_discrepancy": 0.0,
+            "time_capped": false
+          },
+          "runtime": {
+            "seconds_elapsed": 11.340808217999438,
+            "iterations_per_second": 44.08856850311872,
+            "pid": null,
+            "priority_applied": "process_pool",
+            "stopped_by": null
+          }
+        },
+        "d_calibrated_l10": {
+          "windows": 3088,
+          "reduction_percent": 0.8667736757624398,
+          "hard_conflicts": 0,
+          "E": 3,
+          "U": 2108,
+          "maximum_classes_per_day": 5,
+          "histogram": {
+            "0": 1616,
+            "1": 2108,
+            "2": 1703,
+            "3": 499,
+            "4": 71,
+            "5+": 3
+          },
+          "discrepancy": false,
+          "metadata": {
+            "seed": 2027,
+            "iterations": 500,
+            "max_iterations": 500,
+            "maximum_seconds": 3600.0,
+            "initial_temperature": 42.12534910661078,
+            "initial_temperature_original": 100.0,
+            "temperature_final_target": 0.05,
+            "temperature_final": 42.12534910661078,
+            "alpha": 0.001186933783586222,
+            "iterations_per_level": 2400,
+            "calibration": {
+              "t0": 42.12534910661078,
+              "positive_delta_average": 9.4,
+              "initial_acceptance_estimate": 0.8191193524237452,
+              "positive_delta_count": 5
+            },
+            "level_acceptance": [],
+            "minimum_temperature": 0.01,
+            "curve_interval": 200,
+            "windows_total": 3088,
+            "single_class_days": 2108,
+            "cost_initial": 7370.0,
+            "cost_best": 7313.0,
+            "cost_current_final": 7313.0,
+            "windows_initial": 3115,
+            "single_class_days_initial": 2123,
+            "w": 2.0,
+            "p": 3.0,
+            "tope_diario": 4,
+            "E_total": 3,
+            "U_total": 2108,
+            "maximum_classes_per_day": 5,
+            "counters": {
+              "movements_proposed": 344,
+              "discarded_hard_conflict": 0,
+              "accepted_improvements": 9,
+              "accepted_worse": 4,
+              "accepted_equal": 330,
+              "rejected_metropolis": 1,
+              "best_updates": 8,
+              "moves_move": 282,
+              "moves_interchange": 4,
+              "moves_reassign_room": 58
+            },
+            "curve": [
+              {
+                "iteration": 0,
+                "temperature": 42.12534910661078,
+                "current_cost": 7370.0,
+                "best_cost": 7370.0,
+                "current_windows": 3115,
+                "best_windows": 3115
+              },
+              {
+                "iteration": 400,
+                "temperature": 42.12534910661078,
+                "current_cost": 7345.0,
+                "best_cost": 7345.0,
+                "current_windows": 3115,
+                "best_windows": 3112
+              },
+              {
+                "iteration": 500,
+                "temperature": 42.12534910661078,
+                "current_cost": 7313.0,
+                "best_cost": 7313.0,
+                "current_windows": 3115,
+                "best_windows": 3088
+              }
+            ],
+            "audit_every": 0,
+            "max_cost_discrepancy": 0.0,
+            "time_capped": false
+          },
+          "runtime": {
+            "seconds_elapsed": 29.04956191800011,
+            "iterations_per_second": 17.21196351984168,
+            "pid": null,
+            "priority_applied": "process_pool",
+            "stopped_by": null
+          }
+        }
+      }
+    }
+  ],
+  "statistics": {
+    "a_original": {
+      "average": 1.187800963081862,
+      "minimum": 1.187800963081862,
+      "maximum": 1.187800963081862
+    },
+    "d_calibrated_l10": {
+      "average": 0.8667736757624398,
+      "minimum": 0.8667736757624398,
+      "maximum": 0.8667736757624398
+    }
+  },
+  "best_configuration": "a_original",
+  "verdict_10_percent": false,
+  "seeds_below_10_percent": {
+    "a_original": [
+      2027
+    ],
+    "d_calibrated_l10": [
+      2027
+    ]
+  },
+  "diagnosis": {
+    "average_acceptance": 0.9941860465116279,
+    "average_best_updates": 5.0,
+    "overlap_enrollments_per_student": 3.0458333333333334,
+    "warning_high_overlap": false
+  },
+  "wilcoxon": {
+    "baseline_vs_best": null,
+    "a_vs_d": null
+  },
+  "run_directory": "output/experiments/det1-configs-20261217-030839",
+  "complete": true,
+  "workers": 1
+}

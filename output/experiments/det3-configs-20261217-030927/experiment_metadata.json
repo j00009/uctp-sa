@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "det3-configs-20261217-030927",
+  "display_name": "det3-configs-20261217-030927",
+  "profile": "high",
+  "seeds": [
+    2027
+  ],
+  "iterations": 500,
+  "initialization": "baseline",
+  "configurations": [
+    "a",
+    "d"
+  ],
+  "workers": 2,
+  "status": "completed",
+  "created_at": "2026-12-17T06:09:27.344113Z",
+  "duration": 36.212,
+  "project_version": "0.1.0",
+  "git_commit": "d47f27752100fd5d49cb91d3b568e8149803d6e4",
+  "completed_at": "2026-12-17T06:10:03.556042Z"
+}

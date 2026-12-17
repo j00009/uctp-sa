@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "uctp-sa",
+  "created_at": "1970-01-01T00:00:00Z",
+  "git_commit": "729a2085a90e551c673d6359a2b815c8014b6277",
+  "git_dirty": true,
+  "package_version": "0.1.0",
+  "python_version": "3.12.3",
+  "effective_parameters": {
+    "seed": 101,
+    "iterations": 36000,
+    "maximum_seconds": 180.0,
+    "temperature": 100.0,
+    "final_temperature": 0.05,
+    "w": 2.0,
+    "p": 3.0,
+    "tope_diario": 4,
+    "curve_interval": 200,
+    "move_move": 55,
+    "move_interchange": 35,
+    "move_room": 10,
+    "audit_every": 0
+  },
+  "seed": 101,
+  "instance_sha256": "a7d2d13e77c8b3e73bd74958228e8ddc6e696cdcac580c34b3ee062441021738"
+}

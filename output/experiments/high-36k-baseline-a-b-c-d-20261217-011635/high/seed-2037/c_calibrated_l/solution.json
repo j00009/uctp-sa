@@ -1,0 +1,2811 @@
+{
+  "solution_version": "1.0",
+  "assignments": [
+    {
+      "session_id": "SEC0001_S1",
+      "section_id": "SEC0001",
+      "teacher_id": "T0001",
+      "day": "JUEVES",
+      "block_id": "B4",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0001_S2",
+      "section_id": "SEC0001",
+      "teacher_id": "T0001",
+      "day": "LUNES",
+      "block_id": "B4",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0002_S1",
+      "section_id": "SEC0002",
+      "teacher_id": "T0002",
+      "day": "LUNES",
+      "block_id": "B2",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0002_S2",
+      "section_id": "SEC0002",
+      "teacher_id": "T0002",
+      "day": "MARTES",
+      "block_id": "B1",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0003_S1",
+      "section_id": "SEC0003",
+      "teacher_id": "T0003",
+      "day": "MIERCOLES",
+      "block_id": "B2",
+      "room_id": "R0004"
+    },
+    {
+      "session_id": "SEC0003_S2",
+      "section_id": "SEC0003",
+      "teacher_id": "T0003",
+      "day": "MARTES",
+      "block_id": "B2",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0004_S1",
+      "section_id": "SEC0004",
+      "teacher_id": "T0004",
+      "day": "MARTES",
+      "block_id": "B5",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0004_S2",
+      "section_id": "SEC0004",
+      "teacher_id": "T0004",
+      "day": "LUNES",
+      "block_id": "B3",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0005_S1",
+      "section_id": "SEC0005",
+      "teacher_id": "T0005",
+      "day": "MARTES",
+      "block_id": "B6",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0005_S2",
+      "section_id": "SEC0005",
+      "teacher_id": "T0005",
+      "day": "MIERCOLES",
+      "block_id": "B1",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0006_S1",
+      "section_id": "SEC0006",
+      "teacher_id": "T0006",
+      "day": "VIERNES",
+      "block_id": "B4",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0006_S2",
+      "section_id": "SEC0006",
+      "teacher_id": "T0006",
+      "day": "MIERCOLES",
+      "block_id": "B3",
+      "room_id": "R0011"
+    },
+    {
+      "session_id": "SEC0007_S1",
+      "section_id": "SEC0007",
+      "teacher_id": "T0007",
+      "day": "MIERCOLES",
+      "block_id": "B1",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0007_S2",
+      "section_id": "SEC0007",
+      "teacher_id": "T0007",
+      "day": "VIERNES",
+      "block_id": "B2",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0008_S1",
+      "section_id": "SEC0008",
+      "teacher_id": "T0008",
+      "day": "VIERNES",
+      "block_id": "B2",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0008_S2",
+      "section_id": "SEC0008",
+      "teacher_id": "T0008",
+      "day": "MIERCOLES",
+      "block_id": "B3",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0009_S1",
+      "section_id": "SEC0009",
+      "teacher_id": "T0009",
+      "day": "MARTES",
+      "block_id": "B4",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0009_S2",
+      "section_id": "SEC0009",
+      "teacher_id": "T0009",
+      "day": "VIERNES",
+      "block_id": "B1",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0010_S1",
+      "section_id": "SEC0010",
+      "teacher_id": "T0010",
+      "day": "MARTES",
+      "block_id": "B4",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0010_S2",
+      "section_id": "SEC0010",
+      "teacher_id": "T0010",
+      "day": "VIERNES",
+      "block_id": "B1",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0011_S1",
+      "section_id": "SEC0011",
+      "teacher_id": "T0011",
+      "day": "LUNES",
+      "block_id": "B5",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0011_S2",
+      "section_id": "SEC0011",
+      "teacher_id": "T0011",
+      "day": "MIERCOLES",
+      "block_id": "B1",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0012_S1",
+      "section_id": "SEC0012",
+      "teacher_id": "T0012",
+      "day": "LUNES",
+      "block_id": "B4",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0012_S2",
+      "section_id": "SEC0012",
+      "teacher_id": "T0012",
+      "day": "JUEVES",
+      "block_id": "B4",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0013_S1",
+      "section_id": "SEC0013",
+      "teacher_id": "T0013",
+      "day": "JUEVES",
+      "block_id": "B5",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0013_S2",
+      "section_id": "SEC0013",
+      "teacher_id": "T0013",
+      "day": "MARTES",
+      "block_id": "B4",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0014_S1",
+      "section_id": "SEC0014",
+      "teacher_id": "T0014",
+      "day": "JUEVES",
+      "block_id": "B3",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0014_S2",
+      "section_id": "SEC0014",
+      "teacher_id": "T0014",
+      "day": "LUNES",
+      "block_id": "B5",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0015_S1",
+      "section_id": "SEC0015",
+      "teacher_id": "T0015",
+      "day": "MARTES",
+      "block_id": "B2",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0015_S2",
+      "section_id": "SEC0015",
+      "teacher_id": "T0015",
+      "day": "VIERNES",
+      "block_id": "B2",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0016_S1",
+      "section_id": "SEC0016",
+      "teacher_id": "T0016",
+      "day": "LUNES",
+      "block_id": "B6",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0016_S2",
+      "section_id": "SEC0016",
+      "teacher_id": "T0016",
+      "day": "MARTES",
+      "block_id": "B1",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0017_S1",
+      "section_id": "SEC0017",
+      "teacher_id": "T0017",
+      "day": "MARTES",
+      "block_id": "B4",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0017_S2",
+      "section_id": "SEC0017",
+      "teacher_id": "T0017",
+      "day": "LUNES",
+      "block_id": "B2",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0018_S1",
+      "section_id": "SEC0018",
+      "teacher_id": "T0018",
+      "day": "LUNES",
+      "block_id": "B1",
+      "room_id": "R0004"
+    },
+    {
+      "session_id": "SEC0018_S2",
+      "section_id": "SEC0018",
+      "teacher_id": "T0018",
+      "day": "MIERCOLES",
+      "block_id": "B5",
+      "room_id": "R0005"
+    },
+    {
+      "session_id": "SEC0019_S1",
+      "section_id": "SEC0019",
+      "teacher_id": "T0019",
+      "day": "LUNES",
+      "block_id": "B5",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0019_S2",
+      "section_id": "SEC0019",
+      "teacher_id": "T0019",
+      "day": "MARTES",
+      "block_id": "B3",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0020_S1",
+      "section_id": "SEC0020",
+      "teacher_id": "T0020",
+      "day": "MARTES",
+      "block_id": "B5",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0020_S2",
+      "section_id": "SEC0020",
+      "teacher_id": "T0020",
+      "day": "JUEVES",
+      "block_id": "B5",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0021_S1",
+      "section_id": "SEC0021",
+      "teacher_id": "T0021",
+      "day": "MARTES",
+      "block_id": "B5",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0021_S2",
+      "section_id": "SEC0021",
+      "teacher_id": "T0021",
+      "day": "MIERCOLES",
+      "block_id": "B2",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0022_S1",
+      "section_id": "SEC0022",
+      "teacher_id": "T0022",
+      "day": "LUNES",
+      "block_id": "B4",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0022_S2",
+      "section_id": "SEC0022",
+      "teacher_id": "T0022",
+      "day": "JUEVES",
+      "block_id": "B4",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0023_S1",
+      "section_id": "SEC0023",
+      "teacher_id": "T0023",
+      "day": "MIERCOLES",
+      "block_id": "B3",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0023_S2",
+      "section_id": "SEC0023",
+      "teacher_id": "T0023",
+      "day": "LUNES",
+      "block_id": "B5",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0024_S1",
+      "section_id": "SEC0024",
+      "teacher_id": "T0024",
+      "day": "JUEVES",
+      "block_id": "B1",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0024_S2",
+      "section_id": "SEC0024",
+      "teacher_id": "T0024",
+      "day": "MIERCOLES",
+      "block_id": "B2",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0025_S1",
+      "section_id": "SEC0025",
+      "teacher_id": "T0025",
+      "day": "LUNES",
+      "block_id": "B4",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0025_S2",
+      "section_id": "SEC0025",
+      "teacher_id": "T0025",
+      "day": "JUEVES",
+      "block_id": "B4",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0026_S1",
+      "section_id": "SEC0026",
+      "teacher_id": "T0026",
+      "day": "MIERCOLES",
+      "block_id": "B6",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0026_S2",
+      "section_id": "SEC0026",
+      "teacher_id": "T0026",
+      "day": "MARTES",
+      "block_id": "B1",
+      "room_id": "R0013"
+    },
+    {
+      "session_id": "SEC0027_S1",
+      "section_id": "SEC0027",
+      "teacher_id": "T0027",
+      "day": "LUNES",
+      "block_id": "B1",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0027_S2",
+      "section_id": "SEC0027",
+      "teacher_id": "T0027",
+      "day": "MIERCOLES",
+      "block_id": "B5",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0028_S1",
+      "section_id": "SEC0028",
+      "teacher_id": "T0028",
+      "day": "LUNES",
+      "block_id": "B1",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0028_S2",
+      "section_id": "SEC0028",
+      "teacher_id": "T0028",
+      "day": "MIERCOLES",
+      "block_id": "B5",
+      "room_id": "R0011"
+    },
+    {
+      "session_id": "SEC0029_S1",
+      "section_id": "SEC0029",
+      "teacher_id": "T0029",
+      "day": "MIERCOLES",
+      "block_id": "B6",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0029_S2",
+      "section_id": "SEC0029",
+      "teacher_id": "T0029",
+      "day": "VIERNES",
+      "block_id": "B3",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0030_S1",
+      "section_id": "SEC0030",
+      "teacher_id": "T0030",
+      "day": "LUNES",
+      "block_id": "B5",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0030_S2",
+      "section_id": "SEC0030",
+      "teacher_id": "T0030",
+      "day": "VIERNES",
+      "block_id": "B5",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0031_S1",
+      "section_id": "SEC0031",
+      "teacher_id": "T0031",
+      "day": "LUNES",
+      "block_id": "B2",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0031_S2",
+      "section_id": "SEC0031",
+      "teacher_id": "T0031",
+      "day": "MARTES",
+      "block_id": "B1",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0032_S1",
+      "section_id": "SEC0032",
+      "teacher_id": "T0032",
+      "day": "JUEVES",
+      "block_id": "B1",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0032_S2",
+      "section_id": "SEC0032",
+      "teacher_id": "T0032",
+      "day": "MIERCOLES",
+      "block_id": "B2",
+      "room_id": "R0005"
+    },
+    {
+      "session_id": "SEC0033_S1",
+      "section_id": "SEC0033",
+      "teacher_id": "T0033",
+      "day": "MARTES",
+      "block_id": "B3",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0033_S2",
+      "section_id": "SEC0033",
+      "teacher_id": "T0033",
+      "day": "MIERCOLES",
+      "block_id": "B4",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0034_S1",
+      "section_id": "SEC0034",
+      "teacher_id": "T0034",
+      "day": "MARTES",
+      "block_id": "B6",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0034_S2",
+      "section_id": "SEC0034",
+      "teacher_id": "T0034",
+      "day": "VIERNES",
+      "block_id": "B6",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0035_S1",
+      "section_id": "SEC0035",
+      "teacher_id": "T0035",
+      "day": "LUNES",
+      "block_id": "B2",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0035_S2",
+      "section_id": "SEC0035",
+      "teacher_id": "T0035",
+      "day": "MARTES",
+      "block_id": "B3",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0036_S1",
+      "section_id": "SEC0036",
+      "teacher_id": "T0036",
+      "day": "MARTES",
+      "block_id": "B5",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0036_S2",
+      "section_id": "SEC0036",
+      "teacher_id": "T0036",
+      "day": "JUEVES",
+      "block_id": "B5",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0037_S1",
+      "section_id": "SEC0037",
+      "teacher_id": "T0037",
+      "day": "MIERCOLES",
+      "block_id": "B1",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0037_S2",
+      "section_id": "SEC0037",
+      "teacher_id": "T0037",
+      "day": "VIERNES",
+      "block_id": "B6",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0038_S1",
+      "section_id": "SEC0038",
+      "teacher_id": "T0038",
+      "day": "MARTES",
+      "block_id": "B2",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0038_S2",
+      "section_id": "SEC0038",
+      "teacher_id": "T0038",
+      "day": "LUNES",
+      "block_id": "B2",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0039_S1",
+      "section_id": "SEC0039",
+      "teacher_id": "T0039",
+      "day": "MARTES",
+      "block_id": "B1",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0039_S2",
+      "section_id": "SEC0039",
+      "teacher_id": "T0039",
+      "day": "MIERCOLES",
+      "block_id": "B4",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0040_S1",
+      "section_id": "SEC0040",
+      "teacher_id": "T0040",
+      "day": "MIERCOLES",
+      "block_id": "B6",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0040_S2",
+      "section_id": "SEC0040",
+      "teacher_id": "T0040",
+      "day": "LUNES",
+      "block_id": "B2",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0041_S1",
+      "section_id": "SEC0041",
+      "teacher_id": "T0041",
+      "day": "LUNES",
+      "block_id": "B1",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0041_S2",
+      "section_id": "SEC0041",
+      "teacher_id": "T0041",
+      "day": "MIERCOLES",
+      "block_id": "B5",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0042_S1",
+      "section_id": "SEC0042",
+      "teacher_id": "T0042",
+      "day": "MARTES",
+      "block_id": "B3",
+      "room_id": "R0027"
+    },
+    {
+      "session_id": "SEC0042_S2",
+      "section_id": "SEC0042",
+      "teacher_id": "T0042",
+      "day": "LUNES",
+      "block_id": "B5",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0043_S1",
+      "section_id": "SEC0043",
+      "teacher_id": "T0043",
+      "day": "JUEVES",
+      "block_id": "B6",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0043_S2",
+      "section_id": "SEC0043",
+      "teacher_id": "T0043",
+      "day": "VIERNES",
+      "block_id": "B3",
+      "room_id": "R0004"
+    },
+    {
+      "session_id": "SEC0044_S1",
+      "section_id": "SEC0044",
+      "teacher_id": "T0044",
+      "day": "MARTES",
+      "block_id": "B1",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0044_S2",
+      "section_id": "SEC0044",
+      "teacher_id": "T0044",
+      "day": "VIERNES",
+      "block_id": "B2",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0045_S1",
+      "section_id": "SEC0045",
+      "teacher_id": "T0045",
+      "day": "MIERCOLES",
+      "block_id": "B3",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0045_S2",
+      "section_id": "SEC0045",
+      "teacher_id": "T0045",
+      "day": "LUNES",
+      "block_id": "B4",
+      "room_id": "R0004"
+    },
+    {
+      "session_id": "SEC0046_S1",
+      "section_id": "SEC0046",
+      "teacher_id": "T0046",
+      "day": "MIERCOLES",
+      "block_id": "B1",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0046_S2",
+      "section_id": "SEC0046",
+      "teacher_id": "T0046",
+      "day": "MARTES",
+      "block_id": "B4",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0047_S1",
+      "section_id": "SEC0047",
+      "teacher_id": "T0047",
+      "day": "MIERCOLES",
+      "block_id": "B2",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0047_S2",
+      "section_id": "SEC0047",
+      "teacher_id": "T0047",
+      "day": "JUEVES",
+      "block_id": "B6",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0048_S1",
+      "section_id": "SEC0048",
+      "teacher_id": "T0048",
+      "day": "LUNES",
+      "block_id": "B5",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0048_S2",
+      "section_id": "SEC0048",
+      "teacher_id": "T0048",
+      "day": "VIERNES",
+      "block_id": "B6",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0049_S1",
+      "section_id": "SEC0049",
+      "teacher_id": "T0049",
+      "day": "MARTES",
+      "block_id": "B5",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0049_S2",
+      "section_id": "SEC0049",
+      "teacher_id": "T0049",
+      "day": "JUEVES",
+      "block_id": "B2",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0050_S1",
+      "section_id": "SEC0050",
+      "teacher_id": "T0050",
+      "day": "LUNES",
+      "block_id": "B3",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0050_S2",
+      "section_id": "SEC0050",
+      "teacher_id": "T0050",
+      "day": "MARTES",
+      "block_id": "B6",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0051_S1",
+      "section_id": "SEC0051",
+      "teacher_id": "T0051",
+      "day": "MIERCOLES",
+      "block_id": "B5",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0051_S2",
+      "section_id": "SEC0051",
+      "teacher_id": "T0051",
+      "day": "VIERNES",
+      "block_id": "B3",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0052_S1",
+      "section_id": "SEC0052",
+      "teacher_id": "T0052",
+      "day": "MARTES",
+      "block_id": "B6",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0052_S2",
+      "section_id": "SEC0052",
+      "teacher_id": "T0052",
+      "day": "LUNES",
+      "block_id": "B3",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0053_S1",
+      "section_id": "SEC0053",
+      "teacher_id": "T0053",
+      "day": "JUEVES",
+      "block_id": "B4",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0053_S2",
+      "section_id": "SEC0053",
+      "teacher_id": "T0053",
+      "day": "LUNES",
+      "block_id": "B4",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0054_S1",
+      "section_id": "SEC0054",
+      "teacher_id": "T0054",
+      "day": "MIERCOLES",
+      "block_id": "B1",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0054_S2",
+      "section_id": "SEC0054",
+      "teacher_id": "T0054",
+      "day": "LUNES",
+      "block_id": "B6",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0055_S1",
+      "section_id": "SEC0055",
+      "teacher_id": "T0055",
+      "day": "MIERCOLES",
+      "block_id": "B5",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0055_S2",
+      "section_id": "SEC0055",
+      "teacher_id": "T0055",
+      "day": "LUNES",
+      "block_id": "B1",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0056_S1",
+      "section_id": "SEC0056",
+      "teacher_id": "T0001",
+      "day": "MARTES",
+      "block_id": "B2",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0056_S2",
+      "section_id": "SEC0056",
+      "teacher_id": "T0001",
+      "day": "JUEVES",
+      "block_id": "B3",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0057_S1",
+      "section_id": "SEC0057",
+      "teacher_id": "T0002",
+      "day": "LUNES",
+      "block_id": "B3",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0057_S2",
+      "section_id": "SEC0057",
+      "teacher_id": "T0002",
+      "day": "VIERNES",
+      "block_id": "B4",
+      "room_id": "R0004"
+    },
+    {
+      "session_id": "SEC0058_S1",
+      "section_id": "SEC0058",
+      "teacher_id": "T0003",
+      "day": "LUNES",
+      "block_id": "B3",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0058_S2",
+      "section_id": "SEC0058",
+      "teacher_id": "T0003",
+      "day": "VIERNES",
+      "block_id": "B1",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0059_S1",
+      "section_id": "SEC0059",
+      "teacher_id": "T0004",
+      "day": "JUEVES",
+      "block_id": "B4",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0059_S2",
+      "section_id": "SEC0059",
+      "teacher_id": "T0004",
+      "day": "VIERNES",
+      "block_id": "B5",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0060_S1",
+      "section_id": "SEC0060",
+      "teacher_id": "T0005",
+      "day": "MARTES",
+      "block_id": "B3",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0060_S2",
+      "section_id": "SEC0060",
+      "teacher_id": "T0005",
+      "day": "JUEVES",
+      "block_id": "B2",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0061_S1",
+      "section_id": "SEC0061",
+      "teacher_id": "T0006",
+      "day": "MARTES",
+      "block_id": "B2",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0061_S2",
+      "section_id": "SEC0061",
+      "teacher_id": "T0006",
+      "day": "JUEVES",
+      "block_id": "B3",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0062_S1",
+      "section_id": "SEC0062",
+      "teacher_id": "T0007",
+      "day": "JUEVES",
+      "block_id": "B1",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0062_S2",
+      "section_id": "SEC0062",
+      "teacher_id": "T0007",
+      "day": "VIERNES",
+      "block_id": "B1",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0063_S1",
+      "section_id": "SEC0063",
+      "teacher_id": "T0008",
+      "day": "MIERCOLES",
+      "block_id": "B2",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0063_S2",
+      "section_id": "SEC0063",
+      "teacher_id": "T0008",
+      "day": "JUEVES",
+      "block_id": "B1",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0064_S1",
+      "section_id": "SEC0064",
+      "teacher_id": "T0009",
+      "day": "JUEVES",
+      "block_id": "B2",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0064_S2",
+      "section_id": "SEC0064",
+      "teacher_id": "T0009",
+      "day": "MARTES",
+      "block_id": "B3",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0065_S1",
+      "section_id": "SEC0065",
+      "teacher_id": "T0010",
+      "day": "LUNES",
+      "block_id": "B1",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0065_S2",
+      "section_id": "SEC0065",
+      "teacher_id": "T0010",
+      "day": "MIERCOLES",
+      "block_id": "B5",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0066_S1",
+      "section_id": "SEC0066",
+      "teacher_id": "T0011",
+      "day": "JUEVES",
+      "block_id": "B2",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0066_S2",
+      "section_id": "SEC0066",
+      "teacher_id": "T0011",
+      "day": "MARTES",
+      "block_id": "B3",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0067_S1",
+      "section_id": "SEC0067",
+      "teacher_id": "T0012",
+      "day": "VIERNES",
+      "block_id": "B5",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0067_S2",
+      "section_id": "SEC0067",
+      "teacher_id": "T0012",
+      "day": "LUNES",
+      "block_id": "B3",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0068_S1",
+      "section_id": "SEC0068",
+      "teacher_id": "T0013",
+      "day": "MIERCOLES",
+      "block_id": "B4",
+      "room_id": "R0020"
+    },
+    {
+      "session_id": "SEC0068_S2",
+      "section_id": "SEC0068",
+      "teacher_id": "T0013",
+      "day": "VIERNES",
+      "block_id": "B4",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0069_S1",
+      "section_id": "SEC0069",
+      "teacher_id": "T0014",
+      "day": "JUEVES",
+      "block_id": "B6",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0069_S2",
+      "section_id": "SEC0069",
+      "teacher_id": "T0014",
+      "day": "VIERNES",
+      "block_id": "B3",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0070_S1",
+      "section_id": "SEC0070",
+      "teacher_id": "T0015",
+      "day": "LUNES",
+      "block_id": "B1",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0070_S2",
+      "section_id": "SEC0070",
+      "teacher_id": "T0015",
+      "day": "MIERCOLES",
+      "block_id": "B5",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0071_S1",
+      "section_id": "SEC0071",
+      "teacher_id": "T0016",
+      "day": "MARTES",
+      "block_id": "B4",
+      "room_id": "R0011"
+    },
+    {
+      "session_id": "SEC0071_S2",
+      "section_id": "SEC0071",
+      "teacher_id": "T0016",
+      "day": "VIERNES",
+      "block_id": "B4",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0072_S1",
+      "section_id": "SEC0072",
+      "teacher_id": "T0017",
+      "day": "LUNES",
+      "block_id": "B6",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0072_S2",
+      "section_id": "SEC0072",
+      "teacher_id": "T0017",
+      "day": "MIERCOLES",
+      "block_id": "B1",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0073_S1",
+      "section_id": "SEC0073",
+      "teacher_id": "T0018",
+      "day": "LUNES",
+      "block_id": "B4",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0073_S2",
+      "section_id": "SEC0073",
+      "teacher_id": "T0018",
+      "day": "MIERCOLES",
+      "block_id": "B3",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0074_S1",
+      "section_id": "SEC0074",
+      "teacher_id": "T0019",
+      "day": "MIERCOLES",
+      "block_id": "B3",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0074_S2",
+      "section_id": "SEC0074",
+      "teacher_id": "T0019",
+      "day": "VIERNES",
+      "block_id": "B2",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0075_S1",
+      "section_id": "SEC0075",
+      "teacher_id": "T0020",
+      "day": "JUEVES",
+      "block_id": "B1",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0075_S2",
+      "section_id": "SEC0075",
+      "teacher_id": "T0020",
+      "day": "MIERCOLES",
+      "block_id": "B2",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0076_S1",
+      "section_id": "SEC0076",
+      "teacher_id": "T0021",
+      "day": "MIERCOLES",
+      "block_id": "B4",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0076_S2",
+      "section_id": "SEC0076",
+      "teacher_id": "T0021",
+      "day": "VIERNES",
+      "block_id": "B3",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0077_S1",
+      "section_id": "SEC0077",
+      "teacher_id": "T0022",
+      "day": "MIERCOLES",
+      "block_id": "B2",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0077_S2",
+      "section_id": "SEC0077",
+      "teacher_id": "T0022",
+      "day": "JUEVES",
+      "block_id": "B1",
+      "room_id": "R0004"
+    },
+    {
+      "session_id": "SEC0078_S1",
+      "section_id": "SEC0078",
+      "teacher_id": "T0023",
+      "day": "MARTES",
+      "block_id": "B2",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0078_S2",
+      "section_id": "SEC0078",
+      "teacher_id": "T0023",
+      "day": "JUEVES",
+      "block_id": "B5",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0079_S1",
+      "section_id": "SEC0079",
+      "teacher_id": "T0024",
+      "day": "VIERNES",
+      "block_id": "B4",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0079_S2",
+      "section_id": "SEC0079",
+      "teacher_id": "T0024",
+      "day": "MARTES",
+      "block_id": "B1",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0080_S1",
+      "section_id": "SEC0080",
+      "teacher_id": "T0025",
+      "day": "VIERNES",
+      "block_id": "B3",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0080_S2",
+      "section_id": "SEC0080",
+      "teacher_id": "T0025",
+      "day": "JUEVES",
+      "block_id": "B6",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0081_S1",
+      "section_id": "SEC0081",
+      "teacher_id": "T0026",
+      "day": "MARTES",
+      "block_id": "B5",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0081_S2",
+      "section_id": "SEC0081",
+      "teacher_id": "T0026",
+      "day": "JUEVES",
+      "block_id": "B5",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0082_S1",
+      "section_id": "SEC0082",
+      "teacher_id": "T0027",
+      "day": "LUNES",
+      "block_id": "B6",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0082_S2",
+      "section_id": "SEC0082",
+      "teacher_id": "T0027",
+      "day": "VIERNES",
+      "block_id": "B5",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0083_S1",
+      "section_id": "SEC0083",
+      "teacher_id": "T0028",
+      "day": "MIERCOLES",
+      "block_id": "B4",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0083_S2",
+      "section_id": "SEC0083",
+      "teacher_id": "T0028",
+      "day": "JUEVES",
+      "block_id": "B1",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0084_S1",
+      "section_id": "SEC0084",
+      "teacher_id": "T0029",
+      "day": "MARTES",
+      "block_id": "B4",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0084_S2",
+      "section_id": "SEC0084",
+      "teacher_id": "T0029",
+      "day": "JUEVES",
+      "block_id": "B3",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0085_S1",
+      "section_id": "SEC0085",
+      "teacher_id": "T0030",
+      "day": "MIERCOLES",
+      "block_id": "B6",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0085_S2",
+      "section_id": "SEC0085",
+      "teacher_id": "T0030",
+      "day": "JUEVES",
+      "block_id": "B1",
+      "room_id": "R0011"
+    },
+    {
+      "session_id": "SEC0086_S1",
+      "section_id": "SEC0086",
+      "teacher_id": "T0031",
+      "day": "JUEVES",
+      "block_id": "B2",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0086_S2",
+      "section_id": "SEC0086",
+      "teacher_id": "T0031",
+      "day": "MARTES",
+      "block_id": "B3",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0087_S1",
+      "section_id": "SEC0087",
+      "teacher_id": "T0032",
+      "day": "MIERCOLES",
+      "block_id": "B4",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0087_S2",
+      "section_id": "SEC0087",
+      "teacher_id": "T0032",
+      "day": "JUEVES",
+      "block_id": "B6",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0088_S1",
+      "section_id": "SEC0088",
+      "teacher_id": "T0033",
+      "day": "MIERCOLES",
+      "block_id": "B5",
+      "room_id": "R0010"
+    },
+    {
+      "session_id": "SEC0088_S2",
+      "section_id": "SEC0088",
+      "teacher_id": "T0033",
+      "day": "VIERNES",
+      "block_id": "B3",
+      "room_id": "R0005"
+    },
+    {
+      "session_id": "SEC0089_S1",
+      "section_id": "SEC0089",
+      "teacher_id": "T0034",
+      "day": "MARTES",
+      "block_id": "B3",
+      "room_id": "R0004"
+    },
+    {
+      "session_id": "SEC0089_S2",
+      "section_id": "SEC0089",
+      "teacher_id": "T0034",
+      "day": "JUEVES",
+      "block_id": "B2",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0090_S1",
+      "section_id": "SEC0090",
+      "teacher_id": "T0035",
+      "day": "LUNES",
+      "block_id": "B1",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0090_S2",
+      "section_id": "SEC0090",
+      "teacher_id": "T0035",
+      "day": "MIERCOLES",
+      "block_id": "B5",
+      "room_id": "R0004"
+    },
+    {
+      "session_id": "SEC0091_S1",
+      "section_id": "SEC0091",
+      "teacher_id": "T0036",
+      "day": "MIERCOLES",
+      "block_id": "B6",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0091_S2",
+      "section_id": "SEC0091",
+      "teacher_id": "T0036",
+      "day": "VIERNES",
+      "block_id": "B4",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0092_S1",
+      "section_id": "SEC0092",
+      "teacher_id": "T0037",
+      "day": "VIERNES",
+      "block_id": "B4",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0092_S2",
+      "section_id": "SEC0092",
+      "teacher_id": "T0037",
+      "day": "JUEVES",
+      "block_id": "B3",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0093_S1",
+      "section_id": "SEC0093",
+      "teacher_id": "T0038",
+      "day": "JUEVES",
+      "block_id": "B3",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0093_S2",
+      "section_id": "SEC0093",
+      "teacher_id": "T0038",
+      "day": "LUNES",
+      "block_id": "B6",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0094_S1",
+      "section_id": "SEC0094",
+      "teacher_id": "T0039",
+      "day": "VIERNES",
+      "block_id": "B2",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0094_S2",
+      "section_id": "SEC0094",
+      "teacher_id": "T0039",
+      "day": "LUNES",
+      "block_id": "B6",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0095_S1",
+      "section_id": "SEC0095",
+      "teacher_id": "T0040",
+      "day": "JUEVES",
+      "block_id": "B2",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0095_S2",
+      "section_id": "SEC0095",
+      "teacher_id": "T0040",
+      "day": "VIERNES",
+      "block_id": "B5",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0096_S1",
+      "section_id": "SEC0096",
+      "teacher_id": "T0041",
+      "day": "MIERCOLES",
+      "block_id": "B2",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0096_S2",
+      "section_id": "SEC0096",
+      "teacher_id": "T0041",
+      "day": "JUEVES",
+      "block_id": "B1",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0097_S1",
+      "section_id": "SEC0097",
+      "teacher_id": "T0042",
+      "day": "MIERCOLES",
+      "block_id": "B3",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0097_S2",
+      "section_id": "SEC0097",
+      "teacher_id": "T0042",
+      "day": "VIERNES",
+      "block_id": "B1",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0098_S1",
+      "section_id": "SEC0098",
+      "teacher_id": "T0043",
+      "day": "MIERCOLES",
+      "block_id": "B4",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0098_S2",
+      "section_id": "SEC0098",
+      "teacher_id": "T0043",
+      "day": "JUEVES",
+      "block_id": "B3",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0099_S1",
+      "section_id": "SEC0099",
+      "teacher_id": "T0044",
+      "day": "MIERCOLES",
+      "block_id": "B5",
+      "room_id": "R0008"
+    },
+    {
+      "session_id": "SEC0099_S2",
+      "section_id": "SEC0099",
+      "teacher_id": "T0044",
+      "day": "MARTES",
+      "block_id": "B5",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0100_S1",
+      "section_id": "SEC0100",
+      "teacher_id": "T0045",
+      "day": "MARTES",
+      "block_id": "B4",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0100_S2",
+      "section_id": "SEC0100",
+      "teacher_id": "T0045",
+      "day": "VIERNES",
+      "block_id": "B1",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0101_S1",
+      "section_id": "SEC0101",
+      "teacher_id": "T0046",
+      "day": "MARTES",
+      "block_id": "B6",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0101_S2",
+      "section_id": "SEC0101",
+      "teacher_id": "T0046",
+      "day": "JUEVES",
+      "block_id": "B6",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0102_S1",
+      "section_id": "SEC0102",
+      "teacher_id": "T0047",
+      "day": "JUEVES",
+      "block_id": "B2",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0102_S2",
+      "section_id": "SEC0102",
+      "teacher_id": "T0047",
+      "day": "VIERNES",
+      "block_id": "B3",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0103_S1",
+      "section_id": "SEC0103",
+      "teacher_id": "T0048",
+      "day": "VIERNES",
+      "block_id": "B4",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0103_S2",
+      "section_id": "SEC0103",
+      "teacher_id": "T0048",
+      "day": "MARTES",
+      "block_id": "B5",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0104_S1",
+      "section_id": "SEC0104",
+      "teacher_id": "T0049",
+      "day": "LUNES",
+      "block_id": "B2",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0104_S2",
+      "section_id": "SEC0104",
+      "teacher_id": "T0049",
+      "day": "MARTES",
+      "block_id": "B3",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0105_S1",
+      "section_id": "SEC0105",
+      "teacher_id": "T0050",
+      "day": "MIERCOLES",
+      "block_id": "B2",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0105_S2",
+      "section_id": "SEC0105",
+      "teacher_id": "T0050",
+      "day": "VIERNES",
+      "block_id": "B1",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0106_S1",
+      "section_id": "SEC0106",
+      "teacher_id": "T0051",
+      "day": "JUEVES",
+      "block_id": "B4",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0106_S2",
+      "section_id": "SEC0106",
+      "teacher_id": "T0051",
+      "day": "LUNES",
+      "block_id": "B4",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0107_S1",
+      "section_id": "SEC0107",
+      "teacher_id": "T0052",
+      "day": "VIERNES",
+      "block_id": "B2",
+      "room_id": "R0010"
+    },
+    {
+      "session_id": "SEC0107_S2",
+      "section_id": "SEC0107",
+      "teacher_id": "T0052",
+      "day": "JUEVES",
+      "block_id": "B5",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0108_S1",
+      "section_id": "SEC0108",
+      "teacher_id": "T0053",
+      "day": "MARTES",
+      "block_id": "B6",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0108_S2",
+      "section_id": "SEC0108",
+      "teacher_id": "T0053",
+      "day": "MIERCOLES",
+      "block_id": "B4",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0109_S1",
+      "section_id": "SEC0109",
+      "teacher_id": "T0054",
+      "day": "LUNES",
+      "block_id": "B4",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0109_S2",
+      "section_id": "SEC0109",
+      "teacher_id": "T0054",
+      "day": "VIERNES",
+      "block_id": "B6",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0110_S1",
+      "section_id": "SEC0110",
+      "teacher_id": "T0055",
+      "day": "MARTES",
+      "block_id": "B1",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0110_S2",
+      "section_id": "SEC0110",
+      "teacher_id": "T0055",
+      "day": "LUNES",
+      "block_id": "B2",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0111_S1",
+      "section_id": "SEC0111",
+      "teacher_id": "T0001",
+      "day": "JUEVES",
+      "block_id": "B6",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0111_S2",
+      "section_id": "SEC0111",
+      "teacher_id": "T0001",
+      "day": "VIERNES",
+      "block_id": "B3",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0112_S1",
+      "section_id": "SEC0112",
+      "teacher_id": "T0002",
+      "day": "LUNES",
+      "block_id": "B1",
+      "room_id": "R0008"
+    },
+    {
+      "session_id": "SEC0112_S2",
+      "section_id": "SEC0112",
+      "teacher_id": "T0002",
+      "day": "MIERCOLES",
+      "block_id": "B5",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0113_S1",
+      "section_id": "SEC0113",
+      "teacher_id": "T0003",
+      "day": "JUEVES",
+      "block_id": "B6",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0113_S2",
+      "section_id": "SEC0113",
+      "teacher_id": "T0003",
+      "day": "VIERNES",
+      "block_id": "B3",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0114_S1",
+      "section_id": "SEC0114",
+      "teacher_id": "T0004",
+      "day": "MARTES",
+      "block_id": "B4",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0114_S2",
+      "section_id": "SEC0114",
+      "teacher_id": "T0004",
+      "day": "LUNES",
+      "block_id": "B6",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0115_S1",
+      "section_id": "SEC0115",
+      "teacher_id": "T0005",
+      "day": "VIERNES",
+      "block_id": "B5",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0115_S2",
+      "section_id": "SEC0115",
+      "teacher_id": "T0005",
+      "day": "MIERCOLES",
+      "block_id": "B3",
+      "room_id": "R0003"
+    },
+    {
+      "session_id": "SEC0116_S1",
+      "section_id": "SEC0116",
+      "teacher_id": "T0006",
+      "day": "LUNES",
+      "block_id": "B5",
+      "room_id": "R0009"
+    },
+    {
+      "session_id": "SEC0116_S2",
+      "section_id": "SEC0116",
+      "teacher_id": "T0006",
+      "day": "VIERNES",
+      "block_id": "B6",
+      "room_id": "R0006"
+    },
+    {
+      "session_id": "SEC0117_S1",
+      "section_id": "SEC0117",
+      "teacher_id": "T0007",
+      "day": "LUNES",
+      "block_id": "B1",
+      "room_id": "R0024"
+    },
+    {
+      "session_id": "SEC0117_S2",
+      "section_id": "SEC0117",
+      "teacher_id": "T0007",
+      "day": "MIERCOLES",
+      "block_id": "B5",
+      "room_id": "R0007"
+    },
+    {
+      "session_id": "SEC0118_S1",
+      "section_id": "SEC0118",
+      "teacher_id": "T0008",
+      "day": "MARTES",
+      "block_id": "B6",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0118_S2",
+      "section_id": "SEC0118",
+      "teacher_id": "T0008",
+      "day": "MIERCOLES",
+      "block_id": "B1",
+      "room_id": "R0001"
+    },
+    {
+      "session_id": "SEC0119_S1",
+      "section_id": "SEC0119",
+      "teacher_id": "T0009",
+      "day": "MIERCOLES",
+      "block_id": "B6",
+      "room_id": "R0028"
+    },
+    {
+      "session_id": "SEC0119_S2",
+      "section_id": "SEC0119",
+      "teacher_id": "T0009",
+      "day": "VIERNES",
+      "block_id": "B2",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0120_S1",
+      "section_id": "SEC0120",
+      "teacher_id": "T0010",
+      "day": "MIERCOLES",
+      "block_id": "B6",
+      "room_id": "R0014"
+    },
+    {
+      "session_id": "SEC0120_S2",
+      "section_id": "SEC0120",
+      "teacher_id": "T0010",
+      "day": "VIERNES",
+      "block_id": "B4",
+      "room_id": "R0007"
+    }
+  ],
+  "sa_metadata": {
+    "seed": 2037,
+    "iterations": 29638,
+    "max_iterations": 36000,
+    "maximum_seconds": 3600.0,
+    "initial_temperature": 104.95957644144343,
+    "initial_temperature_original": 100.0,
+    "temperature_final_target": 0.05,
+    "temperature_final": 0.05,
+    "alpha": 0.021825990781454415,
+    "iterations_per_level": 12000,
+    "calibration": {
+      "t0": 104.95957644144343,
+      "positive_delta_average": 23.42105263157895,
+      "initial_acceptance_estimate": 0.8080916736876622,
+      "positive_delta_count": 57
+    },
+    "level_acceptance": [
+      {
+        "level": 1,
+        "temperature": 104.95957644144343,
+        "attempted": 7972,
+        "accepted": 7746,
+        "acceptance_rate": 0.9716507777220271
+      },
+      {
+        "level": 2,
+        "temperature": 2.290846747836304,
+        "attempted": 7959,
+        "accepted": 4075,
+        "acceptance_rate": 0.5119989948485991
+      }
+    ],
+    "minimum_temperature": 0.01,
+    "curve_interval": 200,
+    "windows_total": 2976,
+    "single_class_days": 1952,
+    "cost_initial": 7067.0,
+    "cost_best": 6883.0,
+    "cost_current_final": 6883.0,
+    "windows_initial": 3071,
+    "single_class_days_initial": 1992,
+    "w": 2.0,
+    "p": 3.0,
+    "tope_diario": 4,
+    "E_total": 1,
+    "U_total": 1952,
+    "maximum_classes_per_day": 5,
+    "counters": {
+      "movements_proposed": 19670,
+      "discarded_hard_conflict": 0,
+      "accepted_improvements": 1695,
+      "accepted_worse": 1688,
+      "accepted_equal": 10100,
+      "rejected_metropolis": 6187,
+      "best_updates": 19,
+      "moves_move": 16268,
+      "moves_interchange": 343,
+      "moves_reassign_room": 3059
+    },
+    "curve": [
+      {
+        "iteration": 0,
+        "temperature": 104.95957644144343,
+        "current_cost": 7067.0,
+        "best_cost": 7067.0,
+        "current_windows": 3071,
+        "best_windows": 3071
+      },
+      {
+        "iteration": 200,
+        "temperature": 104.95957644144343,
+        "current_cost": 6983.0,
+        "best_cost": 6967.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 400,
+        "temperature": 104.95957644144343,
+        "current_cost": 7033.0,
+        "best_cost": 6967.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 600,
+        "temperature": 104.95957644144343,
+        "current_cost": 7082.0,
+        "best_cost": 6967.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 1000,
+        "temperature": 104.95957644144343,
+        "current_cost": 7038.0,
+        "best_cost": 6964.0,
+        "current_windows": 3071,
+        "best_windows": 2975
+      },
+      {
+        "iteration": 1200,
+        "temperature": 104.95957644144343,
+        "current_cost": 6979.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 1400,
+        "temperature": 104.95957644144343,
+        "current_cost": 6977.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 1800,
+        "temperature": 104.95957644144343,
+        "current_cost": 7035.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 2400,
+        "temperature": 104.95957644144343,
+        "current_cost": 7124.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 2600,
+        "temperature": 104.95957644144343,
+        "current_cost": 7034.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 3000,
+        "temperature": 104.95957644144343,
+        "current_cost": 7068.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 3200,
+        "temperature": 104.95957644144343,
+        "current_cost": 7046.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 3600,
+        "temperature": 104.95957644144343,
+        "current_cost": 7002.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 4400,
+        "temperature": 104.95957644144343,
+        "current_cost": 7041.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 4600,
+        "temperature": 104.95957644144343,
+        "current_cost": 7096.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 5600,
+        "temperature": 104.95957644144343,
+        "current_cost": 7025.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 6000,
+        "temperature": 104.95957644144343,
+        "current_cost": 7101.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 6200,
+        "temperature": 104.95957644144343,
+        "current_cost": 7098.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 6400,
+        "temperature": 104.95957644144343,
+        "current_cost": 7110.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 6600,
+        "temperature": 104.95957644144343,
+        "current_cost": 7020.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 6800,
+        "temperature": 104.95957644144343,
+        "current_cost": 7089.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 7000,
+        "temperature": 104.95957644144343,
+        "current_cost": 7039.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 7200,
+        "temperature": 104.95957644144343,
+        "current_cost": 7068.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 7600,
+        "temperature": 104.95957644144343,
+        "current_cost": 7105.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 7800,
+        "temperature": 104.95957644144343,
+        "current_cost": 7100.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 8000,
+        "temperature": 104.95957644144343,
+        "current_cost": 7163.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 9000,
+        "temperature": 104.95957644144343,
+        "current_cost": 6997.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 9400,
+        "temperature": 104.95957644144343,
+        "current_cost": 7067.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 10200,
+        "temperature": 104.95957644144343,
+        "current_cost": 7076.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 10800,
+        "temperature": 104.95957644144343,
+        "current_cost": 7115.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 11000,
+        "temperature": 104.95957644144343,
+        "current_cost": 7087.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 11200,
+        "temperature": 104.95957644144343,
+        "current_cost": 6950.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 11400,
+        "temperature": 104.95957644144343,
+        "current_cost": 7081.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 11800,
+        "temperature": 104.95957644144343,
+        "current_cost": 7095.0,
+        "best_cost": 6944.0,
+        "current_windows": 3071,
+        "best_windows": 2948
+      },
+      {
+        "iteration": 12600,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 12800,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 13200,
+        "temperature": 2.290846747836304,
+        "current_cost": 6888.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 13800,
+        "temperature": 2.290846747836304,
+        "current_cost": 6889.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 14000,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 14400,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 14800,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 15000,
+        "temperature": 2.290846747836304,
+        "current_cost": 6896.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 15400,
+        "temperature": 2.290846747836304,
+        "current_cost": 6889.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 15600,
+        "temperature": 2.290846747836304,
+        "current_cost": 6886.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 15800,
+        "temperature": 2.290846747836304,
+        "current_cost": 6890.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 16000,
+        "temperature": 2.290846747836304,
+        "current_cost": 6888.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 16200,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 16400,
+        "temperature": 2.290846747836304,
+        "current_cost": 6889.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 16600,
+        "temperature": 2.290846747836304,
+        "current_cost": 6889.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 16800,
+        "temperature": 2.290846747836304,
+        "current_cost": 6886.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 17000,
+        "temperature": 2.290846747836304,
+        "current_cost": 6886.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 17200,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 17400,
+        "temperature": 2.290846747836304,
+        "current_cost": 6893.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 17600,
+        "temperature": 2.290846747836304,
+        "current_cost": 6891.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 17800,
+        "temperature": 2.290846747836304,
+        "current_cost": 6888.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 18200,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 18400,
+        "temperature": 2.290846747836304,
+        "current_cost": 6891.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 18600,
+        "temperature": 2.290846747836304,
+        "current_cost": 6888.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 19000,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 19200,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 19400,
+        "temperature": 2.290846747836304,
+        "current_cost": 6886.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 19600,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 19800,
+        "temperature": 2.290846747836304,
+        "current_cost": 6891.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 20200,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 20400,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 20800,
+        "temperature": 2.290846747836304,
+        "current_cost": 6902.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 21000,
+        "temperature": 2.290846747836304,
+        "current_cost": 6889.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 21200,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 21400,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 21600,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 21800,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 22000,
+        "temperature": 2.290846747836304,
+        "current_cost": 6886.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 22200,
+        "temperature": 2.290846747836304,
+        "current_cost": 6886.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 22600,
+        "temperature": 2.290846747836304,
+        "current_cost": 6886.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 22800,
+        "temperature": 2.290846747836304,
+        "current_cost": 6886.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 23200,
+        "temperature": 2.290846747836304,
+        "current_cost": 6886.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 23400,
+        "temperature": 2.290846747836304,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 24000,
+        "temperature": 2.290846747836304,
+        "current_cost": 6889.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 24200,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 24400,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 24600,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 24800,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 25000,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 25200,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 25400,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 25600,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 25800,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 26000,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 26200,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 26400,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 26800,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 27000,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 27200,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 27600,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 27800,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 28200,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 28400,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 28600,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 28800,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 29000,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 29400,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      },
+      {
+        "iteration": 29638,
+        "temperature": 0.05,
+        "current_cost": 6883.0,
+        "best_cost": 6883.0,
+        "current_windows": 3071,
+        "best_windows": 2976
+      }
+    ],
+    "audit_every": 0,
+    "max_cost_discrepancy": 0.0
+  },
+  "schema_version": "1.0",
+  "generated_by": "uctp-sa",
+  "created_at": "1970-01-01T00:00:00Z",
+  "instance_id": "uctp-2037",
+  "instance_sha256": "fb0fa05d5982e39bebcaf39706780650d83aa924839da03982141baaa485d243"
+}

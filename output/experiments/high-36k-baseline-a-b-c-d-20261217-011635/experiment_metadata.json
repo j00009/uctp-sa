@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "high-36k-baseline-a-b-c-d-20261217-011635",
+  "display_name": "high-36k-baseline-a-b-c-d-20261217-011635",
+  "profile": "high",
+  "seeds": [
+    2027,
+    2031,
+    2037,
+    2041,
+    2053
+  ],
+  "iterations": 36000,
+  "initialization": "baseline",
+  "configurations": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "workers": 12,
+  "status": "failed",
+  "created_at": "2026-12-17T04:16:35.706398Z",
+  "duration": 3636.575,
+  "project_version": "0.1.0",
+  "git_commit": null,
+  "completed_at": "2026-12-17T05:17:12.281172Z"
+}

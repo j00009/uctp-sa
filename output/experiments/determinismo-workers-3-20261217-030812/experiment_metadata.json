@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "determinismo-workers-3-20261217-030812",
+  "display_name": "determinismo-workers-3-20261217-030812",
+  "profile": "high",
+  "seeds": [
+    2027
+  ],
+  "iterations": 500,
+  "initialization": "baseline",
+  "configurations": [
+    "a"
+  ],
+  "workers": 1,
+  "status": "completed",
+  "created_at": "2026-12-17T06:08:12.840598Z",
+  "duration": 17.609,
+  "project_version": "0.1.0",
+  "git_commit": "d47f27752100fd5d49cb91d3b568e8149803d6e4",
+  "completed_at": "2026-12-17T06:08:30.449129Z"
+}
