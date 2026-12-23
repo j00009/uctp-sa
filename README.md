@@ -1,23 +1,77 @@
 # UCTP-SA
 
-Prototipo ejecutable para generación sintética, verificación, línea base, SA y reportes UCTP.
+Prototipo web para generar instancias sintéticas del University Course Timetabling Problem (UCTP), construir y optimizar horarios con Simulated Annealing (SA), verificarlos y comparar resultados.
 
-## Alcance real
+## Estado y alcance
 
-Incluye generador, instancia testigo, línea base voraz, Simulated Annealing, verificador independiente, reportes por estudiante, comparación y contratos Pydantic v1.0. No incluye las 12 instancias completas ni las 120 corridas académicas; backend Express y frontend Angular están fuera de alcance.
+El proyecto incluye un núcleo de cálculo en Python, una API REST en Express y una interfaz web en Angular. El backend web delega las operaciones UCTP a la CLI Python; conserva instancias, trabajos y artefactos como archivos JSON locales.
+
+Desde la interfaz se puede:
+
+- Crear y consultar instancias con perfiles disponibles o configuración personalizada.
+- Generar una solución de línea base y ejecutar SA con parámetros configurables.
+- Consultar progreso e historial de trabajos, cancelar una ejecución de SA y descargar artefactos JSON.
+- Verificar soluciones, comparar línea base y solución optimizada, y revisar resultados por estudiante.
+- Consultar resultados de experimentos previamente generados, cuando están disponibles en `output/experiments`.
+
+Es un prototipo local, no un servicio multiusuario desplegado: no incorpora autenticación ni una base de datos o cola de trabajos dedicada. La vista de experimentos consulta resultados existentes; no inicia nuevas campañas desde la web. Las instancias y corridas académicas completas deben generarse aparte si se requieren.
+
+## Requisitos
+
+- Python 3.10 o superior.
+- Node.js y npm para el backend y frontend.
 
 ## Instalación
 
-Python 3.10 o superior.
+Desde la raíz del repositorio, instala el núcleo Python. El entorno `.venv` también es detectado automáticamente por el backend:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
+```
+
+Instala las dependencias de cada aplicación web:
+
+```bash
+cd backend && npm install
+cd ../frontend && npm install
+```
+
+## Ejecutar la aplicación web
+
+Inicia cada proceso en una terminal distinta, desde la raíz del repositorio:
+
+```bash
+# Terminal 1: API Express, http://localhost:3000
+cd backend && npm run dev
+```
+
+```bash
+# Terminal 2: aplicación Angular, http://localhost:4200
+cd frontend && npm run start
+```
+
+Abre `http://localhost:4200`. La interfaz usa por defecto la API en `http://localhost:3000/api/v1`; la URL se puede cambiar desde la aplicación. Para seleccionar explícitamente el intérprete Python del backend, configura `UCTP_PYTHON` antes de iniciarlo. En Linux/macOS, por ejemplo, puede apuntar a `.venv/bin/python`.
+
+## Instalación de desarrollo y pruebas
+
+Con el entorno Python activado, ejecuta las pruebas del núcleo desde la raíz:
+
+```bash
 pytest
 ```
 
-## Flujo completo
+Para compilar los proyectos web:
+
+```bash
+cd backend && npm run build
+cd ../frontend && npm run build
+```
+
+## CLI Python
+
+También se puede usar el núcleo directamente sin la interfaz web. Ejemplo de flujo completo:
 
 ```bash
 uctp-sa generate --profile low --seed 1001 --output output/low-1001
@@ -29,8 +83,6 @@ uctp-sa compare --instance output/low-1001/instance.json --baseline output/low-1
 uctp-sa schema export --out schemas/
 ```
 
-## Comandos
-
 | Comando | Ejemplo |
 |---|---|
 | `generate` | `uctp-sa generate --profile custom --sections 6 --students 20 --teachers 3 --rooms 4 --seed 4242 --output output/demo` |
@@ -41,41 +93,22 @@ uctp-sa schema export --out schemas/
 | `experiment` | `uctp-sa experiment --profile low --seeds 10 --iterations 36000` |
 | `schema export` | `uctp-sa schema export --out schemas/` |
 
-El SA admite `--w PESO_U`, `--p PESO_E`, `--audit-every N`, `--progress-file PATH`, `--progress-every N`, `--cancel-file PATH` y `--json-errors`. En Windows, el archivo de cancelación es el mecanismo confiable.
+SA admite `--w PESO_U`, `--p PESO_E`, `--audit-every N`, `--progress-file PATH`, `--progress-every N`, `--cancel-file PATH` y `--json-errors`. En Windows, el archivo de cancelación es el mecanismo confiable.
 
-## Contratos y versionado
+## Contratos y salida
 
-Todos los documentos usan `schema_version: "1.0"`, `generated_by` y `created_at` UTC. Se aceptan documentos v0.1 al leer y se migra explícitamente a v1.0; al escribir siempre se usa v1.0. Una solución contiene `instance_id` e `instance_sha256`; el hash usa JSON canónico con claves ordenadas y separadores `,` y `:`.
+Los documentos JSON generados usan `schema_version: "1.0"`, `generated_by` y `created_at` UTC. Se aceptan documentos v0.1 al leer y se migran explícitamente a v1.0; al escribir siempre se usa v1.0. Una solución contiene `instance_id` e `instance_sha256`; el hash usa JSON canónico con claves ordenadas y separadores `,` y `:`. Los JSON Schema se generan con `uctp-sa schema export --out schemas/`.
 
-Los JSON Schema se generan con `schema export`. Después de cambiar un modelo, exportar nuevamente y confirmar con pytest que `schemas/` coincide.
+Los códigos de salida de la CLI son: 0 éxito, 1 error inesperado, 2 entrada inválida, 3 solución inicial infactible, 4 límite de tiempo con solución válida guardada y 5 ejecución cancelada con la mejor solución guardada. Los errores JSON opcionales se escriben en stderr.
 
-## Códigos de salida
+## Componentes principales
 
-| Código | Significado |
-|---:|---|
-| 0 | Éxito |
-| 1 | Error inesperado |
-| 2 | Entrada inválida |
-| 3 | Solución inicial infactible |
-| 4 | Tope de tiempo; solución válida guardada |
-| 5 | Cancelada; mejor solución guardada |
+- `src/uctp_sa/`: generador, línea base voraz, motor SA, verificador, comparación y contratos.
+- `backend/`: API Express y coordinación de ejecuciones Python.
+- `frontend/`: aplicación Angular.
+- `schemas/`: JSON Schema v1.0.
+- `backend/data/` y `output/`: datos y resultados locales; se excluyen de Git.
 
-Errores JSON opcionales: `uctp-sa --json-errors ...` escribe `{"code": ..., "error_type": ..., "message": ..., "path": ...}` en stderr.
+## Límites del optimizador
 
-## Estructura
-
-```text
-src/uctp_sa/contracts/   modelos Pydantic y migración
-src/uctp_sa/generator.py generador sintético
-src/uctp_sa/baseline.py  línea base voraz
-src/uctp_sa/sa.py        motor SA
-src/uctp_sa/verifier.py  verificación independiente
-src/uctp_sa/comparison.py comparación antes/después
-schemas/                 JSON Schemas v1.0
-output/                  resultados ignorados por git
-docs/                    arquitectura
-```
-
-## Límites conocidos
-
-El SA tiene topes por iteraciones y segundos. Los movimientos duros se validan tras la propuesta y se deshacen si quedan inválidos. La ejecución de una solución se puede cancelar mediante archivo o señal POSIX; en Windows se recomienda el archivo.
+SA tiene topes por iteraciones y segundos. Los movimientos duros se validan tras cada propuesta y se deshacen si dejan la solución inválida. Una ejecución se puede cancelar mediante archivo o señal POSIX; en Windows se recomienda el archivo.

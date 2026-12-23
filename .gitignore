@@ -12,3 +12,4 @@ node_modules/
 backend/data/
 logs/
 *.log
+/docs/
